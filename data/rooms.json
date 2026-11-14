@@ -1,0 +1,30 @@
+{
+  "_comment": "Source of truth for rooms. Only fill floorId / position / dimensions from verified drawings or measurements. Units: metres. status: verified | awaiting_verified_layout | awaiting_model. Set available to false while a registered model path is still an empty slot; flip or remove it after uploading the GLB.",
+  "rooms": [
+    {
+      "id": "library",
+      "name": "Library",
+      "category": "Learning resources",
+      "description": "TSDC's library. Interior model expected at assets/models/library.glb.",
+      "floorId": null,
+      "model": "assets/models/library.glb",
+      "available": false,
+      "referenceImages": [],
+      "position": null,
+      "dimensions": null,
+      "status": "awaiting_verified_layout"
+    },
+    { "id": "e-library", "name": "E-Library", "category": "Learning resources", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "reading-hall", "name": "Reading Hall", "category": "Learning resources", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "smart-classroom", "name": "Smart Classroom", "category": "Teaching", "description": "", "floorId": null, "model": "assets/models/smart-classroom.glb", "available": false, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "computer-lab", "name": "Computer Laboratories", "category": "Laboratories", "description": "", "floorId": null, "model": "assets/models/computer-lab.glb", "available": false, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "avionics-lab", "name": "Avionics Laboratory", "category": "Laboratories", "description": "", "floorId": null, "model": "assets/models/avionics-lab.glb", "available": false, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "mechanical-lab", "name": "Mechanical Laboratory", "category": "Laboratories", "description": "", "floorId": null, "model": "assets/models/mechanical-lab.glb", "available": false, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "microbiology-lab", "name": "Microbiology Laboratory", "category": "Laboratories", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "training-kitchens", "name": "Training Kitchens", "category": "Hospitality training", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "restaurant-bar", "name": "Restaurant and Bar", "category": "Hospitality training", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "training-guest-room", "name": "Training Guest Room", "category": "Hospitality training", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "bakery", "name": "Bakery and Confectionery", "category": "Hospitality training", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" },
+    { "id": "front-desk", "name": "Front Desk", "category": "Hospitality training", "description": "", "floorId": null, "model": null, "referenceImages": [], "position": null, "dimensions": null, "status": "awaiting_model" }
+  ]
+}

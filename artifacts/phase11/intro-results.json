@@ -1,0 +1,11 @@
+{
+  "full": {
+    "elapsed": 9,
+    "first": true,
+    "car": "{\"x\":0,\"z\":68,\"yaw\":0,\"speed\":0,\"steer\":0,\"wheel\":0,\"acceleration\":0,\"braking\":false}",
+    "canvases": 1
+  },
+  "skippedDuringStreet": true,
+  "errors": [],
+  "warnings": []
+}

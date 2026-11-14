@@ -1,0 +1,855 @@
+{
+  "environment": "Isolated headless Brave; localhost; pinned dependencies served from installed copies. Emulation does not qualify physical phones/tablets.",
+  "checks": [
+    "Desktop Free Drive, brake and both cameras",
+    "Real KTX2 transcode, GPU upload and disposal",
+    "Keyboard Quick Browse and paused content lifecycle",
+    "Actual Auto Drive parks at HQ without opening it",
+    "Measured desktop 1440x900 / high",
+    "Measured desktop 1440x900 / medium",
+    "Measured desktop 1440x900 / low",
+    "KTX2 RGBA fallback with compressed capabilities deliberately disabled",
+    "Emulated two-finger steering/throttle, cancellation, brake/reverse and reset",
+    "Mobile camera, destination selection and Auto Drive cancellation",
+    "Campus search, floor switch, touch pinch and zoom/fit",
+    "Eight responsive store pages, saved camera/pose, page mute and axe audits",
+    "Repeated same-store memory/listener check",
+    "Measured touch 390x844 / DPR2 / 4x CPU emulation / high",
+    "Measured touch 390x844 / DPR2 / 4x CPU emulation / low",
+    "Measured touch 390x844 / DPR2 / 4x CPU emulation / auto",
+    "Explicit reduced-motion replay",
+    "Live WebGL context loss disposes graphics and retains content access",
+    "WebGL failure keeps Quick Browse and 2D campus accessible",
+    "Missing compressed GLB retains a drivable authored car without repeat requests"
+  ],
+  "profiles": [
+    {
+      "label": "desktop 1440x900",
+      "preset": "high",
+      "cpuThrottle": 1,
+      "elapsedMs": 15001.799999999253,
+      "performance": {
+        "preset": "high",
+        "level": "high",
+        "dpr": 1,
+        "maxDpr": 1.75,
+        "minDpr": 1,
+        "shadowSize": 2048,
+        "shadowHz": 30,
+        "detailDistance": 190,
+        "signSize": 1024,
+        "anisotropy": 4,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 900,
+        "meanRafFps": 144.0229157645805,
+        "meanRenderFps": 60.0096015362458,
+        "p50RenderMs": 14,
+        "p95RenderMs": 20.900000000001455,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 3.2999999998137355,
+      "maxDrawCallsIncludingShadows": 216,
+      "maxTrianglesIncludingShadows": 84112,
+      "scene": {
+        "drawCallsIncludingShadows": 70,
+        "trianglesIncludingShadows": 39434,
+        "cpuRenderMs": 0.599999999627471,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 71827456,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 188,
+          "textures": 42
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 2048
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    },
+    {
+      "label": "desktop 1440x900",
+      "preset": "medium",
+      "cpuThrottle": 1,
+      "elapsedMs": 15005.899999999252,
+      "performance": {
+        "preset": "medium",
+        "level": "medium",
+        "dpr": 1,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 900,
+        "meanRafFps": 143.95534120280317,
+        "meanRenderFps": 60.0096015362458,
+        "p50RenderMs": 13.900000000001455,
+        "p95RenderMs": 20.900000000001455,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 3,
+      "maxDrawCallsIncludingShadows": 216,
+      "maxTrianglesIncludingShadows": 83608,
+      "scene": {
+        "drawCallsIncludingShadows": 182,
+        "trianglesIncludingShadows": 81634,
+        "cpuRenderMs": 0.900000000372529,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 24641536,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 188,
+          "textures": 39
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    },
+    {
+      "label": "desktop 1440x900",
+      "preset": "low",
+      "cpuThrottle": 1,
+      "elapsedMs": 15001.79999999926,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 900,
+        "meanRafFps": 144.0229157645805,
+        "meanRenderFps": 60.00960153624583,
+        "p50RenderMs": 14,
+        "p95RenderMs": 20.90000000000873,
+        "p95RafMs": 7.099999999991269,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 2.3999999994412065,
+      "maxDrawCallsIncludingShadows": 102,
+      "maxTrianglesIncludingShadows": 40262,
+      "scene": {
+        "drawCallsIncludingShadows": 68,
+        "trianglesIncludingShadows": 38090,
+        "cpuRenderMs": 1.400000000372529,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 24641536,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 188,
+          "textures": 38
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    },
+    {
+      "label": "touch 390x844 / DPR2 / 4x CPU emulation",
+      "preset": "high",
+      "cpuThrottle": 4,
+      "elapsedMs": 15000.300000000185,
+      "performance": {
+        "preset": "high",
+        "level": "high",
+        "dpr": 1.75,
+        "maxDpr": 1.75,
+        "minDpr": 1,
+        "shadowSize": 2048,
+        "shadowHz": 30,
+        "detailDistance": 190,
+        "signSize": 1024,
+        "anisotropy": 4,
+        "rafSamples": 600,
+        "renderSamples": 450,
+        "renderIntervals": 450,
+        "meanRafFps": 143.88968014162685,
+        "meanRenderFps": 30.004800768122895,
+        "p50RenderMs": 34.70000000000073,
+        "p95RenderMs": 34.89999999999418,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 5.899999998509884,
+      "maxDrawCallsIncludingShadows": 189,
+      "maxTrianglesIncludingShadows": 81488,
+      "scene": {
+        "drawCallsIncludingShadows": 43,
+        "trianglesIncludingShadows": 36076,
+        "cpuRenderMs": 1.900000000372529,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 71827456,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 219,
+          "textures": 32
+        },
+        "dpr": 1.75,
+        "shadows": true,
+        "shadowSize": 2048
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    },
+    {
+      "label": "touch 390x844 / DPR2 / 4x CPU emulation",
+      "preset": "low",
+      "cpuThrottle": 4,
+      "elapsedMs": 15003.50000000056,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 450,
+        "renderIntervals": 450,
+        "meanRafFps": 143.75561545372867,
+        "meanRenderFps": 30.004600705441508,
+        "p50RenderMs": 34.69999999999709,
+        "p95RenderMs": 34.89999999999418,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 4.699999999254942,
+      "maxDrawCallsIncludingShadows": 75,
+      "maxTrianglesIncludingShadows": 37944,
+      "scene": {
+        "drawCallsIncludingShadows": 42,
+        "trianglesIncludingShadows": 35572,
+        "cpuRenderMs": 3,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 24641536,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 219,
+          "textures": 31
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    },
+    {
+      "label": "touch 390x844 / DPR2 / 4x CPU emulation",
+      "preset": "auto",
+      "cpuThrottle": 4,
+      "elapsedMs": 15001.399999999441,
+      "performance": {
+        "preset": "auto",
+        "level": "medium",
+        "dpr": 1.25,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 450,
+        "renderIntervals": 450,
+        "meanRafFps": 143.75465871579172,
+        "meanRenderFps": 30.004600705441494,
+        "p50RenderMs": 34.69999999999709,
+        "p95RenderMs": 34.89999999999418,
+        "p95RafMs": 7.100000000005821,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 5.299999998882413,
+      "maxDrawCallsIncludingShadows": 189,
+      "maxTrianglesIncludingShadows": 81486,
+      "scene": {
+        "drawCallsIncludingShadows": 42,
+        "trianglesIncludingShadows": 35572,
+        "cpuRenderMs": 2.700000001117587,
+        "geometryBuffersBytes": 4359396,
+        "estimatedTextureBytes": 24641536,
+        "instances": 817,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 219,
+          "textures": 32
+        },
+        "dpr": 1.25,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "autoStatus": "driving",
+      "position": {
+        "x": -34.549326292862396,
+        "z": 49.99952322710133
+      }
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "desktop city",
+      "violations": []
+    },
+    {
+      "label": "mobile city",
+      "violations": []
+    },
+    {
+      "label": "store hq",
+      "violations": []
+    },
+    {
+      "label": "store events",
+      "violations": []
+    },
+    {
+      "label": "store registration",
+      "violations": []
+    },
+    {
+      "label": "store campus",
+      "violations": []
+    },
+    {
+      "label": "store schedule",
+      "violations": []
+    },
+    {
+      "label": "store media",
+      "violations": []
+    },
+    {
+      "label": "store arcade",
+      "violations": []
+    },
+    {
+      "label": "store tsdc",
+      "violations": []
+    }
+  ],
+  "layouts": [
+    {
+      "label": "mobile Auto Drive",
+      "width": 390,
+      "height": 844,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#camera",
+          "x": 170.5625,
+          "y": 696,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 285.28125,
+          "y": 696,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#cancel-auto",
+          "x": 200,
+          "y": 148,
+          "w": 174,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 63,
+          "y": 695,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 82,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 316,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 243.765625,
+          "y": 756,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 320x568",
+      "width": 320,
+      "height": 568,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 310.4355773925781,
+          "w": 288,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 128.671875,
+          "y": 420,
+          "w": 99.328125,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 236,
+          "y": 420,
+          "w": 68,
+          "h": 48
+        },
+        {
+          "id": "#cancel-auto",
+          "x": 130,
+          "y": 148,
+          "w": 174,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 419,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 80,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 248,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 175.765625,
+          "y": 480,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 390x844",
+      "width": 390,
+      "height": 844,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 581.8648071289062,
+          "w": 358,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 187.234375,
+          "y": 696,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 301.953125,
+          "y": 696,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 695,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 82,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 316,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 243.765625,
+          "y": 756,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 768x1024",
+      "width": 768,
+      "height": 1024,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 761.0370483398438,
+          "w": 736,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 565.234375,
+          "y": 876,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 679.953125,
+          "y": 876,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 875,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 270,
+          "y": 900,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 336,
+          "y": 900,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 493.375,
+          "y": 900,
+          "w": 66.40625,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 402,
+          "y": 900,
+          "w": 83.375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 1024x768",
+      "width": 1024,
+      "height": 768,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 252,
+          "y": 517,
+          "w": 520,
+          "h": 141
+        },
+        {
+          "id": "#camera",
+          "x": 775.234375,
+          "y": 536,
+          "w": 122.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 903.953125,
+          "y": 536,
+          "w": 88.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 123,
+          "y": 535,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 20,
+          "y": 684,
+          "w": 60,
+          "h": 60
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 88,
+          "y": 684,
+          "w": 60,
+          "h": 60
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 932.65625,
+          "y": 684,
+          "w": 71.34375,
+          "h": 60
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 833.765625,
+          "y": 684,
+          "w": 90.890625,
+          "h": 60
+        }
+      ]
+    },
+    {
+      "label": "parked 844x390",
+      "width": 844,
+      "height": 390,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 277,
+          "y": 273,
+          "w": 290,
+          "h": 93
+        },
+        {
+          "id": "#camera",
+          "x": 615.234375,
+          "y": 248,
+          "w": 122.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 743.953125,
+          "y": 248,
+          "w": 88.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 13,
+          "y": 247,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 12,
+          "y": 306,
+          "w": 58,
+          "h": 60
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 78,
+          "y": 306,
+          "w": 58,
+          "h": 60
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 760.65625,
+          "y": 306,
+          "w": 71.34375,
+          "h": 60
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 661.765625,
+          "y": 306,
+          "w": 90.890625,
+          "h": 60
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "agent": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "ktxDesktop": {
+    "format": 36492,
+    "width": 512,
+    "height": 512,
+    "mipBytes": 349552,
+    "compressedTarget": true,
+    "forcedFallback": false,
+    "textureCountRestored": true
+  },
+  "desktopCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "ktxFallback": {
+    "format": 1023,
+    "width": 512,
+    "height": 512,
+    "mipBytes": 1398100,
+    "compressedTarget": false,
+    "forcedFallback": true,
+    "textureCountRestored": true
+  },
+  "heapBefore": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 951,
+    "JSHeapUsedSize": 10895668,
+    "JSHeapTotalSize": 12091392
+  },
+  "heapAfter": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1059,
+    "JSHeapUsedSize": 13073292,
+    "JSHeapTotalSize": 14188544
+  },
+  "heapRepeatStart": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1042,
+    "JSHeapUsedSize": 13109736,
+    "JSHeapTotalSize": 14188544
+  },
+  "heapRepeatEnd": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1042,
+    "JSHeapUsedSize": 13146472,
+    "JSHeapTotalSize": 14188544
+  },
+  "repeatResources": {
+    "geometries": 217,
+    "textures": 55
+  },
+  "contextLoss": {
+    "canvasCount": 0,
+    "loopRunning": false
+  },
+  "mobileCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "mobileModelRequests": 1,
+  "webglFallback": {
+    "uncaught": [],
+    "canvasCount": 0
+  },
+  "assetFallback": {
+    "requests": 1,
+    "uncaught": [],
+    "sourceMeshRetained": true
+  },
+  "accessibilityViolations": 0
+}

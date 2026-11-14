@@ -1,0 +1,14 @@
+{
+  "_comment": "SAMPLE COPY. The tagline, tracks and descriptions are placeholders written for this prototype, not the official ENVISION programme. Date is deliberately 'To be announced'. Replace with real details.",
+  "status": "sample_copy",
+  "name": "ENVISION",
+  "tagline": "The tech and cultural fest of TSDC",
+  "college": "Thakur Shyamnarayan Degree College",
+  "place": "Kandivali East, Mumbai",
+  "date": "To be announced",
+  "pillars": [
+    { "id": "tech", "name": "Tech", "color": "#5ad1ff", "headline": "Build it. Break it. Show it.", "body": "Hands-on challenges, demos and talks. The place for people who like to make things work.", "zone": "tech" },
+    { "id": "culture", "name": "Culture", "color": "#ffb547", "headline": "Take the stage.", "body": "Music, dance, drama and art. Performances that fill the courtyard.", "zone": "culture" },
+    { "id": "play", "name": "Play", "color": "#ff5fa8", "headline": "Game on.", "body": "Tournaments, sports and stalls. Compete, cheer, snack.", "zone": "gaming" }
+  ]
+}

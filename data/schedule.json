@@ -1,0 +1,22 @@
+{
+  "_comment": "SCHEDULE + REGISTRATION. Everything here is EMPTY on purpose: no dates, times, venues, links or contact details have been supplied by TSDC yet. Fill these in with official information only — index.html renders whatever is here without inventing anything. An empty file shows a designed 'signal pending' state, which is the correct thing to show until the real programme exists.",
+  "status": "awaiting_official_data",
+  "event": {
+    "name": "ENVISION",
+    "dateLabel": "To be announced",
+    "registrationLabel": "Opens soon",
+    "registrationUrl": null,
+    "registrationNote": null,
+    "contactNote": null,
+    "contact": []
+  },
+  "days": [],
+  "_day_template": {
+    "id": "day-1",
+    "label": "Day 01",
+    "date": "YYYY-MM-DD",
+    "items": [
+      { "time": "10:00", "title": "Event name", "venue": "Venue / zone", "track": "tech", "note": "" }
+    ]
+  }
+}

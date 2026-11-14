@@ -1,0 +1,64 @@
+{
+  "errors": [],
+  "warnings": [],
+  "desktop": [
+    1440,
+    900
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "tested": [
+    "load",
+    "skip",
+    "drive",
+    "brake",
+    "settled cockpit camera",
+    "Quick Browse",
+    "eight physical entry/exit loops using controlled parking poses",
+    "saved pose/camera",
+    "page input lock",
+    "GLB load once",
+    "sound enable/mute",
+    "full replay/handoff",
+    "emulated simultaneous touch steering/accelerator and cancellation",
+    "portrait/landscape resize",
+    "loaded local display font",
+    "renderer/audio/loop teardown"
+  ],
+  "stores": [
+    "hq",
+    "events",
+    "registration",
+    "campus",
+    "schedule",
+    "media",
+    "arcade",
+    "tsdc"
+  ],
+  "audio": {
+    "context": "running",
+    "engine": 46
+  },
+  "introTime": 9,
+  "stats": {
+    "drawCalls": 119,
+    "triangles": 49920,
+    "geometries": 245,
+    "textures": 58,
+    "renderers": 1,
+    "vehicle": "field-car.glb"
+  },
+  "vehicleRequests": 1,
+  "fontReady": true,
+  "cleanup": {
+    "loopRunning": false,
+    "pendingFrame": 0,
+    "canvases": 0,
+    "audioNodes": 0,
+    "geometries": 0,
+    "textures": 0
+  },
+  "renderer": "isolated headless Brave; device FPS and perceived audio not qualified"
+}

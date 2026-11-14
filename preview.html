@@ -1,0 +1,184 @@
+<title>ENVISION Living Campus</title>
+  <meta name="description" content="ENVISION, the TSDC tech and culture fest. Descend into the campus and explore it floor by floor." />
+  <meta name="theme-color" content="#141c2b" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/journey/journey.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+  </script>
+<div id="stage" aria-label="3D campus"></div>
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- Story copy, revealed by scroll -->
+  <section class="chapter" data-from="0.02" data-to="0.17">
+    <p class="eyebrow">Thakur Shyamnarayan Degree College · Kandivali East</p>
+    <h2>Every fest has a map. <em>This one has a campus.</em></h2>
+    <p>Scroll to come down through the monsoon sky.</p>
+  </section>
+  <section class="chapter" data-from="0.2" data-to="0.36">
+    <p class="eyebrow">Descent</p>
+    <h2>One building. <em>Every event inside it.</em></h2>
+    <p>Below, the plaza is already busy.</p>
+  </section>
+  <section class="chapter" data-from="0.42" data-to="0.58">
+    <p class="eyebrow">Exploded view</p>
+    <h2>Peel it open, <em>floor by floor.</em></h2>
+    <p>Courtyard, atrium, roof terrace. Each level lifts away so you can see where things happen.</p>
+  </section>
+  <section class="chapter" data-from="0.63" data-to="0.85">
+    <p class="eyebrow">Venues</p>
+    <h2>Every room <em>is a venue.</em></h2>
+    <p>Gaming, tech and culture each get a real place on the map. These pins are samples until the schedule is out.</p>
+  </section>
+
+  <section class="chapter" data-from="0.9" data-to="0.945">
+    <p class="eyebrow">The campus</p>
+    <h2>Then step back. <em>The whole campus is the fest.</em></h2>
+    <p>Five sample zones glow around the plaza. Zone names and positions are a concept until the real map is in.</p>
+  </section>
+
+  <section id="finale" aria-labelledby="finale-title">
+    <h1 id="finale-title" class="wordmark">EN<span>V</span>ISION</h1>
+    <p class="finale-line">The tech and culture fest of TSDC, Kandivali East.</p>
+    <div class="finale-actions">
+      <button class="btn btn-primary" id="explore-btn">Explore the campus</button>
+      <a class="btn" href="room.html?room=library">Open the Library</a>
+    </div>
+  </section>
+
+  <!-- Mid-story beat: hold to open the building -->
+  <div id="beat" hidden>
+    <button class="beat-btn" id="beat-btn" aria-describedby="beat-label">
+      <svg class="beat-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" /><circle class="fill" cx="60" cy="60" r="52" /></svg>
+      <span class="beat-core" aria-hidden="true"></span>
+    </button>
+    <p id="beat-label"><strong>Tap &amp; hold</strong> to open the building</p>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" hidden>
+    <a class="brand" href="index.html">ENVISION</a>
+    <div class="xp" id="xp" aria-live="polite"><span class="xp-dot" aria-hidden="true"></span><span id="xp-value">0</span> XP</div>
+    <div class="segments">
+      <div class="seg-row" aria-hidden="true">
+        <span class="seg"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span>
+      </div>
+      <p class="seg-meta"><span id="chapter-num">01 / 05</span> <span id="chapter-name">Approach</span> · <span id="alt-value">170 m</span></p>
+    </div>
+    <p id="scroll-hint">Scroll</p>
+    <div class="cta-bar" id="cta-bar">
+      <p class="cta-note">Registration opens soon.</p>
+      <button class="cta-main" id="cta-explore">Explore the campus</button>
+    </div>
+  </div>
+
+  <div class="corner-controls">
+    <button class="chip" id="sound-btn" aria-pressed="true">Sound on</button>
+    <button class="chip" id="skip-btn">Skip to explorer</button>
+  </div>
+
+  <p class="concept-tag">Concept from reference images · not surveyed TSDC plans</p>
+
+  <!-- Explorer -->
+  <aside id="explorer" hidden>
+    <div class="ex-panel">
+      <p class="eyebrow">Campus explorer</p>
+      <h2>Floors</h2>
+      <div id="floor-list" role="group" aria-label="Choose a floor"></div>
+      <p class="eyebrow zone-eyebrow">Campus zones</p>
+      <div id="zone-list" role="group" aria-label="Choose a campus zone"></div>
+      <div id="floor-detail" hidden>
+        <p class="fd-name" id="fd-name"></p>
+        <p class="fd-note" id="fd-rooms"></p>
+        <a class="link" href="room.html?room=library">Open the Library interior →</a>
+      </div>
+      <div class="ex-actions">
+        <button class="btn btn-small" id="campus-btn">Campus overview</button>
+        <button class="btn btn-small" id="people-btn">Meet people</button>
+        <button class="btn btn-small" id="collapse-btn" hidden>Show whole building</button>
+        <button class="btn btn-small btn-ghost" id="replay-btn">Replay the story</button>
+      </div>
+    </div>
+    <p class="ex-hints"><kbd>Drag</kbd> rotate <kbd>Scroll</kbd> zoom <kbd>Right-drag</kbd> pan <kbd>Click</kbd> a floor or a person <kbd>Esc</kbd> collapse</p>
+  </aside>
+
+  <!-- Monsoon-glass gate -->
+  <canvas id="fog" aria-hidden="true"></canvas>
+  <div id="gate" role="dialog" aria-labelledby="gate-title">
+    <div class="gate-copy">
+      <p class="eyebrow">ENVISION · TSDC</p>
+      <h1 id="gate-title">Wipe a <em>V</em></h1>
+      <p class="gate-hint">Draw it on the misted glass to look through.</p>
+      <button id="hold-btn" class="hold-btn">
+        <svg class="hold-ring" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22" /></svg>
+        <span>Hold to enter</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <p class="loader-mark">EN<span>V</span>ISION</p>
+    <div class="loader-bottom">
+      <span id="load-count">00</span>
+      <div class="load-track"><div id="load-bar"></div></div>
+    </div>
+    <p id="load-msg" hidden></p>
+  </div>
+
+  <!-- Character conversation card -->
+  <div id="npc-card" hidden role="dialog" aria-label="Conversation">
+    <p class="npc-tag">Fictional sample character</p>
+    <p class="npc-name"><strong id="npc-name"></strong> <span id="npc-role"></span></p>
+    <p class="npc-line" id="npc-line"></p>
+    <div class="npc-actions">
+      <button class="chip" id="npc-ask">What's on here?</button>
+      <button class="chip" id="npc-go">Show me</button>
+      <button class="chip" id="npc-bye">Bye</button>
+    </div>
+  </div>
+
+  <!-- Opening: tune the signal -->
+  <section id="overture" hidden aria-label="About ENVISION">
+    <canvas id="ov-canvas" aria-hidden="true"></canvas>
+    <header class="ov-top">
+      <span class="ov-brand">ENVISION</span>
+      <span class="ov-top-actions">
+        <button class="chip" id="ov-sound" aria-pressed="true">Sound on</button>
+        <button class="chip" id="ov-skip">Skip intro</button>
+      </span>
+    </header>
+    <div class="ov-copy" aria-live="polite">
+      <p class="eyebrow" id="ov-eyebrow">Signal</p>
+      <h1 id="ov-title">Searching…</h1>
+      <p id="ov-body">Three signals are broadcasting from one campus. Turn the dial to find them.</p>
+    </div>
+    <div class="ov-pass" id="ov-pass" hidden>
+      <div><span>Event</span><strong id="ov-p-name">ENVISION</strong></div>
+      <div><span>Date</span><strong id="ov-p-date">To be announced</strong></div>
+      <div><span>Venue</span><strong id="ov-p-place">TSDC, Kandivali East</strong></div>
+      <div><span>Tracks</span><strong id="ov-p-tracks">Tech · Culture · Play</strong></div>
+    </div>
+    <div class="ov-bottom">
+      <div class="ov-tuner" id="ov-tuner" role="slider" tabindex="0" aria-label="Tune the signal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="ov-stations" id="ov-stations"></div>
+        <div class="ov-needle" id="ov-needle"></div>
+      </div>
+      <p class="ov-hint" id="ov-hint">Drag the dial · <span id="ov-count">0 / 3</span> tuned</p>
+      <button class="btn btn-primary ov-launch" id="ov-launch" hidden>Launch ENVISION</button>
+      <p class="ov-sample" id="ov-sample">Sample copy. Final line-up and date to be announced.</p>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">ENVISION needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="src/journey/main.js"></script>

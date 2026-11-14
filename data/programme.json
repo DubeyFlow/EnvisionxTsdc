@@ -1,0 +1,10 @@
+{
+  "status": "awaiting_official_data",
+  "edition": null,
+  "timezone": "Asia/Kolkata",
+  "categories": [],
+  "events": [],
+  "organisers": [],
+  "sources": [],
+  "_comment": "Current edition only. Publish records only with status:verified and an official HTTPS sourceUrl. See CONTENT_GUIDE.md for event, session and registration schemas. Never copy sample_copy from event.json into this programme. Historical ENVISION 2025 context is kept separately in institution.json."
+}

@@ -1,0 +1,63 @@
+.campus-map{--map-sage:#446b58;--map-border:#24272955}
+.cm-heading{border-top:6px solid var(--sage);padding-top:24px;margin-bottom:25px}
+.cm-heading .store-lede{font-size:clamp(38px,5vw,68px);font-weight:800;line-height:1;letter-spacing:-.055em;margin:20px 0}
+.store-layout .cm-accuracy{font:13px/1.6 monospace;max-width:none;padding:18px 20px;background:var(--yellow);border:1px solid var(--ink);margin:25px 0}
+.cm-controls{display:flex;flex-wrap:wrap;gap:15px;align-items:end;margin:25px 0}
+.cm-controls label{display:grid;gap:8px;flex:1;min-width:140px;font:12px monospace}
+.cm-controls label.cm-search{flex:1.6}
+.cm-controls input,.cm-controls select,.cm-room-link input{width:100%;min-height:48px;font:16px Arial;padding:12px;background:#fffaf0;color:var(--ink);border:1px solid #24272988;border-radius:0;max-width:100%}
+.cm-workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:26px;align-items:start}
+.cm-map-column{min-width:0}
+.cm-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;border:1px solid var(--map-border);padding:10px;background:var(--paper)}
+.cm-toolbar button{font-size:12px;padding:10px;min-width:44px}
+.cm-toolbar output{font:12px monospace;min-width:50px;text-align:center}
+.cm-toolbar label{font:12px monospace;display:flex;align-items:center;gap:7px;margin-left:auto;min-height:44px}
+.cm-toolbar input{width:18px;height:18px;accent-color:var(--map-sage)}
+.cm-viewport{position:relative;height:530px;min-height:320px;overflow:hidden;border:1px solid var(--map-border);border-top:0;background:#d5dcd4;touch-action:none;user-select:none;cursor:grab;isolation:isolate}
+.cm-viewport:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.cm-viewport.is-panning{cursor:grabbing}
+.cm-stage{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+.campus-map #floor-plan{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible}
+.cm-plan-paper{fill:#f9f7ef}
+.cm-area-corridor{fill:#d9dcd3;stroke:#b5beb2;stroke-width:1.5}
+.cm-area-courtyard{fill:#bfd4be;stroke:#728d74;stroke-width:2;stroke-dasharray:10 6}
+.campus-map #floor-plan .cm-hotspot rect,.campus-map #floor-plan .cm-hotspot polygon{fill:#f2ebddaa;stroke:#446b58;stroke-width:2;vector-effect:non-scaling-stroke;cursor:pointer}
+.campus-map #floor-plan .cm-hotspot:hover rect,.campus-map #floor-plan .cm-hotspot:hover polygon,.campus-map #floor-plan .cm-hotspot:focus rect,.campus-map #floor-plan .cm-hotspot:focus polygon{fill:#f2d44b88;stroke:var(--ink);stroke-width:3}
+.campus-map #floor-plan .cm-hotspot.is-match rect,.campus-map #floor-plan .cm-hotspot.is-match polygon{fill:#8dae9bbb;stroke:var(--ink)}
+.campus-map #floor-plan .cm-hotspot.is-selected rect,.campus-map #floor-plan .cm-hotspot.is-selected polygon{fill:#f2d44bdd;stroke:#b92b24;stroke-width:3}
+.campus-map #floor-plan text{font:600 var(--plan-label-size,20px) Arial,sans-serif;fill:var(--ink);pointer-events:none;paint-order:stroke;stroke:#fffaf0;stroke-width:3px;stroke-linejoin:round}
+.cm-marker{cursor:pointer}
+.cm-marker circle{fill:#b92b24;stroke:#fffaf0;stroke-width:3;vector-effect:non-scaling-stroke}
+.cm-marker.is-demo circle{fill:var(--ink);stroke:var(--yellow)}
+.campus-map #floor-plan .cm-marker text{fill:var(--paper);stroke:none;font-weight:900}
+.cm-map-column .source-line{font-size:11px}
+.store-layout .cm-plan-caption{font:12px/1.6 monospace;max-width:none;border-top:1px solid var(--map-border);padding-top:12px}
+.store-layout .cm-status{font:13px/1.6 Arial;color:#7f251e;min-height:22px;margin:10px 0}
+.cm-directory{border-top:3px solid var(--map-sage);padding-top:16px;min-width:0}
+.cm-directory>h2{margin:0;font-size:24px}
+.cm-directory #plan-rooms{display:grid;max-height:340px;overflow-y:auto;gap:6px;overscroll-behavior:contain}
+.cm-directory #plan-rooms button{display:grid;gap:6px;text-align:left;padding:12px;background:var(--paper);border:1px solid var(--map-border)}
+.cm-directory #plan-rooms button strong{font-size:14px}
+.cm-directory #plan-rooms button small{font:10px/1.5 monospace;font-weight:400}
+.cm-directory #plan-rooms button.is-selected{background:var(--yellow);border-color:var(--ink)}
+.cm-directory #plan-rooms button.is-match{border-left:4px solid var(--map-sage)}
+.cm-directory #room-detail{border-top:2px solid var(--ink);margin-top:24px;padding-top:12px}
+.cm-directory #room-detail h2{font-size:26px;margin:12px 0 20px}
+.cm-directory #room-detail p{font-size:14px;line-height:1.65}
+.cm-directory #room-detail .eyebrow{font-size:10px;color:#7f251e}
+.cm-directory #room-detail dl>div{padding:12px 0;border-top:1px solid var(--map-border)}
+.cm-directory #room-detail dt{font:10px monospace;text-transform:uppercase;margin-bottom:7px}
+.cm-directory #room-detail dd{margin:0;font-size:14px;line-height:1.5}
+.cm-room-link{display:grid;gap:8px;font:11px monospace;margin:22px 0 10px}
+.cm-room-link input{font-size:12px}
+.cm-share-floor{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cm-share-floor button{font-size:12px}.cm-share-floor input{font:13px monospace;padding:12px;border:1px solid var(--map-border);background:var(--paper);flex:1;min-width:180px;max-width:100%}
+.cm-directory #room-detail .source-line{font-size:11px}
+.cm-image-tools{border-block:1px solid var(--map-border);padding:15px 0;margin-top:25px}
+.cm-image-tools summary{font-size:14px;font-weight:700;cursor:pointer;min-height:32px;padding-top:6px}
+.cm-image-tools p{font-size:13px!important}
+.cm-image-tools label{display:grid;gap:9px;font:12px monospace;margin:20px 0}
+.cm-image-tools input{font:14px Arial;max-width:100%;padding:12px;background:var(--paper);border:1px solid var(--map-border)}
+.cm-image-tools input::file-selector-button{font:inherit;background:var(--paper);border:1px solid var(--ink);padding:10px;margin-right:12px;cursor:pointer}
+@media(max-width:1000px){.cm-workspace{grid-template-columns:minmax(0,1fr) 270px;gap:18px}.cm-toolbar label{margin-left:0;width:100%}.cm-viewport{height:480px}}
+@media(max-width:760px){.cm-controls label{min-width:calc(50% - 15px)}.cm-controls .cm-search{flex-basis:100%}.cm-controls>button{width:100%}.cm-workspace{grid-template-columns:1fr}.cm-viewport{height:55svh;min-height:320px;max-height:520px}.cm-toolbar{gap:5px;padding:8px}.cm-toolbar label{width:auto}.cm-toolbar button{min-height:46px}.cm-directory #plan-rooms{max-height:290px}.store-layout .cm-accuracy{font-size:11px;padding:15px}.cm-heading .store-lede{font-size:45px}.cm-directory #room-detail{max-width:none}}

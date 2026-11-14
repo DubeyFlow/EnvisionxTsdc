@@ -1,0 +1,536 @@
+{
+  "environment": "Isolated headless Brave; localhost; pinned dependencies served from installed copies. Emulation does not qualify physical phones/tablets.",
+  "checks": [
+    "Desktop Free Drive, brake and both cameras",
+    "Real KTX2 transcode, GPU upload and disposal",
+    "Keyboard Quick Browse and paused content lifecycle",
+    "Actual Auto Drive parks at HQ without opening it",
+    "KTX2 RGBA fallback with compressed capabilities deliberately disabled",
+    "Emulated two-finger steering/throttle, cancellation, brake/reverse and reset",
+    "Mobile camera, destination selection and Auto Drive cancellation",
+    "Campus search, floor switch, touch pinch and zoom/fit",
+    "Eight responsive store pages, saved camera/pose, page mute and axe audits",
+    "Repeated same-store memory/listener check",
+    "Explicit reduced-motion replay",
+    "Live WebGL context loss disposes graphics and retains content access",
+    "WebGL failure keeps Quick Browse and 2D campus accessible"
+  ],
+  "profiles": [],
+  "accessibility": [
+    {
+      "label": "desktop city",
+      "violations": []
+    },
+    {
+      "label": "mobile city",
+      "violations": []
+    },
+    {
+      "label": "store hq",
+      "violations": []
+    },
+    {
+      "label": "store events",
+      "violations": []
+    },
+    {
+      "label": "store registration",
+      "violations": []
+    },
+    {
+      "label": "store campus",
+      "violations": []
+    },
+    {
+      "label": "store schedule",
+      "violations": []
+    },
+    {
+      "label": "store media",
+      "violations": []
+    },
+    {
+      "label": "store arcade",
+      "violations": []
+    },
+    {
+      "label": "store tsdc",
+      "violations": []
+    }
+  ],
+  "layouts": [
+    {
+      "label": "mobile Auto Drive",
+      "width": 390,
+      "height": 844,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#camera",
+          "x": 170.5625,
+          "y": 696,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 285.28125,
+          "y": 696,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#cancel-auto",
+          "x": 200,
+          "y": 148,
+          "w": 174,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 63,
+          "y": 695,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 82,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 316,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 243.765625,
+          "y": 756,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 320x568",
+      "width": 320,
+      "height": 568,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 310.45355224609375,
+          "w": 288,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 128.671875,
+          "y": 420,
+          "w": 99.328125,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 236,
+          "y": 420,
+          "w": 68,
+          "h": 48
+        },
+        {
+          "id": "#cancel-auto",
+          "x": 130,
+          "y": 148,
+          "w": 174,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 419,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 80,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 248,
+          "y": 480,
+          "w": 56,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 175.765625,
+          "y": 480,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 390x844",
+      "width": 390,
+      "height": 844,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 581.7039794921875,
+          "w": 358,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 187.234375,
+          "y": 696,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 301.953125,
+          "y": 696,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 695,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 16,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 82,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 316,
+          "y": 756,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 243.765625,
+          "y": 756,
+          "w": 64.234375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 768x1024",
+      "width": 768,
+      "height": 1024,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 16,
+          "y": 761.0262451171875,
+          "w": 736,
+          "h": 103
+        },
+        {
+          "id": "#camera",
+          "x": 565.234375,
+          "y": 876,
+          "w": 106.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 679.953125,
+          "y": 876,
+          "w": 72.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 15,
+          "y": 875,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 270,
+          "y": 900,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 336,
+          "y": 900,
+          "w": 58,
+          "h": 64
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 493.375,
+          "y": 900,
+          "w": 66.40625,
+          "h": 64
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 402,
+          "y": 900,
+          "w": 83.375,
+          "h": 64
+        }
+      ]
+    },
+    {
+      "label": "parked 1024x768",
+      "width": 1024,
+      "height": 768,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 252,
+          "y": 517,
+          "w": 520,
+          "h": 141
+        },
+        {
+          "id": "#camera",
+          "x": 775.234375,
+          "y": 536,
+          "w": 122.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 903.953125,
+          "y": 536,
+          "w": 88.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 123,
+          "y": 535,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 20,
+          "y": 684,
+          "w": 60,
+          "h": 60
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 88,
+          "y": 684,
+          "w": 60,
+          "h": 60
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 932.65625,
+          "y": 684,
+          "w": 71.34375,
+          "h": 60
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 833.765625,
+          "y": 684,
+          "w": 90.890625,
+          "h": 60
+        }
+      ]
+    },
+    {
+      "label": "parked 844x390",
+      "width": 844,
+      "height": 390,
+      "issues": [],
+      "rects": [
+        {
+          "id": "#enter-prompt",
+          "x": 277,
+          "y": 273,
+          "w": 290,
+          "h": 93
+        },
+        {
+          "id": "#camera",
+          "x": 615.234375,
+          "y": 248,
+          "w": 122.71875,
+          "h": 48
+        },
+        {
+          "id": "#reset",
+          "x": 743.953125,
+          "y": 248,
+          "w": 88.046875,
+          "h": 48
+        },
+        {
+          "id": "#map-toggle",
+          "x": 13,
+          "y": 247,
+          "w": 48,
+          "h": 48
+        },
+        {
+          "id": "[data-input=left]",
+          "x": 12,
+          "y": 306,
+          "w": 58,
+          "h": 60
+        },
+        {
+          "id": "[data-input=right]",
+          "x": 78,
+          "y": 306,
+          "w": 58,
+          "h": 60
+        },
+        {
+          "id": "[data-input=throttle]",
+          "x": 760.65625,
+          "y": 306,
+          "w": 71.34375,
+          "h": 60
+        },
+        {
+          "id": "[data-input=brake]",
+          "x": 661.765625,
+          "y": 306,
+          "w": 90.890625,
+          "h": 60
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "agent": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "ktxDesktop": {
+    "format": 36492,
+    "width": 512,
+    "height": 512,
+    "mipBytes": 349552,
+    "compressedTarget": true,
+    "forcedFallback": false,
+    "textureCountRestored": true
+  },
+  "desktopCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "ktxFallback": {
+    "format": 1023,
+    "width": 512,
+    "height": 512,
+    "mipBytes": 1398100,
+    "compressedTarget": false,
+    "forcedFallback": true,
+    "textureCountRestored": true
+  },
+  "heapBefore": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 951,
+    "JSHeapUsedSize": 10923064,
+    "JSHeapTotalSize": 11567104
+  },
+  "heapAfter": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1058,
+    "JSHeapUsedSize": 12978636,
+    "JSHeapTotalSize": 13926400
+  },
+  "heapRepeatStart": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1041,
+    "JSHeapUsedSize": 13133652,
+    "JSHeapTotalSize": 13926400
+  },
+  "heapRepeatEnd": {
+    "Documents": 1,
+    "JSEventListeners": 93,
+    "Nodes": 1044,
+    "JSHeapUsedSize": 13139212,
+    "JSHeapTotalSize": 13926400
+  },
+  "repeatResources": {
+    "geometries": 217,
+    "textures": 55
+  },
+  "contextLoss": {
+    "canvasCount": 0,
+    "loopRunning": false
+  },
+  "mobileCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "mobileModelRequests": 1,
+  "webglFallback": {
+    "uncaught": [],
+    "canvasCount": 0
+  },
+  "accessibilityViolations": 0
+}

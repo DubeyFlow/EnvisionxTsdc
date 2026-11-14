@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ENVISION · Living Campus</title>
+  <meta name="description" content="ENVISION — explore the TSDC campus in 3D." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- 3D world: the main interface -->
+  <div id="stage" aria-label="3D room viewer"></div>
+
+  <!-- Branded loading sequence -->
+  <section id="loader" role="dialog" aria-modal="true" aria-labelledby="loader-title">
+    <div class="loader-inner">
+      <div class="wordmark" id="loader-title">
+        <span class="wm-letter">E</span><span class="wm-letter">N</span><span class="wm-letter">V</span><span class="wm-letter">I</span><span class="wm-letter">S</span><span class="wm-letter">I</span><span class="wm-letter">O</span><span class="wm-letter">N</span>
+      </div>
+      <p class="loader-sub">The Living Campus · Thakur Shyamnarayan Degree College</p>
+      <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <ul class="status-log" id="status-log" aria-live="polite"></ul>
+      <div class="loader-actions">
+        <button class="btn btn-primary" id="enter-btn" hidden>Enter</button>
+        <button class="btn" id="retry-btn" hidden>Retry</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top bar -->
+  <header id="topbar">
+    <a class="brand" href="index.html" aria-label="ENVISION home">ENVISION</a>
+    <span class="crumb">Room Viewer</span>
+    <label class="room-picker">
+      <span class="sr-only">Room</span>
+      <select id="room-select" aria-label="Choose a room"></select>
+    </label>
+  </header>
+
+  <!-- Contextual room information -->
+  <aside id="room-panel" aria-labelledby="room-name">
+    <button class="panel-close" id="panel-close" aria-label="Close room information (Esc)">×</button>
+    <p class="eyebrow" id="room-category">Room</p>
+    <h1 id="room-name">—</h1>
+    <p class="status-badge" id="room-status"></p>
+    <p class="room-desc" id="room-desc"></p>
+    <figure class="ref-figure" id="room-ref"></figure>
+    <dl class="facts" id="room-facts"></dl>
+    <p class="room-note" id="room-note"></p>
+  </aside>
+  <button id="panel-open" aria-label="Show room information">i</button>
+
+  <!-- Bottom control hints -->
+  <footer id="hints">
+    <span class="hint"><kbd>Drag</kbd> Rotate</span>
+    <span class="hint"><kbd>Scroll</kbd> Zoom</span>
+    <span class="hint"><kbd>Right-drag</kbd> Pan</span>
+    <span class="hint touch-only"><kbd>1 finger</kbd> Rotate · <kbd>2 fingers</kbd> Zoom / pan</span>
+    <button class="btn btn-small" id="reset-btn" title="Reset view (R)">Reset view</button>
+  </footer>
+
+  <div id="drop-overlay" aria-hidden="true"><p>Drop a .glb to preview it locally<br /><small>Unverified preview — not saved anywhere</small></p></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">ENVISION needs JavaScript and WebGL to show the campus.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

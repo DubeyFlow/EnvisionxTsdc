@@ -1,0 +1,59 @@
+{
+  "_comment": "Layout modelled on the exploded axonometric reference image supplied by the project owner. It is a CONCEPT, not surveyed TSDC plans. Units: metres; x runs east, z runs south; origin at the building centre. Replace with real plans when available.",
+  "status": "concept_from_reference",
+  "source": "Reference: exploded axonometric supplied by Jay",
+  "footprint": { "width": 64, "depth": 44 },
+  "floorHeight": 4.2,
+  "explodeGap": 12,
+  "storyFocusFloor": 1,
+  "floors": [
+    {
+      "id": "ground",
+      "name": "Ground floor",
+      "void": { "type": "courtyard", "x": 0, "z": 0, "w": 18, "d": 14 },
+      "rooms": [
+        { "name": "Workshop lab", "type": "lab", "x": -25, "z": -16, "w": 14, "d": 12 },
+        { "name": "Classroom", "type": "classroom", "x": -12, "z": -16, "w": 12, "d": 12 },
+        { "name": "Classroom", "type": "classroom", "x": 0, "z": -16, "w": 12, "d": 12 },
+        { "name": "Classroom", "type": "classroom", "x": 12, "z": -16, "w": 12, "d": 12 },
+        { "name": "Staff room", "type": "office", "x": 25, "z": -16, "w": 14, "d": 12 },
+        { "name": "Stairs and lifts", "type": "core", "x": -26, "z": 0, "w": 8, "d": 8 },
+        { "name": "Computer lab", "type": "lab", "x": 22, "z": 0, "w": 16, "d": 14 },
+        { "name": "Training kitchen", "type": "kitchen", "x": -24, "z": 16, "w": 16, "d": 12 },
+        { "name": "Lobby", "type": "lobby", "x": -6, "z": 16, "w": 12, "d": 12 },
+        { "name": "Café", "type": "cafe", "x": 15, "z": 16, "w": 22, "d": 12 }
+      ]
+    },
+    {
+      "id": "first",
+      "name": "First floor",
+      "void": { "type": "atrium", "x": 0, "z": 0, "w": 16, "d": 12 },
+      "rooms": [
+        { "name": "Seminar room", "type": "hall", "x": -24, "z": -16, "w": 16, "d": 12 },
+        { "name": "Classroom", "type": "classroom", "x": -9, "z": -16, "w": 12, "d": 12 },
+        { "name": "Classroom", "type": "classroom", "x": 4, "z": -16, "w": 12, "d": 12 },
+        { "name": "Studio", "type": "classroom", "x": 21, "z": -16, "w": 18, "d": 12 },
+        { "name": "Stairs and lifts", "type": "core", "x": -26, "z": 0, "w": 8, "d": 8 },
+        { "name": "Computer lab", "type": "lab", "x": 22, "z": 0, "w": 16, "d": 14 },
+        { "name": "Library", "type": "library", "x": -20, "z": 16, "w": 24, "d": 12 },
+        { "name": "Reading room", "type": "classroom", "x": 4, "z": 16, "w": 12, "d": 12 },
+        { "name": "Lounge", "type": "cafe", "x": 22, "z": 16, "w": 16, "d": 12 }
+      ]
+    },
+    {
+      "id": "terrace",
+      "name": "Roof terrace",
+      "terrace": true,
+      "void": { "type": "atrium", "x": 0, "z": 0, "w": 16, "d": 12 },
+      "rooms": [
+        { "name": "Pavilion", "type": "cafe", "x": -15, "z": 0, "w": 12, "d": 18 },
+        { "name": "Stairs and lifts", "type": "core", "x": -26, "z": 0, "w": 8, "d": 8 }
+      ]
+    }
+  ],
+  "sampleEventPins": [
+    { "label": "Gaming", "x": 22, "z": 0 },
+    { "label": "Tech", "x": -24, "z": -16 },
+    { "label": "Culture", "x": 22, "z": 16 }
+  ]
+}

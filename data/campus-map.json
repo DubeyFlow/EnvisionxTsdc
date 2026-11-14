@@ -1,0 +1,1296 @@
+{
+  "schemaVersion": 2,
+  "campusId": "tsdc-demonstration",
+  "status": "demonstration",
+  "name": "Campus Navigation Center",
+  "disclaimer": "DEMONSTRATION ONLY — these layouts are adapted from the existing unverified prototype. They are not actual TSDC floor plans, room locations or confirmed event venues. The ENVISION city is fictional.",
+  "defaultFloorId": "a-g",
+  "buildings": [
+    {
+      "id": "block-a",
+      "name": "Block A / Learning",
+      "status": "demonstration",
+      "model": {
+        "src": null,
+        "status": "not_supplied",
+        "plannedSrc": "assets/models/tsdc/block-a/shell.glb",
+        "geometryRef": "block-a",
+        "units": "metres",
+        "upAxis": "Y",
+        "alignment": "unverified",
+        "view": null
+      },
+      "floors": [
+        {
+          "id": "a-g",
+          "name": "Ground floor",
+          "level": 0,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 1600,
+            "height": 1100,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-a/ground.glb",
+            "geometryRef": "a-g",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.15625,
+                "y": 0.288636,
+                "width": 0.6875,
+                "height": 0.059091
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.15625,
+                "y": 0.652273,
+                "width": 0.6875,
+                "height": 0.059091
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.182813,
+                "y": 0.363636,
+                "width": 0.040625,
+                "height": 0.272727
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.776563,
+                "y": 0.363636,
+                "width": 0.040625,
+                "height": 0.272727
+              }
+            },
+            {
+              "kind": "courtyard",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.359375,
+                "y": 0.363636,
+                "width": 0.28125,
+                "height": 0.272727
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "a-g-workshop",
+              "name": "Workshop Lab",
+              "department": "Laboratories",
+              "description": "A hands-on workshop layout for the prototype. Benches, tools and storage are concept furniture, not a measured TSDC room.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0,
+                "y": 0.022727,
+                "width": 0.21875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/workshop-lab.glb",
+                "geometryRef": "a-g-workshop",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-class-01",
+              "name": "Classroom 01",
+              "department": "Teaching",
+              "description": "A north-facing classroom prototype with a board and a 24-seat grid.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.234375,
+                "y": 0.022727,
+                "width": 0.1875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/classroom-01.glb",
+                "geometryRef": "a-g-class-01",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-class-02",
+              "name": "Classroom 02",
+              "department": "Teaching",
+              "description": "An east-facing classroom prototype. Layout and furniture are temporary.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.4375,
+                "y": 0.022727,
+                "width": 0.1875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/classroom-02.glb",
+                "geometryRef": "a-g-class-02",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-computer",
+              "name": "Computer Lab",
+              "department": "Laboratories",
+              "description": "A computer laboratory prototype with bench rows, monitors and a demonstration wall.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.65625,
+                "y": 0.022727,
+                "width": 0.28125,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/computer-lab.glb",
+                "geometryRef": "a-g-computer",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Vertical circulation prototype: stair flights, landing, lift shaft and a fire door.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.015625,
+                "y": 0.409091,
+                "width": 0.125,
+                "height": 0.181818
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "a-g-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-lobby",
+              "name": "Lobby + Front Desk",
+              "department": "Welcome",
+              "description": "The south entrance lobby. The front desk from the TSDC infrastructure list is represented here as a concept object.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.265625,
+                "y": 0.727273,
+                "width": 0.1875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/lobby.glb",
+                "geometryRef": "a-g-lobby",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-kitchen",
+              "name": "Training Kitchen",
+              "department": "Hospitality training",
+              "description": "A training-kitchen prototype: steel counters, island and extraction hood. Not measured.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.03125,
+                "y": 0.727273,
+                "width": 0.21875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/training-kitchen.glb",
+                "geometryRef": "a-g-kitchen",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-g-cafe",
+              "name": "Canteen / Cafe",
+              "department": "Gathering",
+              "description": "A canteen and cafe prototype with a service counter and shaded seating.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.53125,
+                "y": 0.727273,
+                "width": 0.375,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/ground/cafe.glb",
+                "geometryRef": "a-g-cafe",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "a-1",
+          "name": "First floor",
+          "level": 1,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 1600,
+            "height": 1100,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-a/first.glb",
+            "geometryRef": "a-1",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.15625,
+                "y": 0.288636,
+                "width": 0.6875,
+                "height": 0.059091
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.15625,
+                "y": 0.652273,
+                "width": 0.6875,
+                "height": 0.059091
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.182813,
+                "y": 0.363636,
+                "width": 0.040625,
+                "height": 0.272727
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.776563,
+                "y": 0.363636,
+                "width": 0.040625,
+                "height": 0.272727
+              }
+            },
+            {
+              "kind": "courtyard",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.375,
+                "y": 0.363636,
+                "width": 0.25,
+                "height": 0.272727
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "a-1-seminar",
+              "name": "Seminar Hall",
+              "department": "Teaching",
+              "description": "A step-free seminar room prototype with a small stage and seated rows.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.015625,
+                "y": 0.022727,
+                "width": 0.25,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/seminar-hall.glb",
+                "geometryRef": "a-1-seminar",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-smart",
+              "name": "Smart Classroom",
+              "department": "Teaching",
+              "description": "A smart-classroom prototype with a display wall and flexible desks.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.296875,
+                "y": 0.022727,
+                "width": 0.1875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/smart-classroom.glb",
+                "geometryRef": "a-1-smart",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-studio",
+              "name": "Media Studio",
+              "department": "Media",
+              "description": "A media studio prototype with a cyclorama corner, tripods and edit desks.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.515625,
+                "y": 0.022727,
+                "width": 0.21875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/media-studio.glb",
+                "geometryRef": "a-1-studio",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-computer-02",
+              "name": "Computer Lab 02",
+              "department": "Laboratories",
+              "description": "A second computer lab prototype overlooking the courtyard.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.75,
+                "y": 0.022727,
+                "width": 0.21875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/computer-lab-02.glb",
+                "geometryRef": "a-1-computer-02",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair and lift core prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.015625,
+                "y": 0.409091,
+                "width": 0.125,
+                "height": 0.181818
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "a-1-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-library",
+              "name": "Library",
+              "department": "Learning resources",
+              "description": "The main library prototype. The opening 3D interior is a concept, not a scan of TSDC's library.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.015625,
+                "y": 0.727273,
+                "width": 0.34375,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/library.glb",
+                "geometryRef": "a-1-library",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-reading",
+              "name": "Reading Hall",
+              "department": "Learning resources",
+              "description": "A quiet reading hall prototype with long tables and shelving.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.46875,
+                "y": 0.727273,
+                "width": 0.1875,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/reading-hall.glb",
+                "geometryRef": "a-1-reading",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-1-elibrary",
+              "name": "E-Library",
+              "department": "Learning resources",
+              "description": "An e-library prototype with terminals, soft seating and a group table.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.71875,
+                "y": 0.727273,
+                "width": 0.25,
+                "height": 0.272727
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/first/e-library.glb",
+                "geometryRef": "a-1-elibrary",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "a-r",
+          "name": "Roof terrace",
+          "level": 2,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 1600,
+            "height": 1100,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-a/terrace.glb",
+            "geometryRef": "a-r",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "courtyard",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.375,
+                "y": 0.363636,
+                "width": 0.25,
+                "height": 0.272727
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "a-r-pavilion",
+              "name": "Roof Pavilion",
+              "department": "Gathering",
+              "description": "An open pavilion prototype on the terrace, with planting and shade.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.171875,
+                "y": 0.295455,
+                "width": 0.1875,
+                "height": 0.409091
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-a/terrace/pavilion.glb",
+                "geometryRef": "a-r-pavilion",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "a-r-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair core head house prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.015625,
+                "y": 0.409091,
+                "width": 0.125,
+                "height": 0.181818
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "a-r-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-b",
+      "name": "Block B / Labs",
+      "status": "demonstration",
+      "model": {
+        "src": null,
+        "status": "not_supplied",
+        "plannedSrc": "assets/models/tsdc/block-b/shell.glb",
+        "geometryRef": "block-b",
+        "units": "metres",
+        "upAxis": "Y",
+        "alignment": "unverified",
+        "view": null
+      },
+      "floors": [
+        {
+          "id": "b-g",
+          "name": "Ground floor",
+          "level": 0,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 750,
+            "height": 600,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-b/ground.glb",
+            "geometryRef": "b-g",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0,
+                "y": 0.0125,
+                "width": 1,
+                "height": 0.091667
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.083333,
+                "y": 0.4625,
+                "width": 0.866667,
+                "height": 0.091667
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "b-g-mech",
+              "name": "Mechanical Laboratory",
+              "department": "Laboratories",
+              "description": "A mechanical-lab prototype with test benches and machine bays.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.033333,
+                "y": 0.083333,
+                "width": 0.466667,
+                "height": 0.416667
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/ground/mechanical-lab.glb",
+                "geometryRef": "b-g-mech",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-g-avionics",
+              "name": "Avionics Laboratory",
+              "department": "Laboratories",
+              "description": "An avionics-lab prototype with electronics benches and an instrument wall.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.533333,
+                "y": 0.083333,
+                "width": 0.333333,
+                "height": 0.416667
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/ground/avionics-lab.glb",
+                "geometryRef": "b-g-avionics",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-g-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair and service core prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.05,
+                "y": 0.541667,
+                "width": 0.233333,
+                "height": 0.333333
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "b-g-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-g-fab",
+              "name": "Fabrication Bay",
+              "department": "Laboratories",
+              "description": "A fabrication-bay prototype with a large work island and material racks.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.3,
+                "y": 0.541667,
+                "width": 0.4,
+                "height": 0.333333
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/ground/fabrication-bay.glb",
+                "geometryRef": "b-g-fab",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-g-micro",
+              "name": "Microbiology Laboratory",
+              "department": "Laboratories",
+              "description": "A microbiology-lab prototype with sterile benches and storage.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.666667,
+                "y": 0.541667,
+                "width": 0.266667,
+                "height": 0.333333
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/ground/microbiology-lab.glb",
+                "geometryRef": "b-g-micro",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "b-1",
+          "name": "First floor",
+          "level": 1,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 750,
+            "height": 600,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-b/first.glb",
+            "geometryRef": "b-1",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0,
+                "y": 0.0125,
+                "width": 1,
+                "height": 0.091667
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.083333,
+                "y": 0.4625,
+                "width": 0.866667,
+                "height": 0.091667
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "b-1-maker",
+              "name": "Maker Studio",
+              "department": "Making",
+              "description": "A maker-studio prototype with long tables, pegboards and a tool wall.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.033333,
+                "y": 0.083333,
+                "width": 0.466667,
+                "height": 0.416667
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/first/maker-studio.glb",
+                "geometryRef": "b-1-maker",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-1-robotics",
+              "name": "Robotics Lab",
+              "department": "Laboratories",
+              "description": "A robotics-lab prototype with test arenas and charging bays.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.533333,
+                "y": 0.083333,
+                "width": 0.333333,
+                "height": 0.416667
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/first/robotics-lab.glb",
+                "geometryRef": "b-1-robotics",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-1-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair and service core prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.05,
+                "y": 0.541667,
+                "width": 0.233333,
+                "height": 0.333333
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "b-1-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "b-1-seminar",
+              "name": "Innovation Seminar",
+              "department": "Teaching",
+              "description": "A small seminar and demo room prototype for talks and critiques.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.283333,
+                "y": 0.541667,
+                "width": 0.566667,
+                "height": 0.333333
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-b/first/innovation-seminar.glb",
+                "geometryRef": "b-1-seminar",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-c",
+      "name": "Block C / Library",
+      "status": "demonstration",
+      "model": {
+        "src": null,
+        "status": "not_supplied",
+        "plannedSrc": "assets/models/tsdc/block-c/shell.glb",
+        "geometryRef": "block-c",
+        "units": "metres",
+        "upAxis": "Y",
+        "alignment": "unverified",
+        "view": null
+      },
+      "floors": [
+        {
+          "id": "c-g",
+          "name": "Ground floor",
+          "level": 0,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 750,
+            "height": 650,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-c/ground.glb",
+            "geometryRef": "c-g",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.033333,
+                "y": 0.780769,
+                "width": 0.933333,
+                "height": 0.092308
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.833333,
+                "y": 0.288462,
+                "width": 0.08,
+                "height": 0.5
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "c-g-commons",
+              "name": "Library Commons",
+              "department": "Learning resources",
+              "description": "The library commons prototype: shelves, reading tables, soft seating and a service desk.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.066667,
+                "y": 0.076923,
+                "width": 0.666667,
+                "height": 0.692308
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-c/ground/library-commons.glb",
+                "geometryRef": "c-g-commons",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "c-g-archive",
+              "name": "Archive",
+              "department": "Learning resources",
+              "description": "A compact archive prototype with mobile shelving and a consultation table.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.7,
+                "y": 0,
+                "width": 0.266667,
+                "height": 0.384615
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-c/ground/archive.glb",
+                "geometryRef": "c-g-archive",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "c-g-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair and service core prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.716667,
+                "y": 0.5,
+                "width": 0.233333,
+                "height": 0.307692
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "c-g-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        },
+        {
+          "id": "c-1",
+          "name": "First floor",
+          "level": 1,
+          "status": "demonstration",
+          "sourceUrl": null,
+          "image": {
+            "src": null,
+            "width": 750,
+            "height": 675,
+            "alt": "Unverified demonstration schematic",
+            "credit": null
+          },
+          "model": {
+            "src": null,
+            "status": "not_supplied",
+            "plannedSrc": "assets/models/tsdc/block-c/first.glb",
+            "geometryRef": "c-1",
+            "units": "metres",
+            "upAxis": "Y",
+            "alignment": "unverified",
+            "view": null
+          },
+          "areas": [
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.033333,
+                "y": 0.788889,
+                "width": 0.933333,
+                "height": 0.088889
+              }
+            },
+            {
+              "kind": "corridor",
+              "hotspot": {
+                "type": "rect",
+                "x": 0.833333,
+                "y": 0.314815,
+                "width": 0.08,
+                "height": 0.481481
+              }
+            }
+          ],
+          "rooms": [
+            {
+              "id": "c-1-reading",
+              "name": "Reading Hall",
+              "department": "Learning resources",
+              "description": "The upper reading hall prototype with long tables, task lights and soft acoustic panels.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.066667,
+                "y": 0.185185,
+                "width": 0.6,
+                "height": 0.666667
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-c/first/reading-hall.glb",
+                "geometryRef": "c-1-reading",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "c-1-elibrary",
+              "name": "E-Library",
+              "department": "Learning resources",
+              "description": "An e-library prototype with terminals and a group-media table.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.7,
+                "y": 0.407407,
+                "width": 0.266667,
+                "height": 0.444444
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": "assets/models/tsdc/block-c/first/e-library.glb",
+                "geometryRef": "c-1-elibrary",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            },
+            {
+              "id": "c-1-core",
+              "name": "Stair Core",
+              "department": "Circulation",
+              "description": "Stair and service core prototype.",
+              "status": "demonstration",
+              "aliases": [],
+              "hotspot": {
+                "type": "rect",
+                "x": 0.716667,
+                "y": 0,
+                "width": 0.233333,
+                "height": 0.296296
+              },
+              "model": {
+                "src": null,
+                "status": "not_supplied",
+                "plannedSrc": null,
+                "geometryRef": "c-1-core",
+                "units": "metres",
+                "upAxis": "Y",
+                "alignment": "unverified",
+                "view": null
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "demo-signal-tech",
+      "eventId": null,
+      "roomId": "b-1-robotics",
+      "title": "Demo venue marker",
+      "status": "demonstration",
+      "note": "Demonstrates a room-linked marker. No actual event or venue is assigned."
+    }
+  ],
+  "scanPipeline": {
+    "status": "awaiting_approved_scans",
+    "formats": [
+      "glb"
+    ],
+    "captureMethods": [
+      "iPhone LiDAR",
+      "photogrammetry"
+    ],
+    "coordinateSystem": "metres / right-handed / Y-up",
+    "sourceCapture": null,
+    "permissionReference": null,
+    "optimization": null
+  }
+}

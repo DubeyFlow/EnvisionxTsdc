@@ -1,0 +1,22 @@
+{
+  "name": "Thakur Shyamnarayan Degree College",
+  "shortName": "TSDC",
+  "verifiedAt": "2026-11-13",
+  "website": "https://www.tsdcmumbai.in/",
+  "aboutUrl": "https://www.tsdcmumbai.in/about.php",
+  "contactUrl": "https://www.tsdcmumbai.in/contact-us.php",
+  "address": "90 Feet Road, Thakur Complex, Kandivali East, Mumbai 400101",
+  "email": "tsdc@thakureducation.org",
+  "phone": "022-67756300",
+  "facts": [
+    { "label": "Established", "value": "2016", "sourceUrl": "https://www.tsdcmumbai.in/about.php" },
+    { "label": "Affiliation", "value": "University of Mumbai", "sourceUrl": "https://www.tsdcmumbai.in/about.php" },
+    { "label": "Approval", "value": "Government of Maharashtra", "sourceUrl": "https://www.tsdcmumbai.in/about.php" },
+    { "label": "Location", "value": "Kandivali East, Mumbai", "sourceUrl": "https://www.tsdcmumbai.in/contact-us.php" }
+  ],
+  "history": {
+    "year": "2025",
+    "description": "The college describes ENVISION 2025 as an inter-collegiate technology festival organised by its IQAC and CSI committee, with opportunities for students to develop skills and participate.",
+    "sourceUrl": "https://www.tsdcmumbai.in/CSI-TSDC.php"
+  }
+}

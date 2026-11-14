@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ENVISION — 3D Campus / Temporary Prototype</title>
+  <meta name="description" content="Explore the ENVISION prototype campus: three blocks, seven levels, rooms, corridors, interiors, event signal pins and a replaceable LiDAR-ready architecture system. Temporary geometry, not a surveyed TSDC campus." />
+  <meta name="theme-color" content="#0a0a09" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="ENVISION — 3D Campus Prototype" />
+  <meta property="og:description" content="Orbit, peel, enter. A temporary architectural prototype of the ENVISION campus at TSDC." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/punk/design-system.css" />
+  <link rel="stylesheet" href="src/punk/explore.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="explore grain-fixed">
+  <a class="skip-link" href="#x-rail">Skip to campus directory</a>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <header class="x-topbar">
+    <a class="x-brand" href="index.html" aria-label="ENVISION homepage">
+      <span class="x-brand-mark">EN<span>V</span>ISION</span>
+      <span class="x-brand-sub mono">3D CAMPUS / PROTOTYPE 01</span>
+    </a>
+    <div class="x-top-status" aria-hidden="true">
+      <span class="x-live-dot"></span>
+      <span class="mono">LIVE MASSING</span>
+      <span class="x-top-rule"></span>
+      <span class="mono x-top-warn">TEMPORARY / NOT SURVEYED</span>
+    </div>
+    <div class="x-top-actions">
+      <button class="x-top-btn" id="x-sound" type="button" aria-pressed="false">SOUND: OFF</button>
+      <button class="x-top-btn" id="x-directory-trigger" type="button" aria-haspopup="dialog" aria-controls="x-directory-dialog">DIRECTORY</button>
+      <button class="x-top-btn" id="x-help" type="button" aria-haspopup="dialog">CONTROLS</button>
+      <a class="x-top-back mono" href="index.html"><span aria-hidden="true">←</span> BACK TO ZINE</a>
+    </div>
+  </header>
+
+  <main class="x-main" id="main">
+    <div class="x-layout">
+
+      <!-- ── INDEX RAIL ─────────────────────────────────────────────── -->
+      <aside class="x-rail" id="x-rail" aria-label="Campus index">
+        <div class="x-rail-head">
+          <div>
+            <p class="mono x-eyebrow">INDEX / STABLE IDS</p>
+            <h1 class="x-rail-title">FIND<br />THE <span>ROOM.</span></h1>
+          </div>
+          <button class="x-rail-close" id="x-rail-close" type="button" aria-label="Back to the 3D stage">×</button>
+        </div>
+
+        <section class="x-rail-section" aria-labelledby="x-blocks-title">
+          <div class="x-rail-section-head">
+            <h2 id="x-blocks-title" class="mono">01 / BLOCKS</h2>
+            <span class="mono" id="x-building-count">03</span>
+          </div>
+          <div class="x-buildings" id="x-buildings">
+            <p class="x-empty mono">LOADING BLOCKS…</p>
+          </div>
+        </section>
+
+        <section class="x-rail-section" aria-labelledby="x-levels-title">
+          <div class="x-rail-section-head">
+            <h2 id="x-levels-title" class="mono">02 / LEVELS</h2>
+            <span class="mono" id="x-floor-count">—</span>
+          </div>
+          <div class="x-floors" id="x-floors">
+            <p class="x-empty mono">PICK A BLOCK TO LOAD LEVELS.</p>
+          </div>
+        </section>
+
+        <section class="x-rail-section x-rail-section--rooms" aria-labelledby="x-rooms-title">
+          <div class="x-rail-section-head">
+            <h2 id="x-rooms-title" class="mono">03 / ROOMS</h2>
+            <span class="mono" id="x-room-count">—</span>
+          </div>
+          <div class="x-rooms" id="x-rooms">
+            <p class="x-empty mono">PICK A LEVEL TO LIST ROOMS.</p>
+          </div>
+        </section>
+
+        <div class="x-rail-foot">
+          <p class="mono">35 CONCEPT SPACES / 33 STABLE ROOM IDS</p>
+          <p class="type">Replace the geometry. Keep the system.</p>
+          <a class="x-text-link mono" href="index.html#campus">Why this is temporary <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+
+      <!-- ── 3D STAGE ───────────────────────────────────────────────── -->
+      <section class="x-stage-wrap" aria-label="3D prototype campus">
+        <div class="x-stage" id="x-stage">
+          <div class="x-loading" id="x-loading" role="status" aria-live="polite">
+            <div class="x-loading-inner">
+              <p class="mono">LOADING / TEMPORARY ARCHITECTURE</p>
+              <p class="x-loading-title display">BUILDING<br />THE SHELL.</p>
+              <div class="x-loading-bar"><i></i></div>
+              <p class="mono x-loading-note">Three blocks · seven levels · 33 rooms<br />No surveyed TSDC geometry is used.</p>
+            </div>
+          </div>
+
+          <div class="x-error" id="x-error" hidden>
+            <div class="x-error-inner">
+              <p class="mono">3D / OFFLINE</p>
+              <p class="x-error-title display">THE MODEL<br />DIDN'T LOAD.</p>
+              <p>The interactive prototype could not start in this browser. The complete 2D directory still works, and every room, level and signal pin remains readable.</p>
+              <div class="x-error-actions">
+                <button class="btn acid small" type="button" id="x-error-directory">OPEN 2D DIRECTORY</button>
+                <button class="btn ghost small" type="button" id="x-error-retry">TRY AGAIN</button>
+              </div>
+              <p class="mono x-error-code" id="x-error-code">WEBGL / UNKNOWN</p>
+            </div>
+          </div>
+
+          <div class="x-stage-ui">
+            <div class="x-stage-topline">
+              <p class="mono"><span class="x-live-dot"></span> LIVE PROTOTYPE / TEMPORARY GEOMETRY</p>
+              <p class="mono">19.2099° N / 72.8647° E · CONCEPT</p>
+            </div>
+            <div class="x-stage-stamp">
+              <span class="stamp">PROTOTYPE 01</span>
+              <p class="mono">NOT A SURVEYED TSDC PLAN</p>
+            </div>
+            <p class="x-camera-label mono" id="x-camera-label">CAMERA / CAMPUS</p>
+            <div class="x-view-toolbar" role="group" aria-label="Camera views">
+              <button class="x-view" type="button" data-view="campus">CAMPUS</button>
+              <button class="x-view" type="button" data-view="aerial">AERIAL</button>
+              <button class="x-view" type="button" data-view="front">FRONT</button>
+            </div>
+          </div>
+
+          <div class="campus-labels" id="x-labels" aria-label="Campus labels"></div>
+
+          <button class="signal signal--explorer" type="button" data-signal="explorer" aria-label="Collect the hidden 3D campus signal"><span aria-hidden="true">✶</span></button>
+
+          <p class="x-stage-hint mono">DRAG TO ORBIT <span>·</span> SCROLL TO ZOOM <span>·</span> CLICK TO FOCUS <span>·</span> DOUBLE-CLICK A ROOM TO ENTER</p>
+        </div>
+
+        <div class="x-mobile-jump">
+          <button type="button" class="x-mobile-btn mono" id="x-open-rail">OPEN INDEX ↓</button>
+          <button type="button" class="x-mobile-btn mono" id="x-open-panel">SELECTION INFO ↓</button>
+        </div>
+      </section>
+
+      <!-- ── SELECTION PANEL ────────────────────────────────────────── -->
+      <aside class="x-panel" id="x-panel" aria-label="Selection details" aria-live="polite">
+        <div class="x-panel-head">
+          <p class="mono">SELECTION / <span id="x-panel-code">NONE</span></p>
+          <button class="x-panel-close" id="x-panel-close" type="button" aria-label="Clear selection">×</button>
+        </div>
+        <div class="x-panel-body" id="x-panel-body">
+          <div class="x-panel-overview">
+            <p class="mono x-eyebrow">THE WHOLE THING</p>
+            <h2 class="display">THREE<br />BLOCKS.<br /><span class="acid">NO GUESSWORK.</span></h2>
+            <p class="x-lede serif">A campus you can orbit, peel apart and step inside.</p>
+            <p>This is Prototype 01: 33 rooms, seven levels and four unverified signal pins. The architecture is temporary; the interaction system is the part meant to last.</p>
+            <dl class="x-stats">
+              <div><dt class="mono">BLOCKS</dt><dd>03</dd></div>
+              <div><dt class="mono">LEVELS</dt><dd>07</dd></div>
+              <div><dt class="mono">ROOMS</dt><dd>33</dd></div>
+              <div><dt class="mono">PINS</dt><dd>04</dd></div>
+            </dl>
+            <div class="x-panel-actions">
+              <button class="btn acid small" type="button" data-action="open-directory">OPEN THE 2D DIRECTORY</button>
+              <button class="btn ghost small" type="button" data-action="explode">EXPLODE THE FLOORS</button>
+            </div>
+            <p class="x-panel-note mono">STABLE IDS: building → floor → room → event anchor</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="x-statusbar">
+      <div class="x-status-left">
+        <span class="x-status-dot" aria-hidden="true"></span>
+        <span class="mono" id="x-status-text" aria-live="polite">CAMPUS OVERVIEW / READY</span>
+      </div>
+      <p class="x-status-center mono">03 BLOCKS / 07 LEVELS / 33 ROOMS / 04 SIGNAL PINS</p>
+      <div class="x-status-actions">
+        <button class="x-status-btn" id="x-explode" type="button" aria-pressed="false">EXPLODE FLOORS</button>
+        <button class="x-status-btn" id="x-reset" type="button">RESET VIEW</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ── DIRECTORY DIALOG (2D FALLBACK) ─────────────────────────────── -->
+  <dialog class="x-dialog" id="x-directory-dialog" aria-labelledby="x-directory-title">
+    <div class="x-dialog-head">
+      <div>
+        <p class="mono x-eyebrow">DIRECTORY / WORKS WITHOUT WEBGL</p>
+        <h2 class="display" id="x-directory-title">THE<br />PLAN.</h2>
+      </div>
+      <button class="x-dialog-close" type="button" data-close-dialog aria-label="Close directory">×</button>
+    </div>
+    <div class="x-dialog-body">
+      <p class="x-dialog-lede">Every building, level and room in Prototype 01. Choose a room to read the temporary description. Positions and dimensions are not surveyed TSDC plans.</p>
+      <div class="x-directory" id="x-directory"></div>
+    </div>
+  </dialog>
+
+  <!-- ── HELP DIALOG ─────────────────────────────────────────────────── -->
+  <dialog class="x-dialog" id="x-help-dialog" aria-labelledby="x-help-title">
+    <div class="x-dialog-head">
+      <div>
+        <p class="mono x-eyebrow">CONTROLS / ACCESS</p>
+        <h2 class="display" id="x-help-title">HOW TO<br />MOVE.</h2>
+      </div>
+      <button class="x-dialog-close" type="button" data-close-dialog aria-label="Close controls">×</button>
+    </div>
+    <div class="x-dialog-body x-help-grid">
+      <section>
+        <h3 class="mono">MOUSE</h3>
+        <ul>
+          <li><b>Drag</b> to orbit the campus</li>
+          <li><b>Scroll</b> to zoom in / out</li>
+          <li><b>Click</b> a block, room or pin</li>
+          <li><b>Double-click</b> a room to enter it</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="mono">KEYBOARD</h3>
+        <ul>
+          <li><b>E</b> explode / restore floors</li>
+          <li><b>C</b> campus view · <b>A</b> aerial · <b>F</b> front</li>
+          <li><b>D</b> directory · <b>H</b> this panel</li>
+          <li><b>R</b> reset the view</li>
+          <li><b>Escape</b> clear selection or close a dialog</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="mono">TOUCH</h3>
+        <ul>
+          <li>One finger drags to orbit</li>
+          <li>Pinch to zoom</li>
+          <li>Tap a room to focus it</li>
+          <li>Use the index below the stage for the full list</li>
+        </ul>
+      </section>
+      <section>
+        <h3 class="mono">ACCESS</h3>
+        <ul>
+          <li>Reduced motion is respected: camera transitions become cuts.</li>
+          <li>The directory and selection panel are full keyboard controls.</li>
+          <li>No audio starts without a click.</li>
+          <li>No account, tracking or backend data.</li>
+        </ul>
+      </section>
+      <p class="x-help-foot mono">TEMPORARY PROTOTYPE / REPLACE THE GEOMETRY, KEEP THE IDS</p>
+    </div>
+  </dialog>
+
+  <!-- ── SIGNAL HUNT HUD ─────────────────────────────────────────────── -->
+  <aside id="signal-hud" class="signal-hud" aria-label="Find the Signal hunt">
+    <button class="signal-hud-toggle" id="signal-toggle" type="button" aria-expanded="false" aria-controls="signal-panel">
+      <span class="signal-hud-icon" aria-hidden="true">✶</span>
+      <span class="signal-hud-copy"><b>FIND THE SIGNAL</b><span id="signal-count">0 / 9</span></span>
+    </button>
+    <div class="signal-panel" id="signal-panel" hidden>
+      <p class="mono signal-panel-kicker">HIDDEN OBJECT / SITE-WIDE</p>
+      <h3 class="display">THE SIGNALS<br />ARE LOOSE.</h3>
+      <p>Nine signal marks are hidden across the site and this 3D campus. The one inside the explorer is somewhere on this page. Click every one you find.</p>
+      <div class="signal-progress"><i id="signal-progress-bar"></i></div>
+      <p class="signal-status" id="signal-status" role="status">0 of 9 found on this device.</p>
+      <div class="signal-panel-actions">
+        <button class="btn small acid" type="button" id="signal-hint">GIVE ME A HINT</button>
+        <button class="btn small ghost" type="button" id="signal-reset">RESET HUNT</button>
+      </div>
+      <button class="signal-hud-close" id="signal-close" type="button" aria-label="Close signal hunt">×</button>
+    </div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">ENVISION needs JavaScript for the 3D campus. The written zine and campus information remain available on the <a href="index.html">homepage</a>.</p>
+  </noscript>
+
+  <script type="module" src="src/punk/explore.js"></script>
+</body>
+</html>

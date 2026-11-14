@@ -1,0 +1,12 @@
+{
+  "_comment": "CONCEPT campus around the building, drawn from the red-brick isometric reference. Positions and zone names are placeholders, NOT surveyed TSDC site plans. Units: metres; x east, z south; origin at the building centre.",
+  "status": "concept_from_reference",
+  "portal": { "x": 0, "z": 46, "label": "Register for ENVISION" },
+  "zones": [
+    { "id": "tech", "name": "Tech Hub", "type": "tower", "x": -87, "z": -76, "color": "#5ad1ff", "blurb": "Hackathon, demos and talks." },
+    { "id": "gaming", "name": "Gaming Arena", "type": "arena", "x": 87, "z": -76, "color": "#ff5fa8", "blurb": "Tournaments and open play." },
+    { "id": "culture", "name": "Main Stage", "type": "stage", "x": -87, "z": 89, "color": "#ffb547", "blurb": "Music, dance and drama." },
+    { "id": "food", "name": "Food Court", "type": "food", "x": 87, "z": 89, "color": "#ff8a4c", "blurb": "Stalls and seating." },
+    { "id": "sports", "name": "Sports Ground", "type": "pitch", "x": 140, "z": 89, "color": "#8be08b", "blurb": "Outdoor matches." }
+  ]
+}

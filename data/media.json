@@ -1,0 +1,13 @@
+{
+  "_comment": "PHOTOGRAPH MANIFEST for the 'Meet TSDC' wall on index.html. No TSDC photographs have been supplied, so every slot below has src:null and renders as a marked blueprint placeholder. To publish a real photograph: put the file in assets/photos/ and set src to its path, for example \"assets/photos/main-building.jpg\", then set status to \"verified\". Never point a slot at a stock or reference image — the wall labels each tile with its status on the page.",
+  "status": "awaiting_photographs",
+  "videos": [],
+  "slots": [
+    { "id": "entrance", "caption": "Campus entrance", "note": "Front approach and signage", "src": null, "status": "awaiting" },
+    { "id": "building", "caption": "Main building", "note": "Exterior, full facade", "src": null, "status": "awaiting" },
+    { "id": "library", "caption": "Library", "note": "From the TSDC infrastructure list", "src": null, "status": "awaiting" },
+    { "id": "laboratories", "caption": "Laboratories", "note": "Computer / avionics / mechanical", "src": null, "status": "awaiting" },
+    { "id": "courtyard", "caption": "Courtyard and corridors", "note": "Where the fest gathers", "src": null, "status": "awaiting" },
+    { "id": "hospitality", "caption": "Training kitchens", "note": "Hospitality training wing", "src": null, "status": "awaiting" }
+  ]
+}

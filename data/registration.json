@@ -1,0 +1,10 @@
+{
+  "mode": "unconfigured",
+  "verified": false,
+  "endpoint": null,
+  "formUrl": null,
+  "privacyUrl": null,
+  "serviceLabel": null,
+  "timeoutMs": 15000,
+  "_comment": "No endpoint or official form supplied. Modes: unconfigured, api, external. API mode requires a same-origin or HTTPS endpoint, verified:true, a serviceLabel and HTTPS privacyUrl. Never place secrets in this public JSON. A 2xx response is insufficient: API success must return status:confirmed and a nonempty reference."
+}

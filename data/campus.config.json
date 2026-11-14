@@ -1,0 +1,567 @@
+{
+  "_comment": "INTERACTION + METADATA SOURCE for the new ENVISION prototype campus. The geometry is temporary/procedural. Stable building/floor/room IDs, model slots and camera views are the contract: replace the null model values with real LiDAR/photogrammetry GLBs later and navigation, labels, events and UI keep working. Nothing here is a surveyed TSDC plan. Units: metres. x east, z south.",
+  "schemaVersion": 1,
+  "campusId": "tsdc-prototype-01",
+  "name": "ENVISION Campus / Prototype 01",
+  "status": "prototype",
+  "verified": false,
+  "disclaimer": "TEMPORARY PROCEDURAL ARCHITECTURE. Not a surveyed TSDC campus and not a verified event map. Built as a replaceable shell for the future iPhone LiDAR / photogrammetry digital twin.",
+  "units": "metres",
+  "site": {
+    "width": 220,
+    "depth": 180,
+    "groundY": -0.55,
+    "plaza": { "x": 0, "z": 36, "w": 96, "d": 56 }
+  },
+  "background": "#12110f",
+  "defaultView": {
+    "position": [100, 72, 128],
+    "target": [0, 8, 4]
+  },
+  "views": {
+    "campus": { "position": [100, 72, 128], "target": [0, 8, 4] },
+    "aerial": { "position": [128, 136, 158], "target": [0, 6, 0] },
+    "front": { "position": [2, 26, 104], "target": [0, 8, 8] }
+  },
+  "tracks": {
+    "tech": { "name": "Tech", "short": "TECH", "color": "#e0ff00" },
+    "culture": { "name": "Culture", "short": "CULTURE", "color": "#ff3b2f" },
+    "play": { "name": "Play", "short": "PLAY", "color": "#7dff9e" },
+    "info": { "name": "Info", "short": "INFO", "color": "#e8e0d0" }
+  },
+  "buildings": [
+    {
+      "id": "block-a",
+      "name": "Block A / Learning",
+      "short": "A",
+      "kind": "academic",
+      "position": [0, 0, -8],
+      "footprint": { "width": 64, "depth": 44 },
+      "floorHeight": 4.2,
+      "explodeGap": 11.5,
+      "shellModel": null,
+      "futureShellModel": "assets/models/tsdc/block-a/shell.glb",
+      "label": "Classrooms, library, canteen and the courtyard.",
+      "floors": [
+        {
+          "id": "a-g",
+          "name": "Ground floor",
+          "short": "G",
+          "level": 0,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-a/ground.glb",
+          "void": { "type": "courtyard", "x": 0, "z": 0, "w": 18, "d": 12 },
+          "corridors": [
+            { "x": 0, "z": -8, "w": 44, "d": 2.6 },
+            { "x": 0, "z": 8, "w": 44, "d": 2.6 },
+            { "x": -19, "z": 0, "w": 2.6, "d": 12 },
+            { "x": 19, "z": 0, "w": 2.6, "d": 12 }
+          ],
+          "rooms": [
+            {
+              "id": "a-g-workshop",
+              "name": "Workshop Lab",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": -25, "z": -15, "w": 14, "d": 12,
+              "description": "A hands-on workshop layout for the prototype. Benches, tools and storage are concept furniture, not a measured TSDC room.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/workshop-lab.glb"
+            },
+            {
+              "id": "a-g-class-01",
+              "name": "Classroom 01",
+              "type": "classroom",
+              "category": "Teaching",
+              "x": -11, "z": -15, "w": 12, "d": 12,
+              "description": "A north-facing classroom prototype with a board and a 24-seat grid.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/classroom-01.glb"
+            },
+            {
+              "id": "a-g-class-02",
+              "name": "Classroom 02",
+              "type": "classroom",
+              "category": "Teaching",
+              "x": 2, "z": -15, "w": 12, "d": 12,
+              "description": "An east-facing classroom prototype. Layout and furniture are temporary.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/classroom-02.glb"
+            },
+            {
+              "id": "a-g-computer",
+              "name": "Computer Lab",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 19, "z": -15, "w": 18, "d": 12,
+              "description": "A computer laboratory prototype with bench rows, monitors and a demonstration wall.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/computer-lab.glb"
+            },
+            {
+              "id": "a-g-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": -27, "z": 0, "w": 8, "d": 8,
+              "description": "Vertical circulation prototype: stair flights, landing, lift shaft and a fire door.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            },
+            {
+              "id": "a-g-lobby",
+              "name": "Lobby + Front Desk",
+              "type": "lobby",
+              "category": "Welcome",
+              "x": -9, "z": 16, "w": 12, "d": 12,
+              "description": "The south entrance lobby. The front desk from the TSDC infrastructure list is represented here as a concept object.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/lobby.glb"
+            },
+            {
+              "id": "a-g-kitchen",
+              "name": "Training Kitchen",
+              "type": "kitchen",
+              "category": "Hospitality training",
+              "x": -23, "z": 16, "w": 14, "d": 12,
+              "description": "A training-kitchen prototype: steel counters, island and extraction hood. Not measured.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/training-kitchen.glb"
+            },
+            {
+              "id": "a-g-cafe",
+              "name": "Canteen / Cafe",
+              "type": "cafe",
+              "category": "Gathering",
+              "x": 14, "z": 16, "w": 24, "d": 12,
+              "description": "A canteen and cafe prototype with a service counter and shaded seating.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/ground/cafe.glb"
+            }
+          ]
+        },
+        {
+          "id": "a-1",
+          "name": "First floor",
+          "short": "1",
+          "level": 1,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-a/first.glb",
+          "void": { "type": "atrium", "x": 0, "z": 0, "w": 16, "d": 12 },
+          "corridors": [
+            { "x": 0, "z": -8, "w": 44, "d": 2.6 },
+            { "x": 0, "z": 8, "w": 44, "d": 2.6 },
+            { "x": -19, "z": 0, "w": 2.6, "d": 12 },
+            { "x": 19, "z": 0, "w": 2.6, "d": 12 }
+          ],
+          "rooms": [
+            {
+              "id": "a-1-seminar",
+              "name": "Seminar Hall",
+              "type": "hall",
+              "category": "Teaching",
+              "x": -23, "z": -15, "w": 16, "d": 12,
+              "description": "A step-free seminar room prototype with a small stage and seated rows.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/seminar-hall.glb"
+            },
+            {
+              "id": "a-1-smart",
+              "name": "Smart Classroom",
+              "type": "classroom",
+              "category": "Teaching",
+              "x": -7, "z": -15, "w": 12, "d": 12,
+              "description": "A smart-classroom prototype with a display wall and flexible desks.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/smart-classroom.glb"
+            },
+            {
+              "id": "a-1-studio",
+              "name": "Media Studio",
+              "type": "studio",
+              "category": "Media",
+              "x": 8, "z": -15, "w": 14, "d": 12,
+              "description": "A media studio prototype with a cyclorama corner, tripods and edit desks.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/media-studio.glb"
+            },
+            {
+              "id": "a-1-computer-02",
+              "name": "Computer Lab 02",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 23, "z": -15, "w": 14, "d": 12,
+              "description": "A second computer lab prototype overlooking the courtyard.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/computer-lab-02.glb"
+            },
+            {
+              "id": "a-1-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": -27, "z": 0, "w": 8, "d": 8,
+              "description": "Stair and lift core prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            },
+            {
+              "id": "a-1-library",
+              "name": "Library",
+              "type": "library",
+              "category": "Learning resources",
+              "x": -20, "z": 16, "w": 22, "d": 12,
+              "description": "The main library prototype. The opening 3D interior is a concept, not a scan of TSDC's library.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/library.glb"
+            },
+            {
+              "id": "a-1-reading",
+              "name": "Reading Hall",
+              "type": "reading",
+              "category": "Learning resources",
+              "x": 4, "z": 16, "w": 12, "d": 12,
+              "description": "A quiet reading hall prototype with long tables and shelving.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/reading-hall.glb"
+            },
+            {
+              "id": "a-1-elibrary",
+              "name": "E-Library",
+              "type": "lab",
+              "category": "Learning resources",
+              "x": 22, "z": 16, "w": 16, "d": 12,
+              "description": "An e-library prototype with terminals, soft seating and a group table.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/first/e-library.glb"
+            }
+          ]
+        },
+        {
+          "id": "a-r",
+          "name": "Roof terrace",
+          "short": "R",
+          "level": 2,
+          "height": 4.2,
+          "terrace": true,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-a/terrace.glb",
+          "void": { "type": "atrium", "x": 0, "z": 0, "w": 16, "d": 12 },
+          "corridors": [],
+          "rooms": [
+            {
+              "id": "a-r-pavilion",
+              "name": "Roof Pavilion",
+              "type": "cafe",
+              "category": "Gathering",
+              "x": -15, "z": 0, "w": 12, "d": 18,
+              "description": "An open pavilion prototype on the terrace, with planting and shade.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-a/terrace/pavilion.glb"
+            },
+            {
+              "id": "a-r-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": -27, "z": 0, "w": 8, "d": 8,
+              "description": "Stair core head house prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-b",
+      "name": "Block B / Labs",
+      "short": "B",
+      "kind": "laboratories",
+      "position": [-58, 0, -2],
+      "footprint": { "width": 30, "depth": 24 },
+      "floorHeight": 4.2,
+      "explodeGap": 10,
+      "shellModel": null,
+      "futureShellModel": "assets/models/tsdc/block-b/shell.glb",
+      "label": "Workshops, mechanical, avionics and robotics.",
+      "floors": [
+        {
+          "id": "b-g",
+          "name": "Ground floor",
+          "short": "G",
+          "level": 0,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-b/ground.glb",
+          "void": null,
+          "corridors": [
+            { "x": 0, "z": -10.6, "w": 30, "d": 2.2 },
+            { "x": 0.5, "z": 0.2, "w": 26, "d": 2.2 }
+          ],
+          "rooms": [
+            {
+              "id": "b-g-mech",
+              "name": "Mechanical Laboratory",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": -7, "z": -5, "w": 14, "d": 10,
+              "description": "A mechanical-lab prototype with test benches and machine bays.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/ground/mechanical-lab.glb"
+            },
+            {
+              "id": "b-g-avionics",
+              "name": "Avionics Laboratory",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 6, "z": -5, "w": 10, "d": 10,
+              "description": "An avionics-lab prototype with electronics benches and an instrument wall.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/ground/avionics-lab.glb"
+            },
+            {
+              "id": "b-g-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": -10, "z": 5, "w": 7, "d": 8,
+              "description": "Stair and service core prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            },
+            {
+              "id": "b-g-fab",
+              "name": "Fabrication Bay",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 0, "z": 5, "w": 12, "d": 8,
+              "description": "A fabrication-bay prototype with a large work island and material racks.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/ground/fabrication-bay.glb"
+            },
+            {
+              "id": "b-g-micro",
+              "name": "Microbiology Laboratory",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 9, "z": 5, "w": 8, "d": 8,
+              "description": "A microbiology-lab prototype with sterile benches and storage.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/ground/microbiology-lab.glb"
+            }
+          ]
+        },
+        {
+          "id": "b-1",
+          "name": "First floor",
+          "short": "1",
+          "level": 1,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-b/first.glb",
+          "void": null,
+          "corridors": [
+            { "x": 0, "z": -10.6, "w": 30, "d": 2.2 },
+            { "x": 0.5, "z": 0.2, "w": 26, "d": 2.2 }
+          ],
+          "rooms": [
+            {
+              "id": "b-1-maker",
+              "name": "Maker Studio",
+              "type": "studio",
+              "category": "Making",
+              "x": -7, "z": -5, "w": 14, "d": 10,
+              "description": "A maker-studio prototype with long tables, pegboards and a tool wall.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/first/maker-studio.glb"
+            },
+            {
+              "id": "b-1-robotics",
+              "name": "Robotics Lab",
+              "type": "lab",
+              "category": "Laboratories",
+              "x": 6, "z": -5, "w": 10, "d": 10,
+              "description": "A robotics-lab prototype with test arenas and charging bays.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/first/robotics-lab.glb"
+            },
+            {
+              "id": "b-1-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": -10, "z": 5, "w": 7, "d": 8,
+              "description": "Stair and service core prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            },
+            {
+              "id": "b-1-seminar",
+              "name": "Innovation Seminar",
+              "type": "hall",
+              "category": "Teaching",
+              "x": 2, "z": 5, "w": 17, "d": 8,
+              "description": "A small seminar and demo room prototype for talks and critiques.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-b/first/innovation-seminar.glb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-c",
+      "name": "Block C / Library",
+      "short": "C",
+      "kind": "library",
+      "position": [56, 0, -8],
+      "footprint": { "width": 30, "depth": 26 },
+      "floorHeight": 4.2,
+      "explodeGap": 10,
+      "shellModel": null,
+      "futureShellModel": "assets/models/tsdc/block-c/shell.glb",
+      "label": "Library commons, archive and reading rooms.",
+      "floors": [
+        {
+          "id": "c-g",
+          "name": "Ground floor",
+          "short": "G",
+          "level": 0,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-c/ground.glb",
+          "void": null,
+          "corridors": [
+            { "x": 0, "z": 8.5, "w": 28, "d": 2.4 },
+            { "x": 11.2, "z": 1, "w": 2.4, "d": 13 }
+          ],
+          "rooms": [
+            {
+              "id": "c-g-commons",
+              "name": "Library Commons",
+              "type": "library",
+              "category": "Learning resources",
+              "x": -3, "z": -2, "w": 20, "d": 18,
+              "description": "The library commons prototype: shelves, reading tables, soft seating and a service desk.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-c/ground/library-commons.glb"
+            },
+            {
+              "id": "c-g-archive",
+              "name": "Archive",
+              "type": "reading",
+              "category": "Learning resources",
+              "x": 10, "z": -8, "w": 8, "d": 10,
+              "description": "A compact archive prototype with mobile shelving and a consultation table.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-c/ground/archive.glb"
+            },
+            {
+              "id": "c-g-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": 10, "z": 4, "w": 7, "d": 8,
+              "description": "Stair and service core prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            }
+          ]
+        },
+        {
+          "id": "c-1",
+          "name": "First floor",
+          "short": "1",
+          "level": 1,
+          "height": 4.2,
+          "model": null,
+          "futureModel": "assets/models/tsdc/block-c/first.glb",
+          "void": null,
+          "corridors": [
+            { "x": 0, "z": 8.5, "w": 28, "d": 2.4 },
+            { "x": 11.2, "z": 1, "w": 2.4, "d": 13 }
+          ],
+          "rooms": [
+            {
+              "id": "c-1-reading",
+              "name": "Reading Hall",
+              "type": "reading",
+              "category": "Learning resources",
+              "x": -4, "z": 0, "w": 18, "d": 18,
+              "description": "The upper reading hall prototype with long tables, task lights and soft acoustic panels.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-c/first/reading-hall.glb"
+            },
+            {
+              "id": "c-1-elibrary",
+              "name": "E-Library",
+              "type": "lab",
+              "category": "Learning resources",
+              "x": 10, "z": 3, "w": 8, "d": 12,
+              "description": "An e-library prototype with terminals and a group-media table.",
+              "interiorModel": null,
+              "futureInteriorModel": "assets/models/tsdc/block-c/first/e-library.glb"
+            },
+            {
+              "id": "c-1-core",
+              "name": "Stair Core",
+              "type": "core",
+              "category": "Circulation",
+              "x": 10, "z": -10, "w": 7, "d": 8,
+              "description": "Stair and service core prototype.",
+              "interiorModel": null,
+              "futureInteriorModel": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventLocations": [
+    {
+      "id": "signal-tech",
+      "label": "TECH SIGNAL",
+      "track": "tech",
+      "kind": "track",
+      "status": "unverified",
+      "buildingId": "block-b",
+      "floorId": "b-1",
+      "roomId": "b-1-robotics",
+      "eventId": null,
+      "note": "Provisional track anchor only. No event name, date, venue or programme is confirmed."
+    },
+    {
+      "id": "signal-culture",
+      "label": "CULTURE SIGNAL",
+      "track": "culture",
+      "kind": "track",
+      "status": "unverified",
+      "position": [0, 0, 42],
+      "eventId": null,
+      "note": "The outdoor stage is a prototype landmark. No performance or venue is confirmed."
+    },
+    {
+      "id": "signal-play",
+      "label": "PLAY SIGNAL",
+      "track": "play",
+      "kind": "track",
+      "status": "unverified",
+      "position": [-31, 0, 37],
+      "eventId": null,
+      "note": "A prototype play yard, not a confirmed TSDC venue. The final programme will replace this anchor."
+    },
+    {
+      "id": "registration-desk",
+      "label": "REGISTRATION / TBA",
+      "track": "info",
+      "kind": "info",
+      "status": "unverified",
+      "position": [15, 0, 30],
+      "eventId": null,
+      "note": "No registration link has been released. This kiosk marks where official information will appear when TSDC supplies it."
+    }
+  ]
+}

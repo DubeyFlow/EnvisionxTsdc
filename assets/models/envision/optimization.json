@@ -1,0 +1,11 @@
+{
+  "source": "assets/models/envision/field-car.glb",
+  "target": "assets/models/envision/field-car-optimized.glb",
+  "beforeBytes": 1241800,
+  "afterBytes": 158344,
+  "savedPercent": 87.25,
+  "compression": "EXT_meshopt_compression",
+  "encoder": "meshoptimizer 0.22.0",
+  "tools": "glTF Transform 4.2.1",
+  "rigNamesPreserved": true
+}

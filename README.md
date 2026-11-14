@@ -1,0 +1,99 @@
+# ENVISION — Take your own route
+
+ENVISION is a browser-native playable city website for the college festival project at Thakur Shyamnarayan Degree College, Kandivali East, Mumbai.
+
+**The city is the homepage.** `index.html` mounts the full-screen district, car and controls directly. Its optional nine-second cinematic introduction leads into driving. Skip and Quick Browse are immediately available.
+
+## Run locally
+
+Serve the project over HTTP using any static server. Optional Node development server:
+
+```powershell
+node scripts/serve.mjs
+```
+
+Open [the root city](http://127.0.0.1:8000/). Three.js r170 loads through the import map. No framework, bundler or Node runtime is needed in the deployed website. The former `city.html` link redirects once to the root before booting the app.
+
+## Current physical destinations
+
+- ENVISION HQ → full-screen About ENVISION view.
+- Event Arena → Events view.
+- Registration Hub → Registration view with official-link/pending state.
+- Campus Navigation Center → full-screen demonstration floor-map tools, building/floor selection, room hotspots, directory, search and zoom/fit.
+- Schedule Station → Schedule view.
+- Media Garage → Gallery view.
+- Game Arcade → three existing playable mini-games.
+- TSDC Building → verified-information/pending College view.
+
+The fictional city uses replaceable development architecture. Phase 10 adds an original local Field Car GLB, authored cockpit, shared surface artwork, detailed entrances, background depth, local licensed Anton typography and optional synthesized city audio. These assets have not received final-art approval. Floor maps remain explicitly unverified demonstrations.
+
+All eight are physical destinations with distinct replaceable graybox silhouettes, 3D signs, doorways, marked bays and connected driveways. Quick Browse is a secondary shortcut to those same full-screen views. Unsupplied official dates, event listings, registration endpoint, photographs, real plans and scans remain honestly unpublished. See [PHASE5_REPORT.md](PHASE5_REPORT.md) for the asset gaps and full acceptance record.
+
+Phase 7 adds destination-specific editorial pages, a shared verified programme with event details/filtering and a timeline, a complete gated registration client, a full-screen photo/film viewer, and a lazy-loaded arcade shelf. College facts include official source links; historical ENVISION 2025 information is clearly dated. Current programme/media/registration details are still pending, as confirmed by the project owner. See [PHASE7_REPORT.md](PHASE7_REPORT.md) and [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
+
+Phase 8 replaces the campus UI with a dedicated image-relative map: multi-floor navigation, rectangle/polygon hotspots, cross-floor room/department/event search, pan/pinch/zoom, fit/reset, local image preview and shareable floor/room links. It preserves 3 buildings, 7 floors and 33 prototype room IDs, all explicitly demonstrations. Actual TSDC plans/scans remain unsupplied. See [PHASE8_REPORT.md](PHASE8_REPORT.md) and [CAMPUS_MAP_GUIDE.md](CAMPUS_MAP_GUIDE.md).
+
+Phase 9 adds the original optional District in Motion introduction: identity/type, real-city camera shots, street dolly and car/chase handoff. Skip and Quick Browse work while loading; sound is explicitly enabled and muted by the visitor. Reduced motion uses direct entry. Replay is in Controls, and store returns never replay the sequence. See [PHASE9_REPORT.md](PHASE9_REPORT.md) and [INTRODUCTION_GUIDE.md](INTRODUCTION_GUIDE.md).
+
+Phase 10 polishes the existing environment, vehicle, camera, store doors, paper transitions and HUD. It preserves the controller/road graph/content architecture and shortens the intro to nine seconds. See [PHASE10_REPORT.md](PHASE10_REPORT.md) for screenshots, actual assets, test evidence and the comparison with the approved creative direction.
+
+Phase 11 adds **? → Graphics & accessibility**, saved graphics/motion preferences, adaptive resolution, shadow scaling, instanced scenery, background LOD, an 87.25% smaller Meshopt car, KTX2 support, lazy page modules and scoped future-interior loading. Store/utility overlays stop city work; native keyboard activation, touch cancellation, page mute and WebGL fallback remain accessible. See [PERFORMANCE_GUIDE.md](PERFORMANCE_GUIDE.md) and [PHASE11_REPORT.md](PHASE11_REPORT.md).
+
+## Store interaction
+
+Drive past a store: it may be labelled, but its page never opens automatically.
+
+Stop inside its configured interaction zone at ≤0.22 m/s: an Enter Store prompt appears. E, Enter or the prompt button rechecks the actual car state before entering.
+
+Entry saves the vehicle and camera, pauses controls and plays a short entrance transition. Only the selected section opens, as a full-screen responsive view. Exit Store reverses the transition and restores the same car position/orientation, wheel state and camera mode. It does not reload the app, restart an intro, reset progress or create another renderer.
+
+Auto Drive uses the same car/controller and interaction conditions. It stops in the bay and offers entry; entering remains explicit.
+
+Phase 6 adds collision-aware A*, rounded waypoints, turn/parking speed control, route distance and a marked destination on the mini-map. M or Find a store opens the eight-stop navigator. Manual steering/pedals, Escape or Cancel Auto Drive return control to the visitor; C remains available while navigating. Graph/proxy changes trigger route recalculation, while invalid routes produce a recovery message. See [PHASE6_REPORT.md](PHASE6_REPORT.md) for tuning, changed files and acceptance evidence.
+
+Quick Browse can open a view directly without moving the car. URLs use `#store/hq`, `#store/campus`, etc. Browser Back/Forward routes between city and section views without document reloads.
+
+## Controls
+
+| Control | Action |
+| --- | --- |
+| WASD / arrows | Accelerate, brake then reverse, steer |
+| C | Chase/cockpit camera |
+| E / Enter | Enter the eligible nearby store |
+| R | Nearest validated safe-road reset |
+| M | Destination navigator |
+| Escape | Exit the current section / cancel Auto Drive |
+| Touch controls | Steering, pedals, camera, reset and Enter Store |
+
+Forms and content views do not capture driving shortcuts. Content transitions lock driving. Utility dialogs stop the car and clear held inputs.
+
+## Architecture
+
+`src/city/config.js` is the single source for store IDs, section keys, world status, geometry transforms, interaction zones, parking poses, entrance cameras and automatic-navigation waypoints.
+
+`StoreFlow.js` owns explicit transitions: INTRO, CITY_DRIVING, CITY_AUTODRIVE, STORE_INTERACTION, STORE_TRANSITION, STORE_PAGE, RETURN_TO_CITY.
+
+`CityApp.js` owns one simulation/render loop. RoadNetwork, CollisionWorld, CarController, InputManager, DrivingCamera, CityScene, Materials and AssetRegistry remain modular. `DestinationManager.js` handles secondary navigation, full-screen section routing and focus; `StoreViews.js` mounts one selected content view.
+
+The existing city renderer stays mounted during store visits. FrameLoop owns one scheduled city callback at a time. Entrance transitions can be cancelled into a safe return without opening a stale section. Campus schematics use DOM/SVG and do not create a second renderer. The existing three canvas action games are reused with scoped keyboard cleanup and teardown. Resource disposal is idempotent. Browser-cache restores resume the existing session.
+
+Legacy `explore.html`, `campus.html`, `room.html` and `preview.html` remain as independent reference/utilities; they are not the root website or store routing mechanism.
+
+## Tests and browser status
+
+```powershell
+npm ci --ignore-scripts
+npm test
+```
+
+103 tests pass, retaining the road-start matrix, store-to-store routes and continuous eight-store tour. Phase 11 adds adaptive-quality/cadence, compressed-rig/batching, scope/disposal, settings, keyboard/touch and live reduced-motion checks. Optional development dependencies support tests and asset production; the website remains browser-native and buildless. No physical-device FPS target is claimed.
+
+The offline CPU geometry check uses installed pinned Three.js r170: `node scripts/verify-city-geometry.mjs`. All eight meshes, bounds, entrance anchors, material batching, street/car construction, 541 intro samples and exact camera handoff pass. No art files are downloaded by this check.
+
+The in-app browser bridge remains unavailable. Actual localhost rendering is checked in isolated headless Brave using pinned local copies of the same CDN dependencies. `npm run test:browser` expects the dev server at port 8000 and an installed compatible browser; it uses no personal profile. Phase 11 evidence includes both cameras, store returns, touch/pinch, five device layouts, axe audits, compressed texture upload/fallback, WebGL failure and resource teardown. Results are in `artifacts/phase11/`; Phase 10 captures remain historical. Physical phones/tablets, audible mix, final art and sustained desktop/mobile FPS targets remain unqualified. No deployment was performed.
+
+## Recovery and detailed change report
+
+The obsolete landing implementation was removed only after a verified, recoverable checkpoint of all 89 original project files. See [ARCHITECTURE_CORRECTION_REPORT.md](ARCHITECTURE_CORRECTION_REPORT.md) for backup hash, recovery instructions, every changed/removed file and verification limits. Keep `backups/` outside public deployment artifacts.
+
+Design specifications remain [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md), [CITY_LAYOUT.md](CITY_LAYOUT.md) and [ASSET_MANIFEST.md](ASSET_MANIFEST.md).

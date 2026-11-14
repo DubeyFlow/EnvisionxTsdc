@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "warnings": [],
+  "snapshot": {
+    "quality": {
+      "preset": "auto",
+      "level": "high",
+      "dpr": 1,
+      "maxDpr": 1.75,
+      "minDpr": 1,
+      "shadowSize": 2048,
+      "shadowHz": 30,
+      "detailDistance": 190,
+      "signSize": 1024,
+      "anisotropy": 4,
+      "samples": 38,
+      "totalFrames": 38,
+      "meanFps": 97.7366255144033,
+      "p50Ms": 7,
+      "p95Ms": 48.600000000000136,
+      "stallsOver100Ms": 0
+    },
+    "render": {
+      "frame": 82,
+      "calls": 82,
+      "triangles": 37220,
+      "points": 0,
+      "lines": 0
+    },
+    "vehicle": "field-car-optimized.glb"
+  },
+  "low": {
+    "shadows": false,
+    "shadow": 2048,
+    "dpr": 1,
+    "motion": true
+  },
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "optimizedRequests": 1
+}

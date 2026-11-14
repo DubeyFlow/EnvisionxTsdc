@@ -1,0 +1,14 @@
+import { NodeIO,PropertyType } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { dedup,weld,meshopt } from '@gltf-transform/functions';
+import { MeshoptEncoder,MeshoptDecoder } from 'meshoptimizer';
+import { stat,writeFile } from 'node:fs/promises';
+await Promise.all([MeshoptEncoder.ready,MeshoptDecoder.ready]);
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const source='assets/models/envision/field-car.glb',target='assets/models/envision/field-car-optimized.glb',doc=await io.read(source);
+await doc.transform(weld({cleanup:false}),dedup({propertyTypes:[PropertyType.ACCESSOR,PropertyType.MESH]}),meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeNormal:12,quantizeTexcoord:14}));
+const required=['Body','Cockpit','SteeringWheel','Instrument',...['FL','FR','RL','RR'].flatMap(id=>['Pivot_'+id,'Wheel_'+id])];
+for(const name of required)if(!doc.getRoot().listNodes().some(node=>node.getName()===name))throw Error('Optimization lost rig node '+name);
+await io.write(target,doc);const before=(await stat(source)).size,after=(await stat(target)).size;
+const result={source,target,beforeBytes:before,afterBytes:after,savedPercent:Math.round((1-after/before)*10000)/100,compression:'EXT_meshopt_compression',encoder:'meshoptimizer 0.22.0',tools:'glTF Transform 4.2.1',rigNamesPreserved:true};
+await writeFile('assets/models/envision/optimization.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
