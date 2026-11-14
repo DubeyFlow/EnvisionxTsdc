@@ -10,6 +10,13 @@ import { buildEnvironment } from './EnvironmentArt.js';
 import { bindFieldCar } from './FieldCar.js';
 import { batch } from './StaticBatch.js';
 import { reducedMotion } from './MotionPreference.js';
+import { HQFacade } from './neon/HQFacade.js';
+import { NightLighting } from './neon/NightLighting.js';
+import { applyNightMaterials } from './neon/NeonMaterials.js';
+import { HQStreetscape } from './neon/HQStreetscape.js';
+import { HQ_ASSET, HQ_CONTEXT_ASSET, HQ_COLLISION_HEIGHT, HQ_CONTEXT } from './neon/district-config.js';
+import { RoadSurface } from './neon/RoadSurface.js';
+import { shareTextures } from './neon/SharedTextures.js';
 
 function batchCar(car){
   for(const name of ['Body','Cockpit','Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR']){const part=car.root.getObjectByName(name);if(part)batch(part);}
@@ -23,34 +30,35 @@ export class CityScene {
       this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       this.renderer.setPixelRatio(1);
       this.assets.configure(this.renderer);
-      this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.18;
+      this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
       this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      this.scene = this.assets.own(new THREE.Scene()); this.scene.background = new THREE.Color('#d4dfdc'); this.scene.fog = new THREE.Fog('#d4dfdc', 110, 230);
-      this.scene.add(new THREE.HemisphereLight('#edf4f4', '#8e957e', 1.75));
-      const sun = this.sun = new THREE.DirectionalLight('#fff0d3', 3.1); sun.position.set(-80, 110, 65); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-      Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 1, far: 320 }); sun.shadow.normalBias = .12; sun.shadow.bias = -.00015; this.scene.add(sun);
+      this.scene = this.assets.own(new THREE.Scene());
+      this.lighting = new NightLighting(this.scene, DESTINATIONS.find(d=>d.id==='hq')); this.sun = this.lighting.moon;
       // A tiny generated studio environment supplies soft paint/glass reflections.
       // It adds no lights, cube-camera loops, external HDR downloads or bloom.
       const pmrem=new THREE.PMREMGenerator(this.renderer),room=new RoomEnvironment();
-      this.environment=pmrem.fromScene(room,.025, .1,100);this.scene.environment=this.environment.texture;this.scene.environmentIntensity=.3;room.dispose();pmrem.dispose();
+      let panel=0;room.traverse(o=>{if(o.material?.isMeshBasicMaterial)o.material.color.set(['#327c9c','#7c3c67','#c58c52'][panel++%3]);else if(o.material?.color)o.material.color.set('#364b66');});
+      this.environment=pmrem.fromScene(room,.025, .1,100);this.scene.environment=this.environment.texture;this.scene.environmentIntensity=.35;room.dispose();pmrem.dispose();
       this.renderer.info.autoReset=false;
       this.camera = new THREE.PerspectiveCamera(50, 1, .08, 500);
       this.rig = new DrivingCamera(this.camera, reducedMotion(), collision);
       onProgress('Lighting and camera prepared. Building the connected street…');
-      const m = this.materials = new Materials(this.assets), street = new THREE.Group(); buildStreet(street, roads, m); buildEnvironment(street,m); batch(street); this.scene.add(street);
+      const m = this.materials = new Materials(this.assets), street = new THREE.Group(); applyNightMaterials(m); buildStreet(street, roads, m); buildEnvironment(street,m); batch(street); this.scene.add(street);
       this.landmarks = new Map(); this.optionalModels = [];
       for (const d of DESTINATIONS) {
         const fallback = buildLandmark(d, m);
         // Glazing and thin metal trim receive lighting without extra caster draws.
         fallback.traverse(o=>{if(o.material===m.glass||o.material===m.steel)o.castShadow=false;});
-        batch(fallback); this.scene.add(fallback); collision.addBox(d.x, d.z, d.width, d.depth, d.height + 3);
-        this.landmarks.set(d.id, fallback);
+        batch(fallback); this.scene.add(fallback); collision.addBox(d.x, d.z, d.width, d.depth, d.id==='hq'?HQ_COLLISION_HEIGHT:d.height + 3);
+        if(d.id==='hq') { this.hq = new HQFacade(d,m); this.hq.root.visible=false;this.scene.add(this.hq.root);this.hqFallback=fallback;this.landmarks.set(d.id,this.hq.root); }
+        else this.landmarks.set(d.id, fallback);
         // Slots intentionally null until real optimised assets exist. No probing or speculative requests.
         if (d.model) this.optionalModels.push({ destination: d, fallback });
       }
       collision.addBox(0, 26, 5, 2, 7);
       for (const x of [-13, 13]) collision.addBox(x, 29, 5, 1.2, 1);
       this.car = batchCar(buildCar(m)); this.scene.add(this.car.root); this.assets.own(this.scene);
+      this.hqStreet=new HQStreetscape(this.scene,this.hq,m);this.hqStreet.root.visible=false;this.roadSurface=new RoadSurface(this.scene,m);
       this.reduced=reducedMotion();this.doorOpen=0;this.shadowClock=Infinity;
       this.doors=[...this.landmarks].map(([id,root])=>({id,left:root.getObjectByName('DoorLeft'),right:root.getObjectByName('DoorRight')}));
       this.detailLods=[];this.scene.traverse(o=>{if(o.isLOD)this.detailLods.push(o);});
@@ -59,12 +67,14 @@ export class CityScene {
       this.renderer.domElement.setAttribute('aria-hidden', 'true'); container.append(this.renderer.domElement);
       this.renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); onLost(); }, { signal: this.abort.signal });
       this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container); this.resize();
+      // The hero shell streams during the existing intro, without delaying Skip.
+      this.heroStatus='loading';this.hqPromise=this.loadHQ();
     } catch (error) { this.dispose(); throw error; }
   }
   highlight(id) {
     if (id === this.highlighted) return; this.highlighted = id;
     for (const [storeId, root] of this.landmarks) root.traverse(o => {
-      if (o.material?.isMeshBasicMaterial && o.material.map) o.material.color.set(storeId === id ? '#fff3b7' : '#ffffff');
+      if (o.material?.isMeshBasicMaterial && o.material.map && !o.material.userData.environmentGraphic) o.material.color.set(storeId === id ? '#fff3b7' : '#ffffff');
       if(o.name==='ThresholdStripe')o.material.emissiveIntensity=storeId===id?.35:0;
     });
   }
@@ -79,8 +89,19 @@ export class CityScene {
     this.renderer.shadowMap.autoUpdate=false;this.renderer.shadowMap.needsUpdate=enabled;this.shadowClock=Infinity;
     for(const lod of this.detailLods)lod.levels[1].distance=quality.detailDistance;
     this.materials.setQuality(quality);this.resize();
+    this.lighting.setQuality(quality);
+    this.hq.broadcast.setQuality(quality);
+    this.roadSurface.setQuality(quality);void this.configureEffects();
+    this.shadowLODClock=Infinity;
   }
   setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
+  async loadHQ() {
+    const model=await this.assets.model(HQ_ASSET);if(this.disposed)return;
+    if(!model){this.heroStatus='fallback';return;}
+    try {this.hq.install(model);this.hqStreet.installContext(model,HQ_CONTEXT.slice(0,1));this.hq.root.visible=true;this.hqStreet.root.visible=true;this.assets.releaseGeometry(this.hqFallback);this.hqFallback=null;this.heroStatus='ready';this.renderer.shadowMap.needsUpdate=true;this.contextPromise=this.loadHQContext(model);}
+    catch(error){this.heroStatus='fallback';console.warn('[City] HQ asset alignment unavailable; previous facade retained.',error);}
+  }
+  async loadHQContext(reference){const model=await this.assets.model(HQ_CONTEXT_ASSET);if(!model||this.disposed)return;this.sharedContextTextures=shareTextures(reference,model);model.traverse(o=>{for(const m of[].concat(o.material||[]))if(/FakeInterior/.test(m.name)){m.emissive.set('#f4c089');m.emissiveMap=m.map;m.emissiveIntensity=.42;}});this.hqStreet.installContext(model,HQ_CONTEXT.slice(1));}
   loadOptionalAssets() {
     if (this.optionalPromise) return this.optionalPromise;
     this.optionalPromise = (async () => {
@@ -96,17 +117,31 @@ export class CityScene {
       }
     })(); return this.optionalPromise;
   }
-  resize() { if (this.disposed) return; const w = this.container.clientWidth, h = this.container.clientHeight; this.renderer.setSize(w, h, false); this.camera.aspect = w / Math.max(h, 1); this.camera.updateProjectionMatrix(); }
+  async configureEffects(){
+    if(this.disposed)return;
+    if(this.quality?.level!=='high'){this.effects?.dispose();this.effects=null;return;}
+    try {this.effectsModule??=import('./neon/NightEffects.js');const {NightEffects}=await this.effectsModule;if(this.disposed||this.quality?.level!=='high'||this.effects)return;this.effects=new NightEffects(this.renderer,this.scene,this.camera);this.resize();}
+    catch(error){if(!this.disposed)console.warn('[City] Bloom unavailable; direct night render retained.',error);}
+  }
+  resize() { if (this.disposed) return; const w = this.container.clientWidth, h = this.container.clientHeight; this.renderer.setSize(w, h, false); this.camera.aspect = w / Math.max(h, 1); this.camera.updateProjectionMatrix();this.effects?.resize(w,h,this.renderer.getPixelRatio()); }
   render(pose, dt, overview) {
     if (this.disposed) return;
+    this.environmentTime=((this.environmentTime||0)+Math.max(0,dt))%600;
+    this.hq.update(this.environmentTime,this.reduced,this.highlighted==='hq',this.camera.position.distanceTo(this.hq.root.position)<95);this.lighting.update(this.environmentTime,this.reduced);
     this.rig.update(pose, dt, overview);
+    this.shadowLODClock=(this.shadowLODClock||0)+dt;
+    if(this.shadowLODClock>.5){this.shadowLODClock=0;let changed=false;
+      for(const root of this.landmarks.values()){const distance=Math.hypot(root.position.x-pose.x,root.position.z-pose.z),enabled=this.quality?.level==='high'||this.quality?.level==='medium'&&distance<85;
+        root.traverse(o=>{if(!o.isMesh)return;if(o.userData.nightCaster===undefined)o.userData.nightCaster=o.castShadow;const next=o.userData.nightCaster&&enabled;if(o.castShadow!==next){o.castShadow=next;changed=true;}});
+      }if(changed)this.renderer.shadowMap.needsUpdate=true;
+    }
     const nearEye = Math.hypot(this.camera.position.x - pose.x, this.camera.position.z - pose.z) < 2.2;
     this.car.update(pose, this.rig.firstPerson && !overview && ((!this.rig.cinematic && !this.rig.scripted) || nearEye), dt);
     const entering=this.storeState==='STORE_TRANSITION'||this.storeState==='STORE_PAGE';
     this.doorOpen+=(Number(entering)-this.doorOpen)*(this.reduced?1:1-Math.exp(-dt*7));
     for(const {id,left,right}of this.doors){const amount=id===this.activeStore?this.doorOpen:0;if(left)left.position.x=-1.06-amount*1.9;if(right)right.position.x=1.06+amount*1.9;}
     this.shadowClock+=dt;if(this.quality?.shadowHz&&this.shadowClock>=1/this.quality.shadowHz){this.renderer.shadowMap.needsUpdate=true;this.shadowClock=0;}
-    const started=performance.now();this.renderer.info.reset();this.renderer.render(this.scene, this.camera);this.cpuRenderMs=performance.now()-started;
+    const started=performance.now();this.renderer.info.reset();if(this.effects)this.effects.render();else this.renderer.render(this.scene, this.camera);this.cpuRenderMs=performance.now()-started;
   }
   stats(){
     const textures=new Set(),geometries=new Set();let instances=0,instanceBytes=0;
@@ -118,6 +153,6 @@ export class CityScene {
   dispose() {
     if (this.disposed) return; this.disposed = true; this.abort?.abort(); this.observer?.disconnect();
     this.scene?.traverse(o => { if (o.isLight) o.shadow?.dispose?.(); });
-    this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
+    this.effects?.dispose();this.effects=null;this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
   }
 }

@@ -44,6 +44,7 @@ function disposeResources(roots, extra = []) {
   const instances=new Set();for (const root of roots) root.traverse(o => { if(o.isInstancedMesh)instances.add(o);if (o.geometry) geometries.add(o.geometry); for (const m of [].concat(o.material || [])) materials.add(m); });
   instances.forEach(o=>o.dispose());
   for (const m of materials) for (const v of Object.values(m)) if (v?.isTexture) textures.add(v);
-  textures.forEach(t => t.dispose()); materials.forEach(m => m.dispose()); geometries.forEach(g => g.dispose());
+  const bitmaps=new Set();for(const t of textures)if(t.image?.close)bitmaps.add(t.image);
+  textures.forEach(t => t.dispose()); materials.forEach(m => m.dispose()); geometries.forEach(g => g.dispose());bitmaps.forEach(image=>image.close());
 }
 import { mediaUrl } from './content/Html.js';

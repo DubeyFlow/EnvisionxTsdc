@@ -1,0 +1,206 @@
+{
+  "source": "assets-source/neon-rebellion/buildings/Building_Small_1.gltf",
+  "contextSource": "assets-source/neon-rebellion/buildings/Building_Medium_2_001.gltf",
+  "textures": [
+    {
+      "original": "T_RedBrick_Normal.png",
+      "sha256": "147f14d7f665d2598d0d796bd02a227f6b8b0fbc790c3e0737b1b90128101c93",
+      "width": 512,
+      "height": 512,
+      "bytes": 662145,
+      "format": "image/png"
+    },
+    {
+      "original": "T_RedBrick_BaseColor.png",
+      "sha256": "ea85bfc02c4c807265a85f7ab50656f7eaa19f6567301d362d78c1d06da161ab",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 55656,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_RedBrick_ORM.png",
+      "sha256": "dfba8a1da5ca7dcff1b707a051e82717e93013c2ad36c93b7a41b0f331414b70",
+      "width": 512,
+      "height": 512,
+      "bytes": 313519,
+      "format": "image/png"
+    },
+    {
+      "original": "T_Trim_Normal.png",
+      "sha256": "95fa43093067956fa6e206408f3e2f2302c18c7453b75a02f6e29fe57e2cd041",
+      "width": 512,
+      "height": 512,
+      "bytes": 411620,
+      "format": "image/png"
+    },
+    {
+      "original": "T_Trim_BaseColor.png",
+      "sha256": "c3334902f8315783477eec63e2d462f8cefedf9c55b41ef452d8374b5603f08e",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 63842,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_Trim_ORM.png",
+      "sha256": "52449f201ad3cf606a2eb2972702b10051c369cdc67b6fadd109502b4735d7fb",
+      "width": 512,
+      "height": 512,
+      "bytes": 293787,
+      "format": "image/png"
+    },
+    {
+      "original": "T_MetalConcrete_Normal.png",
+      "sha256": "93f95a96c32b27820c590301f00f5ba1d23d4054046d92bf6d58adbf23007419",
+      "width": 512,
+      "height": 512,
+      "bytes": 465446,
+      "format": "image/png"
+    },
+    {
+      "original": "T_MetalConcrete_BaseColor.png",
+      "sha256": "adae656323f15cd2c3f1a6453685cb1ca104b700dc114076137cb3a4c253d3d0",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 29712,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_MetalConcrete_ORM.png",
+      "sha256": "c4d35f684d20c47f199bea2fbe098d60a000fa7d1489df0f00a4c3c1ace4fcb7",
+      "width": 512,
+      "height": 512,
+      "bytes": 247041,
+      "format": "image/png"
+    },
+    {
+      "original": "T_lit_interior_2.png",
+      "sha256": "83c3f1b2ad84b65aab88d5744e6997730a04140e41d230e2cecfe9bfb2ae0559",
+      "width": 512,
+      "height": 512,
+      "bytes": 19086,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_lit_interior_1.png",
+      "sha256": "d20aa9f249a506eb145d76e264e59667cec4bef66c07e4baace6583a28cc3be4",
+      "width": 512,
+      "height": 512,
+      "bytes": 37098,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_Concrete_Normal.png",
+      "sha256": "e4de917d2506bff4b17d44380a136336cf16e5ea828edfdb8981f4f27e30a86a",
+      "width": 512,
+      "height": 512,
+      "bytes": 452572,
+      "format": "image/png"
+    },
+    {
+      "original": "T_Concrete_BaseColor.png",
+      "sha256": "697276f680b34d6321e6b06da208a0fc3516db372d4a7de543fc2c33e895f482",
+      "width": 512,
+      "height": 512,
+      "bytes": 9120,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_Concrete_ORM.png",
+      "sha256": "be17636c061a7c6c4f4bf23c3887a3f894da0e88394e233926e816c735a49244",
+      "width": 512,
+      "height": 512,
+      "bytes": 157586,
+      "format": "image/png"
+    },
+    {
+      "original": "T_dark_interior.png",
+      "sha256": "59e5c77292953d93c3cd239c2f06d4e80e393761195da66d886d3887ad59f1dc",
+      "width": 512,
+      "height": 512,
+      "bytes": 19958,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_Concrete_Asphalt_BaseColor.png",
+      "sha256": "a37ca932c4287a67d9cf7f78997b5cc4b026ca7319a4c8454132d076307ca5cf",
+      "width": 512,
+      "height": 512,
+      "bytes": 4854,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_MarbleFloor_Normal.png",
+      "sha256": "52ba88ccfd35f072a51d11c31cdfb6e6ea8cde641ab4521115994d2c3216b451",
+      "width": 512,
+      "height": 512,
+      "bytes": 196294,
+      "format": "image/png"
+    },
+    {
+      "original": "T_MarbleFloor_BaseColor.png",
+      "sha256": "a01f57e2976d3af21a59f1ae18e12be84d2acae7ba3e93d184d2874224f737c0",
+      "width": 512,
+      "height": 512,
+      "bytes": 13722,
+      "format": "image/webp"
+    },
+    {
+      "original": "T_MarbleFloor_ORM.png",
+      "sha256": "95008e79cdba191b525afce2a95452fe28934efd5546d35919c24ea6cbcc0c22",
+      "width": 512,
+      "height": 512,
+      "bytes": 248615,
+      "format": "image/png"
+    }
+  ],
+  "output": {
+    "file": "assets/models/neon/hq-shell.glb",
+    "bytes": 4132128,
+    "sha256": "fe2d4aabc0b53ae46978c39cf94fa7f2dcd6fe9b94450caf646e3061514dc850",
+    "metadata": {
+      "generator": "glTF-Transform v4.2.1",
+      "version": "2.0"
+    },
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 1,
+    "primitives": 13,
+    "triangles": 18344,
+    "nodes": [
+      "Building_Small_1"
+    ],
+    "skins": [],
+    "clips": [],
+    "images": 19,
+    "dependencies": []
+  },
+  "contextOutput": {
+    "file": "assets/models/neon/hq-context.glb",
+    "bytes": 3535112,
+    "sha256": "5aca5a32c8445e977289c2632ddd7d6684e01d905255b0b746a32190fdb7fb7b",
+    "metadata": {
+      "generator": "glTF-Transform v4.2.1",
+      "version": "2.0"
+    },
+    "extensions": [
+      "EXT_meshopt_compression",
+      "KHR_mesh_quantization"
+    ],
+    "meshes": 1,
+    "primitives": 12,
+    "triangles": 25612,
+    "nodes": [
+      "Building_Medium_2.001"
+    ],
+    "skins": [],
+    "clips": [],
+    "images": 15,
+    "dependencies": []
+  },
+  "license": "CC0 1.0 / Quaternius Downtown City MegaKit Standard",
+  "modifications": "Three close-view colour maps at 1K, other colour/data maps at 512px; Meshopt geometry, originals unchanged."
+}

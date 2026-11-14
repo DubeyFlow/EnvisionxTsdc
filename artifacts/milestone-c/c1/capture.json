@@ -1,0 +1,43 @@
+{
+  "hero": "ready",
+  "asset": "assets/models/neon/hq-shell.glb",
+  "stats": {
+    "drawCallsIncludingShadows": 58,
+    "trianglesIncludingShadows": 62524,
+    "cpuRenderMs": 1.300000000745058,
+    "geometryBuffersBytes": 5437924,
+    "estimatedTextureBytes": 110974293,
+    "instances": 817,
+    "detailLods": 12,
+    "gpuResources": {
+      "geometries": 185,
+      "textures": 58
+    },
+    "dpr": 1,
+    "shadows": true,
+    "shadowSize": 2048
+  },
+  "hqChildren": [
+    "",
+    "EntranceDoors",
+    "",
+    "Entrance",
+    "MegaKit_HQ_Tower",
+    "MegaKit_HQ_Tower"
+  ],
+  "rendererCount": 1,
+  "errors": [],
+  "warnings": [],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "requests": [
+    "http://127.0.0.1:8000/assets/models/neon/hq-shell.glb",
+    "http://127.0.0.1:8000/assets/models/envision/field-car-optimized.glb"
+  ]
+}

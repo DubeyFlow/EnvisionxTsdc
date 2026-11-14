@@ -1,6 +1,14 @@
 # ENVISION: Neon Rebellion — design system
 
-Production specification for C–H, **not a completed city/page restyle**. Approved Phase 12 direction replaces the older daylight palette while retaining the requirement for readable, original ENVISION identity. The production city remains unchanged during A/B.
+Production specification for C–H. Approved Phase 12 direction replaces the older daylight palette while retaining readable, original ENVISION identity. A/B left production art unchanged; the subsequent C delivery implements the **HQ benchmark district**, not a completed city/page restyle. D–I remain unstarted.
+
+## Implemented C benchmark / review limits
+
+HQ now uses the verified Small/Mid-size MegaKit shells, an original split-E crown, oversized ENVISION broadcast graphic with TSDC/Mumbai identity, recessed cyan-framed entry, amber path and magenta/cyan facade light. Original furniture/planters/service equipment, raised cables and a three-building rear layer add local density. The actual footprint stays within the registry while the new crown reaches ~26.9 m. See [C visual review](MILESTONE_C_VISUAL_REVIEW.md) for actual screenshots and rejected first-pass details.
+
+Implemented: blue fog/hemisphere, directional key plus three local HQ pools, High-only .19-strength / 1.25-threshold bloom, 8 Hz maximum billboard canvas updates, reduced-motion/store-page suspension, shared imported atlases, preset-aware shadows and frustum/instance reuse. Road roughness uses soft damp patches; selective reflected-light streaks are authored approximations, not live scene mirrors. No SSR, per-frame cube cameras, added particle spray, NPCs or traffic. Existing intro, HUD and content pages retain their prior composition; later G/H design below remains a specification.
+
+The first HQ benchmark supports the visual language, but does not certify AAA quality, three-observer sign recognition, a complete metropolis or physical-device performance. The arrival plaza and seven other facades remain visibly less developed. Desktop P95 exceeds the strict 20 ms gate; short measured Medium/Low desktop runs include two >100 ms stalls each. High is close to its draw budget. Preserve these review limits when planning the next stage.
 
 ## Identity: a city transmitting an event
 

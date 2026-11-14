@@ -1,8 +1,9 @@
 import { AssetRegistry } from '../city/AssetRegistry.js';
 function disposeEntry(entry) {
-  const skeletons = new Set(), images = new Set();
-  entry.gltf?.scene.traverse(o => { if (o.skeleton) skeletons.add(o.skeleton); for (const m of [].concat(o.material || [])) for (const v of Object.values(m)) if (v?.isTexture && v.image?.close) images.add(v.image); });
-  skeletons.forEach(s => s.dispose()); entry.owner.dispose(); images.forEach(image => image.close());
+  const skeletons = new Set();
+  entry.gltf?.scene.traverse(o => { if (o.skeleton) skeletons.add(o.skeleton); });
+  // AssetRegistry now owns bitmap closing; each skeleton still owns its palette.
+  skeletons.forEach(s => s.dispose()); entry.owner.dispose();
 }
 // At most two completed models remain cached. The city registry and session are
 // never instantiated here. Its existing codecs/ownership implementation is reused.

@@ -1,0 +1,49 @@
+{
+  "hero": "ready",
+  "asset": "assets/models/neon/hq-shell.glb",
+  "sharedContextTextures": {
+    "sharedSlots": 19,
+    "removedTextures": 15
+  },
+  "stats": {
+    "drawCallsIncludingShadows": 97,
+    "trianglesIncludingShadows": 140153,
+    "cpuRenderMs": 1.299999998882413,
+    "geometryBuffersBytes": 7810232,
+    "estimatedTextureBytes": 116217173,
+    "instances": 854,
+    "detailLods": 12,
+    "gpuResources": {
+      "geometries": 209,
+      "textures": 76
+    },
+    "dpr": 1,
+    "shadows": true,
+    "shadowSize": 2048
+  },
+  "hqChildren": [
+    "",
+    "EntranceDoors",
+    "",
+    "Entrance",
+    "MegaKit_HQ_Tower",
+    "MegaKit_HQ_Tower"
+  ],
+  "rendererCount": 1,
+  "shotMethod": "arrival uses the existing intro establishing camera and spawn pose; third-person uses a valid stationary HQ pose facing its entrance; other shots are explicit QA art cameras; hero-clean temporarily hides HUD only",
+  "errors": [],
+  "warnings": [],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "requests": [
+    "http://127.0.0.1:8000/assets/models/neon/hq-shell.glb",
+    "http://127.0.0.1:8000/assets/models/envision/field-car-optimized.glb",
+    "http://127.0.0.1:8000/assets/models/neon/hq-context.glb"
+  ]
+}

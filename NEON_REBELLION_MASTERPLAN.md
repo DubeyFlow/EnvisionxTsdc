@@ -1,6 +1,6 @@
 # ENVISION: Neon Rebellion — production masterplan
 
-14 November 2026. **Execution scope: A and B only. C–I require the user's next approval. No deployment.** The latest Phase 12 request supersedes the earlier daylight/bright-punk art constraints in AGENTS.md and CREATIVE_DIRECTION.md. It preserves their city-as-homepage, accessibility, content accuracy and engineering contracts.
+14 November 2026. **A/B completed; the subsequently approved Milestone C HQ benchmark district is implemented through C1–C4. D–I have not started and require approval. No deployment.** The latest Phase 12 request supersedes the earlier daylight/bright-punk art constraints in AGENTS.md and CREATIVE_DIRECTION.md. It preserves their city-as-homepage, accessibility, content accuracy and engineering contracts.
 
 ## A — audited foundation and recovery
 
@@ -75,4 +75,12 @@ Proposed scene budgets, **not achieved measurements**: initial critical assets �
 
 Final performance targets remain suitable-desktop 60 FPS / midrange-mobile 30 FPS, with desktop P95 ≤20 ms and mobile ≤40 ms on sustained tests. Phase 11's desktop P95 was 20.9 ms, so its stringent P95 gate was not already met. Asset-lab measurements cannot certify the future night city.
 
-**Exact next step after approval:** place one validated small MegaKit shell within the existing HQ footprint, build its unique broadcast facade/entrance around the immutable registry coordinates, implement a preset-aware night lighting test, and rerun driving/parking/store regressions before expanding to the other seven facades. NPCs, traffic and car replacement remain later milestones.
+## Milestone C implementation status
+
+The HQ benchmark now uses two Small shells with an original portal/broadcast crown, one instanced Small backdrop and two instanced Medium backdrops. Night atmosphere, local lighting, shared textures, authored street/roof detail, damp-road roughness, restrained reflected-light approximations, bounded billboard motion and High-only threshold bloom are implemented. Exact entrance/bay/zone coordinates remain unchanged. The vertical HQ camera-obstruction proxy now covers its 26.9 m crown; XZ collision dimensions and vehicle mechanics are unchanged.
+
+Pre-C checkpoint: `a5c8cb85e0698c291d0d116b2a2ba5d74c161dce`. C delivery/evidence: [implementation report](MILESTONE_C_IMPLEMENTATION_REPORT.md) and [visual review](MILESTONE_C_VISUAL_REVIEW.md). C1 captures were inspected/refined before C2; later review corrected backwards backdrop orientation, overly blotchy roughness and cable/header overlap. Local HQ art is the benchmark; the seven other facades and sparse arrival remain below that level.
+
+Actual short host measurements: desktop ~58.6–60.0 rendered FPS, P95 20.9–21.0 ms; touch/4× CPU emulation ~30 FPS on the same RTX 3050 GPU. High/Medium/Low district peak draw counts 278/167/98 desktop; Medium's distant shadow casters are bounded to 85 m. Medium and Low each recorded two >100 ms RAF stalls. The desktop ≤20 ms P95 gate remains unmet; physical devices/sustained tours are unqualified. Estimated scene textures 110.83 MiB High and 63.83 MiB Medium/Low exclude bloom/shadow targets and driver memory. Do not interpret this as completed performance Milestone I or NPC/traffic headroom.
+
+**Next acceptance step:** review the actual HQ screenshots and limitations before approving population or further district expansion. Milestone D would begin with the validated Idle/Walk/Wave character subset, clear sidewalk reservations and a fresh measured budget; High already approaches its draw ceiling. Sports-car replacement, traffic, page redesign and cinematic expansion remain E–H. No D work is included here.

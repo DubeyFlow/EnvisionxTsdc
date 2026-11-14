@@ -1,0 +1,383 @@
+{
+  "profiles": [
+    {
+      "mobile": false,
+      "cpuThrottle": 1,
+      "preset": "high",
+      "workload": "fixed HQ art camera; actual Auto Drive to HQ and environmental updates remain active",
+      "durationMs": 15006.699999999815,
+      "performance": {
+        "preset": "high",
+        "level": "high",
+        "dpr": 1,
+        "maxDpr": 1.75,
+        "minDpr": 1,
+        "shadowSize": 2048,
+        "shadowHz": 30,
+        "detailDistance": 190,
+        "signSize": 1024,
+        "anisotropy": 4,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 901,
+        "meanRafFps": 143.62286513300262,
+        "meanRenderFps": 59.99267569997003,
+        "p50RenderMs": 14,
+        "p95RenderMs": 21,
+        "p95RafMs": 7.100000000002183,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 4.7000000001862645,
+      "maxDrawsIncludingShadows": 278,
+      "maxTrianglesIncludingShadows": 295993,
+      "scene": {
+        "drawCallsIncludingShadows": 278,
+        "trianglesIncludingShadows": 295993,
+        "cpuRenderMs": 1.7999999998137355,
+        "geometryBuffersBytes": 7810232,
+        "estimatedTextureBytes": 116217173,
+        "instances": 854,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 190,
+          "textures": 67
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 2048
+      },
+      "bloom": true,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "mobile": false,
+      "cpuThrottle": 1,
+      "preset": "medium",
+      "workload": "fixed HQ art camera; actual Auto Drive to HQ and environmental updates remain active",
+      "durationMs": 15006.200000000375,
+      "performance": {
+        "preset": "medium",
+        "level": "medium",
+        "dpr": 1,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 879,
+        "meanRafFps": 140.35812305150682,
+        "meanRenderFps": 58.60898671129573,
+        "p50RenderMs": 14,
+        "p95RenderMs": 21,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 2
+      },
+      "cpuP95Ms": 3.2999999998137355,
+      "maxDrawsIncludingShadows": 167,
+      "maxTrianglesIncludingShadows": 222679,
+      "scene": {
+        "drawCallsIncludingShadows": 167,
+        "trianglesIncludingShadows": 222679,
+        "cpuRenderMs": 4,
+        "geometryBuffersBytes": 7810232,
+        "estimatedTextureBytes": 66934101,
+        "instances": 854,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 189,
+          "textures": 35
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "bloom": false,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "mobile": false,
+      "cpuThrottle": 1,
+      "preset": "low",
+      "workload": "fixed HQ art camera; actual Auto Drive to HQ and environmental updates remain active",
+      "durationMs": 15006.00000000056,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 884,
+        "meanRafFps": 141.16032588783114,
+        "meanRenderFps": 58.88897030903385,
+        "p50RenderMs": 14,
+        "p95RenderMs": 20.900000000001455,
+        "p95RafMs": 7.099999999998545,
+        "stallsOver100Ms": 2
+      },
+      "cpuP95Ms": 3.3999999994412065,
+      "maxDrawsIncludingShadows": 98,
+      "maxTrianglesIncludingShadows": 144045,
+      "scene": {
+        "drawCallsIncludingShadows": 98,
+        "trianglesIncludingShadows": 144045,
+        "cpuRenderMs": 1.1000000005587935,
+        "geometryBuffersBytes": 7810232,
+        "estimatedTextureBytes": 66934101,
+        "instances": 854,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 189,
+          "textures": 34
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "bloom": false,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "mobile": true,
+      "cpuThrottle": 4,
+      "preset": "medium",
+      "workload": "fixed HQ art camera; actual Auto Drive to HQ and environmental updates remain active",
+      "durationMs": 15005,
+      "performance": {
+        "preset": "medium",
+        "level": "medium",
+        "dpr": 1.25,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 450,
+        "renderIntervals": 450,
+        "meanRafFps": 137.22549901696158,
+        "meanRenderFps": 30.005000833472245,
+        "p50RenderMs": 34.69999999999982,
+        "p95RenderMs": 34.899999999999636,
+        "p95RafMs": 7.100000000000364,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 13.399999999441206,
+      "maxDrawsIncludingShadows": 158,
+      "maxTrianglesIncludingShadows": 219099,
+      "scene": {
+        "drawCallsIncludingShadows": 89,
+        "trianglesIncludingShadows": 140465,
+        "cpuRenderMs": 5.2999999998137355,
+        "geometryBuffersBytes": 7810232,
+        "estimatedTextureBytes": 66934101,
+        "instances": 854,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 120,
+          "textures": 43
+        },
+        "dpr": 1.25,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "bloom": false,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    {
+      "mobile": true,
+      "cpuThrottle": 4,
+      "preset": "low",
+      "workload": "fixed HQ art camera; actual Auto Drive to HQ and environmental updates remain active",
+      "durationMs": 15004.399999999812,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 450,
+        "renderIntervals": 450,
+        "meanRafFps": 139.6229181523123,
+        "meanRenderFps": 30.004600705441508,
+        "p50RenderMs": 34.70000000000073,
+        "p95RenderMs": 34.80000000000291,
+        "p95RafMs": 7.100000000005821,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 10.900000000372529,
+      "maxDrawsIncludingShadows": 89,
+      "maxTrianglesIncludingShadows": 140465,
+      "scene": {
+        "drawCallsIncludingShadows": 89,
+        "trianglesIncludingShadows": 140465,
+        "cpuRenderMs": 4.1000000005587935,
+        "geometryBuffersBytes": 7810232,
+        "estimatedTextureBytes": 66934101,
+        "instances": 854,
+        "detailLods": 12,
+        "gpuResources": {
+          "geometries": 130,
+          "textures": 42
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "bloom": false,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  ],
+  "checks": [
+    {
+      "mobile": false,
+      "assetAudit": {
+        "hero": "ready",
+        "shared": {
+          "sharedSlots": 19,
+          "removedTextures": 15
+        },
+        "size": [
+          28.601065815457744,
+          26.91000022888184,
+          15.256011962446038
+        ],
+        "entrance": [
+          -38,
+          0.14,
+          71
+        ],
+        "closedBitmaps": 0,
+        "renderers": 1
+      }
+    },
+    {
+      "fullIntroWithImportedHQ": true,
+      "restored": {
+        "car": "{\"x\":-28.166158830731543,\"z\":54.073381961698736,\"yaw\":-2.951010327100019,\"speed\":0,\"steer\":0,\"wheel\":135.93999477644525,\"acceleration\":0,\"braking\":false}",
+        "first": true,
+        "elapsed": 9
+      }
+    },
+    {
+      "mobile": false,
+      "stableQualityCycles": [
+        {
+          "geometries": 189,
+          "textures": 34
+        },
+        {
+          "geometries": 189,
+          "textures": 34
+        },
+        {
+          "geometries": 189,
+          "textures": 34
+        }
+      ],
+      "reducedAndStorePageTextureFrozen": true,
+      "requests": [
+        "http://127.0.0.1:8000/assets/models/neon/hq-shell.glb",
+        "http://127.0.0.1:8000/assets/models/envision/field-car-optimized.glb",
+        "http://127.0.0.1:8000/assets/models/neon/hq-context.glb"
+      ],
+      "cleanup": {
+        "running": false,
+        "pending": 0,
+        "canvases": 0,
+        "geometries": 0,
+        "textures": 0,
+        "audioNodes": 0
+      }
+    },
+    {
+      "mobile": true,
+      "assetAudit": {
+        "hero": "ready",
+        "shared": {
+          "sharedSlots": 19,
+          "removedTextures": 15
+        },
+        "size": [
+          28.601065815457744,
+          26.91000022888184,
+          15.256011962446038
+        ],
+        "entrance": [
+          -38,
+          0.14,
+          71
+        ],
+        "closedBitmaps": 0,
+        "renderers": 1
+      }
+    },
+    {
+      "mobile": true,
+      "stableQualityCycles": [
+        {
+          "geometries": 170,
+          "textures": 31
+        },
+        {
+          "geometries": 170,
+          "textures": 31
+        },
+        {
+          "geometries": 170,
+          "textures": 31
+        }
+      ],
+      "reducedAndStorePageTextureFrozen": true,
+      "requests": [
+        "http://127.0.0.1:8000/assets/models/neon/hq-shell.glb",
+        "http://127.0.0.1:8000/assets/models/envision/field-car-optimized.glb",
+        "http://127.0.0.1:8000/assets/models/neon/hq-context.glb"
+      ],
+      "cleanup": {
+        "running": false,
+        "pending": 0,
+        "canvases": 0,
+        "geometries": 0,
+        "textures": 0,
+        "audioNodes": 0
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "fallback": {
+    "oldFacade": true,
+    "heroHidden": true,
+    "roofPropsHidden": true,
+    "driveable": true,
+    "cleanup": {
+      "running": false,
+      "pending": 0,
+      "canvases": 0,
+      "geometries": 0,
+      "textures": 0,
+      "audioNodes": 0
+    },
+    "expected404": true,
+    "unexpectedPageErrors": []
+  }
+}

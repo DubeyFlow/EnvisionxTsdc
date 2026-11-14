@@ -36,8 +36,8 @@ export function buildEnvironment(root,m) {
     rounded(group,m.concrete,w,h,d,.18,0,h/2);box(group,m.paper,w+.5,.4,d+.5,0,h+.2);
     box(group,m.roof,w*.45,2,d*.55,-w*.12,h+1.2);
     const positions=[];for(let y=3;y<h-1;y+=3)for(let a=-w/2+1.5;a<w/2-1;a+=2.5)positions.push([a,y,d/2+.04]);
-    const windows=new THREE.InstancedMesh(windowGeometry,m.glass,positions.length);windows.name='BackgroundWindows';
-    positions.forEach(([a,y,z],i)=>{matrix.position.set(a,y,z);matrix.scale.set(1,1,1);matrix.updateMatrix();windows.setMatrixAt(i,matrix.matrix);});windows.computeBoundingSphere();
+    const windows=new THREE.InstancedMesh(windowGeometry,m.windowLight||m.glass,positions.length);windows.name='BackgroundWindows';
+    positions.forEach(([a,y,z],i)=>{matrix.position.set(a,y,z);matrix.scale.set(1,1,1);matrix.updateMatrix();windows.setMatrixAt(i,matrix.matrix);if(m.windowLight)windows.setColorAt(i,new THREE.Color(i%7<2?'#243343':i%5?'#f1c68c':'#4d9fbb'));});windows.computeBoundingSphere();
     const lod=new THREE.LOD();lod.name='BackgroundDetail';lod.addLevel(windows,0);lod.addLevel(new THREE.Group(),125,.1);group.add(lod);
   }
   // Grounded plaza furnishings: slatted seat backs and restrained litter bins.
