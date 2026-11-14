@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { launchBrowser, localContext } from './browser-harness.mjs';
+const browser = await launchBrowser(), results = [];
+try {
+  const { context } = await localContext(browser, { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+  await context.route('**/src/validation/main.js', async r => r.fulfill({ contentType: 'text/javascript', body: await readFile('src/validation/main.js', 'utf8') + '\nwindow.__assetQA={get workbench(){return workbench}};' }));
+  const page = await context.newPage(), errors = []; page.on('pageerror', e => errors.push(e.message));
+  await page.goto('http://127.0.0.1:8000/asset-validation.html'); await page.waitForFunction(() => window.__assetQA?.workbench?.active);
+  assert.equal(await page.evaluate(() => window.__assetQA.workbench.controls.enableDamping), false);
+  await page.selectOption('#asset-select', 'man-punk'); await page.waitForFunction(() => window.__assetQA.workbench.active?.asset.id === 'man-punk');
+  assert.equal(await page.getAttribute('#play', 'aria-pressed'), 'false'); await page.check('#bones'); assert.ok(await page.evaluate(() => window.__assetQA.workbench.skeleton.visible));
+  const viewport = await page.locator('canvas').boundingBox(), x = viewport.x + viewport.width / 2, y = viewport.y + viewport.height / 2;
+  const distance = () => page.evaluate(() => window.__assetQA.workbench.camera.position.distanceTo(window.__assetQA.workbench.controls.target));
+  const before = await distance(), cdp = await context.newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: x - 25, y, id: 1 }, { x: x + 25, y, id: 2 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - 65, y, id: 1 }, { x: x + 65, y, id: 2 }] });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); const after = await distance(); assert.ok(after < before);
+  results.push({ reducedMotionNoAutoplay: true, skeletonVisible: true, realTouchPinch: { before, after } });
+  await page.selectOption('#asset-select', 'sports-car'); await page.waitForFunction(() => window.__assetQA.workbench.active?.asset.id === 'sports-car'); await page.check('#city-scale');
+  assert.ok((await page.locator('#facts').textContent()).includes('1.73 × 1.09 × 4.20 m'));
+  await page.screenshot({ path: 'artifacts/phase12/mobile-car-normalized.png', fullPage: true });
+  await page.evaluate(async () => { const w = window.__assetQA.workbench, { Box3, Vector3 } = await import('three'), center = new Box3().setFromObject(w.root, true).getCenter(new Vector3()); w.controls.target.copy(center); w.camera.position.copy(center).add(new Vector3(0, .25, -7)); w.controls.update(); });
+  await page.locator('canvas').screenshot({ path: 'artifacts/phase12/car-front.png' });
+  await page.evaluate(() => { const w = window.__assetQA.workbench; w.camera.position.z = w.controls.target.z + 7; w.controls.update(); }); await page.locator('canvas').screenshot({ path: 'artifacts/phase12/car-rear.png' });
+  const failed = await page.evaluate(async () => { const w = window.__assetQA.workbench; w.catalog.push({ id: 'missing-test', src: 'assets/models/neon-validation/intentional-missing.glb' }); const previous = w.active.asset.id, loaded = await w.select('missing-test'); return { loaded, retained: w.active.asset.id === previous, running: w.loop.running, prompt: document.querySelector('#load-status').textContent }; });
+  assert.equal(failed.loaded, false); assert.ok(failed.retained && failed.running); results.push({ explicitCarNormalization: true, missingAsset: failed });
+  let reached; const incoming = new Promise(resolve => { reached = resolve; });
+  await context.route('**/delayed-character.glb', async route => { reached(); await new Promise(resolve => setTimeout(resolve, 500)); await route.abort(); });
+  await page.evaluate(() => { const w = window.__assetQA.workbench; w.catalog.push({ id: 'pending-test', src: 'assets/models/neon-validation/delayed-character.glb' }); void w.select('pending-test'); });
+  await incoming;
+  const disposed = await page.evaluate(() => { const w = window.__assetQA.workbench; w.dispose(); return { pending: w.loop.pending, caches: w.assets.entries.size, textures: w.renderer.info.memory.textures, geometry: w.renderer.info.memory.geometries, canvases: document.querySelectorAll('canvas').length }; });
+  assert.deepEqual(disposed, { pending: 0, caches: 0, textures: 0, geometry: 0, canvases: 0 }); await page.waitForTimeout(700); assert.deepEqual(errors, []); results.push({ interruptedLoadDisposed: disposed });
+  await writeFile('artifacts/phase12/lifecycle-browser.json', JSON.stringify({ results, pageErrors: errors, intentionalFailures: ['HTTP 404 missing candidate', 'aborted delayed candidate'] }, null, 2)); console.log(JSON.stringify(results)); await context.close();
+} finally { await browser.close(); }

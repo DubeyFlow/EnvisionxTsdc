@@ -1,7 +1,7 @@
 // Isolated localhost QA; no personal profile. Viewports/CPU slowdown emulate devices.
 import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';
 import {launchBrowser,localContext,openCity,disposeCity} from './browser-harness.mjs';
-const out='artifacts/phase11';await mkdir(out,{recursive:true});const browser=await launchBrowser();
+const out=process.argv.find(arg=>arg.startsWith('--out='))?.slice(6)||'artifacts/phase11';await mkdir(out,{recursive:true});const browser=await launchBrowser();
 const functionalOnly=process.argv.includes('--functional-only');
 const result={environment:'Isolated headless Brave; localhost; pinned dependencies served from installed copies. Emulation does not qualify physical phones/tablets.',checks:[],profiles:[],accessibility:[],layouts:[],errors:[],warnings:[]};
 const check=s=>{result.checks.push(s);console.log(s);};

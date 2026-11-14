@@ -1,0 +1,2961 @@
+{
+  "generatedAt": "2026-11-14T06:20:46.090Z",
+  "tools": {
+    "three": "0.170.0",
+    "gltfTransform": "4.2.1",
+    "meshoptimizer": "0.22.0",
+    "blender": "not found in PATH or standard Program Files / Local Programs directories; not installed by this task"
+  },
+  "provenance": [
+    {
+      "original": "assets/cyberpunk/buildings/Building_Small_1.gltf",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Small_1.gltf",
+      "bytes": 27435,
+      "sha256": "3c864724fffd016ca440191bca169d6ba486e14617bb3cafa09ddbac7532f3d7"
+    },
+    {
+      "original": "assets/cyberpunk/buildings/Building_Small_1.bin",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Small_1.bin",
+      "bytes": 1556100,
+      "sha256": "a5fb691fe7ab0d93d5d47eef51af576f2d65bd78103c92c9e714215b26d679a2"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_RedBrick_Normal.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_RedBrick_Normal.png",
+      "bytes": 7273659,
+      "sha256": "147f14d7f665d2598d0d796bd02a227f6b8b0fbc790c3e0737b1b90128101c93"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_RedBrick_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_RedBrick_BaseColor.png",
+      "bytes": 1732063,
+      "sha256": "ea85bfc02c4c807265a85f7ab50656f7eaa19f6567301d362d78c1d06da161ab"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_RedBrick_ORM.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_RedBrick_ORM.png",
+      "bytes": 2346959,
+      "sha256": "dfba8a1da5ca7dcff1b707a051e82717e93013c2ad36c93b7a41b0f331414b70"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Trim_Normal.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Trim_Normal.png",
+      "bytes": 4104873,
+      "sha256": "95fa43093067956fa6e206408f3e2f2302c18c7453b75a02f6e29fe57e2cd041"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Trim_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Trim_BaseColor.png",
+      "bytes": 4421593,
+      "sha256": "c3334902f8315783477eec63e2d462f8cefedf9c55b41ef452d8374b5603f08e"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Trim_ORM.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Trim_ORM.png",
+      "bytes": 2538116,
+      "sha256": "52449f201ad3cf606a2eb2972702b10051c369cdc67b6fadd109502b4735d7fb"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MetalConcrete_Normal.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MetalConcrete_Normal.png",
+      "bytes": 4815924,
+      "sha256": "93f95a96c32b27820c590301f00f5ba1d23d4054046d92bf6d58adbf23007419"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MetalConcrete_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MetalConcrete_BaseColor.png",
+      "bytes": 1488628,
+      "sha256": "adae656323f15cd2c3f1a6453685cb1ca104b700dc114076137cb3a4c253d3d0"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MetalConcrete_ORM.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MetalConcrete_ORM.png",
+      "bytes": 1857257,
+      "sha256": "c4d35f684d20c47f199bea2fbe098d60a000fa7d1489df0f00a4c3c1ace4fcb7"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_lit_interior_2.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_lit_interior_2.png",
+      "bytes": 316427,
+      "sha256": "83c3f1b2ad84b65aab88d5744e6997730a04140e41d230e2cecfe9bfb2ae0559"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_lit_interior_1.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_lit_interior_1.png",
+      "bytes": 395226,
+      "sha256": "d20aa9f249a506eb145d76e264e59667cec4bef66c07e4baace6583a28cc3be4"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Concrete_Normal.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Concrete_Normal.png",
+      "bytes": 4416770,
+      "sha256": "e4de917d2506bff4b17d44380a136336cf16e5ea828edfdb8981f4f27e30a86a"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Concrete_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Concrete_BaseColor.png",
+      "bytes": 1341594,
+      "sha256": "697276f680b34d6321e6b06da208a0fc3516db372d4a7de543fc2c33e895f482"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Concrete_ORM.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Concrete_ORM.png",
+      "bytes": 896797,
+      "sha256": "be17636c061a7c6c4f4bf23c3887a3f894da0e88394e233926e816c735a49244"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_dark_interior.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_dark_interior.png",
+      "bytes": 325090,
+      "sha256": "59e5c77292953d93c3cd239c2f06d4e80e393761195da66d886d3887ad59f1dc"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_Concrete_Asphalt_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_Concrete_Asphalt_BaseColor.png",
+      "bytes": 988093,
+      "sha256": "a37ca932c4287a67d9cf7f78997b5cc4b026ca7319a4c8454132d076307ca5cf"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MarbleFloor_Normal.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MarbleFloor_Normal.png",
+      "bytes": 1382828,
+      "sha256": "52ba88ccfd35f072a51d11c31cdfb6e6ea8cde641ab4521115994d2c3216b451"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MarbleFloor_BaseColor.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MarbleFloor_BaseColor.png",
+      "bytes": 1095714,
+      "sha256": "a01f57e2976d3af21a59f1ae18e12be84d2acae7ba3e93d184d2874224f737c0"
+    },
+    {
+      "original": "C:\\Users\\Chetan Dubey\\Downloads\\Downtown City MegaKit[Standard]\\Exports\\glTF (Godot)\\T_MarbleFloor_ORM.png",
+      "snapshot": "assets-source/neon-rebellion/textures/T_MarbleFloor_ORM.png",
+      "bytes": 567860,
+      "sha256": "95008e79cdba191b525afce2a95452fe28934efd5546d35919c24ea6cbcc0c22"
+    },
+    {
+      "original": "assets/cyberpunk/buildings/Building_Medium_2_001.gltf",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Medium_2_001.gltf",
+      "bytes": 25244,
+      "sha256": "423f4b3e709ef5633eac4a94a8a1ce25750aa42fe34e3b983d7aac39846f9a1c"
+    },
+    {
+      "original": "assets/cyberpunk/buildings/Building_Medium_2_001.bin",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Medium_2_001.bin",
+      "bytes": 2443288,
+      "sha256": "8a8bd4462ff5f784e0ea7fbe753b009713f4017192c9d82b467f445eae88a35d"
+    },
+    {
+      "original": "assets/cyberpunk/buildings/Building_Large_2.gltf",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Large_2.gltf",
+      "bytes": 22880,
+      "sha256": "903209b63ad4e151190dce32ccab47a2c0dc256c09d999835984a0459ef2bd91"
+    },
+    {
+      "original": "assets/cyberpunk/buildings/Building_Large_2.bin",
+      "snapshot": "assets-source/neon-rebellion/buildings/Building_Large_2.bin",
+      "bytes": 3345228,
+      "sha256": "e25636464da7b96a346f89314e498099ce33d3b0e9b1f8d9cba3eee94b63fac3"
+    },
+    {
+      "original": "assets/characters/Humans_Master.fbx",
+      "snapshot": "assets-source/neon-rebellion/characters/Humans_Master.fbx",
+      "bytes": 12748668,
+      "sha256": "39b729db833fafb9fed5a5da93818b458675d519508195f128099f29c4d93775"
+    },
+    {
+      "original": "assets/characters/modular-women.fbx",
+      "snapshot": "assets-source/neon-rebellion/characters/modular-women.fbx",
+      "bytes": 11859772,
+      "sha256": "c777dc74e94cdcd9af697aaf455ad776b7dc19e4bf4de1bad966768b87b8cc0f"
+    },
+    {
+      "original": "assets/vehicles/cyberpunk_car.glb",
+      "snapshot": "assets-source/neon-rebellion/vehicles/cyberpunk_car.glb",
+      "bytes": 2491076,
+      "sha256": "16dec5200c2f5f882e3ce90ee59bdf6b2e467c863fb57aa32e861facfe7a4101"
+    }
+  ],
+  "textureReport": [
+    {
+      "source": "T_RedBrick_Normal.png",
+      "target": "T_RedBrick_Normal.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 7273659,
+      "afterBytes": 662145
+    },
+    {
+      "source": "T_RedBrick_BaseColor.png",
+      "target": "T_RedBrick_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 1732063,
+      "afterBytes": 20536
+    },
+    {
+      "source": "T_RedBrick_ORM.png",
+      "target": "T_RedBrick_ORM.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 2346959,
+      "afterBytes": 313519
+    },
+    {
+      "source": "T_Trim_Normal.png",
+      "target": "T_Trim_Normal.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 4104873,
+      "afterBytes": 411620
+    },
+    {
+      "source": "T_Trim_BaseColor.png",
+      "target": "T_Trim_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 4421593,
+      "afterBytes": 19668
+    },
+    {
+      "source": "T_Trim_ORM.png",
+      "target": "T_Trim_ORM.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 2538116,
+      "afterBytes": 293787
+    },
+    {
+      "source": "T_MetalConcrete_Normal.png",
+      "target": "T_MetalConcrete_Normal.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 4815924,
+      "afterBytes": 465446
+    },
+    {
+      "source": "T_MetalConcrete_BaseColor.png",
+      "target": "T_MetalConcrete_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 1488628,
+      "afterBytes": 9978
+    },
+    {
+      "source": "T_MetalConcrete_ORM.png",
+      "target": "T_MetalConcrete_ORM.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 1857257,
+      "afterBytes": 247041
+    },
+    {
+      "source": "T_lit_interior_2.png",
+      "target": "T_lit_interior_2.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 512,
+      "sourceHeight": 512,
+      "beforeBytes": 316427,
+      "afterBytes": 16132
+    },
+    {
+      "source": "T_lit_interior_1.png",
+      "target": "T_lit_interior_1.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 512,
+      "sourceHeight": 512,
+      "beforeBytes": 395226,
+      "afterBytes": 33044
+    },
+    {
+      "source": "T_Concrete_Normal.png",
+      "target": "T_Concrete_Normal.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 4416770,
+      "afterBytes": 452572
+    },
+    {
+      "source": "T_Concrete_BaseColor.png",
+      "target": "T_Concrete_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 1341594,
+      "afterBytes": 7868
+    },
+    {
+      "source": "T_Concrete_ORM.png",
+      "target": "T_Concrete_ORM.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 896797,
+      "afterBytes": 157586
+    },
+    {
+      "source": "T_dark_interior.png",
+      "target": "T_dark_interior.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 512,
+      "sourceHeight": 512,
+      "beforeBytes": 325090,
+      "afterBytes": 17428
+    },
+    {
+      "source": "T_Concrete_Asphalt_BaseColor.png",
+      "target": "T_Concrete_Asphalt_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 988093,
+      "afterBytes": 4114
+    },
+    {
+      "source": "T_MarbleFloor_Normal.png",
+      "target": "T_MarbleFloor_Normal.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 2048,
+      "sourceHeight": 2048,
+      "beforeBytes": 1382828,
+      "afterBytes": 196294
+    },
+    {
+      "source": "T_MarbleFloor_BaseColor.png",
+      "target": "T_MarbleFloor_BaseColor.webp",
+      "role": "sRGB colour / WebP q86",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "beforeBytes": 1095714,
+      "afterBytes": 10830
+    },
+    {
+      "source": "T_MarbleFloor_ORM.png",
+      "target": "T_MarbleFloor_ORM.png",
+      "role": "linear data / lossless PNG",
+      "width": 512,
+      "height": 512,
+      "sourceWidth": 1024,
+      "sourceHeight": 1024,
+      "beforeBytes": 567860,
+      "afterBytes": 248615
+    }
+  ],
+  "characters": [
+    {
+      "id": "man-punk",
+      "source": "Humans_Master.fbx",
+      "meshes": [
+        "King_Feet",
+        "King_Head",
+        "Suit_Legs",
+        "Farmer_Head",
+        "Horse_Head",
+        "Beach_Head",
+        "Casual_Legs",
+        "Suit_Head",
+        "Adventurer_Feet",
+        "Worker_Body",
+        "Punk_Head",
+        "Swat_Feet",
+        "Punk_Body",
+        "SpaceSuit_Legs",
+        "SpaceSuit_Feet",
+        "Casual2_Body",
+        "SpaceSuit_Head",
+        "Suit_Feet",
+        "Punk_Feet",
+        "Swat_Head",
+        "King_Legs",
+        "King_Body",
+        "Swat_Body",
+        "Casual2_Head",
+        "Suit_Body",
+        "Pistol",
+        "Beach_Legs",
+        "Casual2_Feet",
+        "Worker_Head",
+        "Farmer_Body",
+        "Beach_Body",
+        "Farmer_Pants",
+        "Worker_Legs",
+        "Adventurer_Body",
+        "Swat_Legs",
+        "Adventurer_Legs",
+        "Casual_Feet",
+        "Sword",
+        "Worker_Feet",
+        "Beach_Feet",
+        "Casual_Head",
+        "Punk_Legs",
+        "Backpack",
+        "Adventurer_Head",
+        "Casual2_Legs",
+        "Casual_Body",
+        "Farmer_Feet",
+        "SpaceSuit_Body"
+      ],
+      "importedBoneObjects": 2993,
+      "clips": [
+        {
+          "name": "CharacterArmature|Walk",
+          "duration": 1.3333333730697632,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun_Shoot",
+          "duration": 0.6666666865348816,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Back",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun_Pointing",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Sword",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|HitRecieve",
+          "duration": 0.5666666626930237,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Shoot",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Kick_Left",
+          "duration": 0.9333333373069763,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Punch_Right",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Roll",
+          "duration": 1.3333333730697632,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Gun_Shoot",
+          "duration": 0.6000000238418579,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Interact",
+          "duration": 1.2666666507720947,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Kick_Right",
+          "duration": 0.9333333373069763,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|HitRecieve_2",
+          "duration": 0.5666666626930237,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Punch_Left",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Left",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Sword_Slash",
+          "duration": 1.0333333015441895,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Neutral",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Right",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Wave",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Death",
+          "duration": 1.0666667222976685,
+          "tracks": 189
+        }
+      ],
+      "warnings": [
+        {
+          "message": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+          "count": 21
+        }
+      ],
+      "textureMaps": [],
+      "selection": [
+        "Punk_Head",
+        "Punk_Body",
+        "Punk_Legs",
+        "Punk_Feet"
+      ],
+      "joints": 62,
+      "exportedClips": [
+        "Walk",
+        "Interact",
+        "Idle",
+        "Idle_Neutral",
+        "Wave"
+      ],
+      "skinSamplesMetres": {
+        "Walk": [
+          [
+            0.05131572214943375,
+            1.5168070445862583,
+            0.04275138142281217
+          ],
+          [
+            0.09581052077573295,
+            1.5972397959707345,
+            0.05677357225756844
+          ],
+          [
+            -0.016363299763161473,
+            1.641799487567912,
+            0.172907478518842
+          ],
+          [
+            0.08657076684997073,
+            1.4461148443483056,
+            0.10905678818496452
+          ],
+          [
+            0.15767703139541278,
+            0.8354919258712841,
+            -0.22771384186021204
+          ],
+          [
+            -0.07760499819378829,
+            0.9549684651193063,
+            -0.012730388616030656
+          ],
+          [
+            0.09389287781924023,
+            0.02499173364810029,
+            0.38155951560194723
+          ],
+          [
+            0.11641275716916906,
+            0.12651660873175694,
+            0.37720818408879375
+          ],
+          [
+            -0.13973749484212047,
+            0.23606341187452146,
+            -0.24157886419146044
+          ],
+          [
+            0.1141292032256182,
+            0.9456049403154532,
+            0.020333145904141134
+          ],
+          [
+            0.07070831047520924,
+            0.16664556857492221,
+            0.3832256823155647
+          ],
+          [
+            -0.08328836695243949,
+            0.22471126367738253,
+            -0.2168773321469762
+          ],
+          [
+            0.06439118282891532,
+            1.506797377414401,
+            0.04911965390599351
+          ],
+          [
+            0.10873796722635636,
+            1.5859560257547383,
+            0.06467589716861669
+          ],
+          [
+            -0.007498706278822147,
+            1.6319870346507708,
+            0.17614696165627453
+          ],
+          [
+            0.09724676173940201,
+            1.4379031855036641,
+            0.11436096747132464
+          ],
+          [
+            0.22202728939851213,
+            0.782213448961946,
+            -0.08319911223817779
+          ],
+          [
+            -0.05799821330681039,
+            0.9425857132109163,
+            -0.01385725551499452
+          ],
+          [
+            0.08319392755192852,
+            -0.009362977732523292,
+            0.2083778317264505
+          ],
+          [
+            0.10472848530534226,
+            0.08313819552118916,
+            0.2770104810486774
+          ],
+          [
+            -0.1546852708460103,
+            0.2141266877091197,
+            -0.18308379278295064
+          ],
+          [
+            0.1349043553106581,
+            0.9373214859825101,
+            0.02547532005894189
+          ],
+          [
+            0.05997090494788888,
+            0.12424397708824554,
+            0.31237485027825507
+          ],
+          [
+            -0.09664446934800375,
+            0.20240511259505198,
+            -0.16535557013420252
+          ],
+          [
+            0.06770217422789883,
+            1.5292022687131812,
+            0.05078720468534591
+          ],
+          [
+            0.1090707108982486,
+            1.6066451810690656,
+            0.07133122290853533
+          ],
+          [
+            -0.02013285994210725,
+            1.6522375173047217,
+            0.167681586232362
+          ],
+          [
+            0.09507791437801479,
+            1.4675234408774307,
+            0.11591484725536234
+          ],
+          [
+            0.1711721460758282,
+            0.9790137887655667,
+            0.47618133287691145
+          ],
+          [
+            -0.032815194918641974,
+            0.954603819132933,
+            -0.0169267850872915
+          ],
+          [
+            0.08904440045731082,
+            0.11890213280493281,
+            -0.43703506815668075
+          ],
+          [
+            0.11058802593818258,
+            0.16219602924580698,
+            -0.3437151864212709
+          ],
+          [
+            -0.13676179169603198,
+            0.23080561107697767,
+            0.2622126586601861
+          ],
+          [
+            0.16116724924011688,
+            0.9591178348249002,
+            0.05856031205114878
+          ],
+          [
+            0.060677753954354985,
+            0.14969233439109522,
+            -0.2265294818970953
+          ],
+          [
+            -0.08073295551485973,
+            0.20916595213736375,
+            0.23340171211570865
+          ]
+        ],
+        "Interact": [
+          [
+            0.0499592820793904,
+            1.5346346385559302,
+            0.09328671539949986
+          ],
+          [
+            0.09044004984907644,
+            1.6144276356949006,
+            0.11234219076606075
+          ],
+          [
+            -0.033988545742144875,
+            1.6547995405010227,
+            0.21695221477242724
+          ],
+          [
+            0.08069191905643142,
+            1.458647989804078,
+            0.16111840368154992
+          ],
+          [
+            0.2597780741704875,
+            0.8158839201681372,
+            0.03477645450319759
+          ],
+          [
+            -0.06466693143140069,
+            0.964894970830235,
+            0.016968582631808154
+          ],
+          [
+            0.06701745510216109,
+            0.0065557367578175,
+            -0.14959970389291266
+          ],
+          [
+            0.11536005308471807,
+            0.09952681183283225,
+            -0.13483003528863519
+          ],
+          [
+            -0.09489519082251532,
+            0.20087990866648145,
+            0.28162792434681205
+          ],
+          [
+            0.11706841753607332,
+            0.9731947244121567,
+            -0.023845553421801977
+          ],
+          [
+            0.12944030449488333,
+            0.11108137848837928,
+            -0.03472375754361574
+          ],
+          [
+            -0.04521850719395021,
+            0.1833288978050992,
+            0.2441881242663146
+          ],
+          [
+            0.04995928198957448,
+            1.544141619854791,
+            0.09328673298913322
+          ],
+          [
+            0.09044005125595614,
+            1.6239346991908643,
+            0.11234188655607467
+          ],
+          [
+            -0.03398854434929267,
+            1.664307080463423,
+            0.21695172665877127
+          ],
+          [
+            0.08069191905643168,
+            1.4681549717821236,
+            0.16111840368155003
+          ],
+          [
+            0.2597780741704876,
+            0.825390902287848,
+            0.03477645450319765
+          ],
+          [
+            -0.06473435396911156,
+            0.9754162590841546,
+            0.017230217347679457
+          ],
+          [
+            0.05004896013611951,
+            0.014863640648924674,
+            -0.16293372834061579
+          ],
+          [
+            0.08956451417098366,
+            0.11130791628356333,
+            -0.1549896805497599
+          ],
+          [
+            -0.08632379515888873,
+            0.2006211192381689,
+            0.23756910672156853
+          ],
+          [
+            0.11874137494516576,
+            0.9829415945698349,
+            -0.02257052963034704
+          ],
+          [
+            0.104002300525433,
+            0.12027296595851063,
+            -0.054431599186614506
+          ],
+          [
+            -0.037564419027726635,
+            0.1844628691457168,
+            0.2047235209137594
+          ],
+          [
+            0.04984398250745211,
+            1.550057771444965,
+            0.09514074493819598
+          ],
+          [
+            0.08731285517861631,
+            1.6298401193824867,
+            0.12343296560454309
+          ],
+          [
+            -0.049639132462578936,
+            1.6702026540274522,
+            0.21101516986696314
+          ],
+          [
+            0.08069191905643187,
+            1.4740724754709769,
+            0.16111840368155014
+          ],
+          [
+            0.25977807417048804,
+            0.8313084060648784,
+            0.034776454503197815
+          ],
+          [
+            -0.06453052395857167,
+            0.9814570951165924,
+            0.017423059745861152
+          ],
+          [
+            0.035703124845044516,
+            0.021224083190366807,
+            -0.17193171991108774
+          ],
+          [
+            0.06793580904950855,
+            0.1202913521946442,
+            -0.1696401132919549
+          ],
+          [
+            -0.11412713860384613,
+            0.20205729458661678,
+            0.21092489337037726
+          ],
+          [
+            0.11963796927410178,
+            0.9889904487646722,
+            -0.021684031864862438
+          ],
+          [
+            0.08445279000247032,
+            0.12722336225923783,
+            -0.06923549227380166
+          ],
+          [
+            -0.06242213253264022,
+            0.18438758799195692,
+            0.18093640855983564
+          ]
+        ],
+        "Idle": [
+          [
+            0.0499592820793904,
+            1.5346346385559302,
+            0.09328671539949986
+          ],
+          [
+            0.09044004984907644,
+            1.6144276356949006,
+            0.11234219076606075
+          ],
+          [
+            -0.033988545742144875,
+            1.6547995405010227,
+            0.21695221477242724
+          ],
+          [
+            0.08069191905643142,
+            1.458647989804078,
+            0.16111840368154992
+          ],
+          [
+            0.2597780741704875,
+            0.8158839201681372,
+            0.03477645450319759
+          ],
+          [
+            -0.06466693143140069,
+            0.964894970830235,
+            0.016968582631808154
+          ],
+          [
+            0.06701745510216109,
+            0.0065557367578175,
+            -0.14959970389291266
+          ],
+          [
+            0.11536005308471807,
+            0.09952681183283225,
+            -0.13483003528863519
+          ],
+          [
+            -0.09489519082251532,
+            0.20087990866648145,
+            0.28162792434681205
+          ],
+          [
+            0.11706841753607332,
+            0.9731947244121567,
+            -0.023845553421801977
+          ],
+          [
+            0.12944030449488333,
+            0.11108137848837928,
+            -0.03472375754361574
+          ],
+          [
+            -0.04521850719395021,
+            0.1833288978050992,
+            0.2441881242663146
+          ],
+          [
+            0.04995863194378071,
+            1.5362165669343024,
+            0.09308841214866269
+          ],
+          [
+            0.09043955237697009,
+            1.6158535655337094,
+            0.11272686331541079
+          ],
+          [
+            -0.03398690587701596,
+            1.6553537166818115,
+            0.21767169520064406
+          ],
+          [
+            0.08059875684876129,
+            1.4603012896088545,
+            0.16103883501323635
+          ],
+          [
+            0.2665732993410158,
+            0.8188293871547564,
+            0.03362112977180629
+          ],
+          [
+            -0.0647788829112056,
+            0.9668473116851422,
+            0.017000135497869714
+          ],
+          [
+            0.04904067498535146,
+            0.007894648435749968,
+            -0.14498261469021304
+          ],
+          [
+            0.08803812707766918,
+            0.10023152298797458,
+            -0.12757798932620534
+          ],
+          [
+            -0.08605669200886205,
+            0.1992017686331607,
+            0.2681830359713027
+          ],
+          [
+            0.11888503839006913,
+            0.9745541013916135,
+            -0.02426940686762224
+          ],
+          [
+            0.10225662949718362,
+            0.11189406749773642,
+            -0.0275281515795206
+          ],
+          [
+            -0.037378652684368754,
+            0.18264257622358454,
+            0.23193929373731895
+          ],
+          [
+            0.04995863192180118,
+            1.5413132710322797,
+            0.09308745759893475
+          ],
+          [
+            0.09043956444684166,
+            1.6209455813893383,
+            0.11274328088827634
+          ],
+          [
+            -0.03398682479950185,
+            1.660420008911664,
+            0.21769787308788036
+          ],
+          [
+            0.08037047065500222,
+            1.4654936513763788,
+            0.16103240806139604
+          ],
+          [
+            0.27745232802328235,
+            0.8256980304477165,
+            0.037422845182243744
+          ],
+          [
+            -0.06446762191707517,
+            0.971461510496938,
+            0.017089216927000668
+          ],
+          [
+            0.050387378362205415,
+            0.010821057742350664,
+            -0.147421337830211
+          ],
+          [
+            0.09017017724011438,
+            0.10523345368838494,
+            -0.1317991964166879
+          ],
+          [
+            -0.11757352665446952,
+            0.2049932124263385,
+            0.2705827088416624
+          ],
+          [
+            0.11851565396704432,
+            0.9797394895912066,
+            -0.024027785014649524
+          ],
+          [
+            0.1052377061413697,
+            0.11648017383911498,
+            -0.03186461927575469
+          ],
+          [
+            -0.06546142770304905,
+            0.18565879131486593,
+            0.23456638392591797
+          ]
+        ],
+        "Idle_Neutral": [
+          [
+            0.04563578407466638,
+            1.5665790441817256,
+            0.05088713099149823
+          ],
+          [
+            0.0863314583196126,
+            1.6479052442018738,
+            0.060819810157698606
+          ],
+          [
+            -0.037527942096311065,
+            1.6998477873964368,
+            0.16090195779156136
+          ],
+          [
+            0.08030201449511874,
+            1.4947037542747743,
+            0.12272357124067439
+          ],
+          [
+            0.2096885620132673,
+            0.835997735855532,
+            0.11333603347671788
+          ],
+          [
+            -0.056042696307966364,
+            0.9966321306139475,
+            -0.013971752024579944
+          ],
+          [
+            0.11630177622700902,
+            0.00020900237002014196,
+            -0.0003498208384203682
+          ],
+          [
+            0.13859064745638752,
+            0.094730392410471,
+            0.03255335345210193
+          ],
+          [
+            -0.15137598602560687,
+            0.1987299323034297,
+            0.1043246600774059
+          ],
+          [
+            0.13486504889374398,
+            1.0005907266583804,
+            0.040295439726276944
+          ],
+          [
+            0.09069480107518875,
+            0.12071741848916843,
+            0.09465685558879534
+          ],
+          [
+            -0.09325302431509333,
+            0.18128552352478847,
+            0.09709738515000593
+          ],
+          [
+            0.04563585232020981,
+            1.5665804967051904,
+            0.05082283934109649
+          ],
+          [
+            0.08633043505609192,
+            1.6479771955493125,
+            0.06024900897881066
+          ],
+          [
+            -0.03752955116456023,
+            1.7006138743991661,
+            0.15996710642861253
+          ],
+          [
+            0.0820040411178567,
+            1.4943707897790455,
+            0.1234494419916207
+          ],
+          [
+            0.20467105730404023,
+            0.8342089685213139,
+            0.10393326249604333
+          ],
+          [
+            -0.05599560044949148,
+            0.9964699892967751,
+            -0.014132303745176336
+          ],
+          [
+            0.1185408139540897,
+            0.00006075944679918194,
+            0.0038696654786553094
+          ],
+          [
+            0.14200560609878726,
+            0.09481552217790325,
+            0.03892077365471494
+          ],
+          [
+            -0.1549750521503952,
+            0.1994580372273618,
+            0.110664577213702
+          ],
+          [
+            0.13465834505077467,
+            1.0006040664811142,
+            0.0397617230324133
+          ],
+          [
+            0.09404071719214155,
+            0.12105709137178518,
+            0.10082369969476022
+          ],
+          [
+            -0.09646735809068047,
+            0.18165130275716318,
+            0.10283682942354981
+          ],
+          [
+            0.04563583832526922,
+            1.565263301833321,
+            0.05038300095241737
+          ],
+          [
+            0.08633050204724148,
+            1.64675109566363,
+            0.059099107770703915
+          ],
+          [
+            -0.03753046061760785,
+            1.7003591340674762,
+            0.15829716826490337
+          ],
+          [
+            0.08389414516887016,
+            1.4937885003591682,
+            0.12140784172160216
+          ],
+          [
+            0.2062983503491242,
+            0.8337125071276068,
+            0.11757712122530255
+          ],
+          [
+            -0.05607858483243749,
+            0.9951465333670079,
+            -0.014706213627257934
+          ],
+          [
+            0.11820282960467371,
+            -0.000846407288622094,
+            0.009878968611734228
+          ],
+          [
+            0.1414450005754675,
+            0.09364194989658435,
+            0.04798501349087433
+          ],
+          [
+            -0.14967822213216217,
+            0.19846209661130185,
+            0.11625397530493546
+          ],
+          [
+            0.13470217415637023,
+            0.9992003418596969,
+            0.0387642303201722
+          ],
+          [
+            0.09339727284923484,
+            0.12060511244412969,
+            0.10941787685524632
+          ],
+          [
+            -0.09174419281394042,
+            0.18108192710694168,
+            0.10768295700081722
+          ]
+        ],
+        "Wave": [
+          [
+            0.0499592820793904,
+            1.5346346385559302,
+            0.09328671539949986
+          ],
+          [
+            0.09044004984907644,
+            1.6144276356949006,
+            0.11234219076606075
+          ],
+          [
+            -0.033988545742144875,
+            1.6547995405010227,
+            0.21695221477242724
+          ],
+          [
+            0.08069191905643142,
+            1.458647989804078,
+            0.16111840368154992
+          ],
+          [
+            0.25962093622402405,
+            0.8153848658637071,
+            0.030810504485822593
+          ],
+          [
+            -0.06466693143140069,
+            0.964894970830235,
+            0.016968582631808154
+          ],
+          [
+            0.06701745510216109,
+            0.0065557367578175,
+            -0.14959970389291266
+          ],
+          [
+            0.11536005308471807,
+            0.09952681183283225,
+            -0.13483003528863519
+          ],
+          [
+            -0.09489519082251532,
+            0.20087990866648145,
+            0.28162792434681205
+          ],
+          [
+            0.11706841753607332,
+            0.9731947244121567,
+            -0.023845553421801977
+          ],
+          [
+            0.12944030449488333,
+            0.11108137848837928,
+            -0.03472375754361574
+          ],
+          [
+            -0.04521850719395021,
+            0.1833288978050992,
+            0.2441881242663146
+          ],
+          [
+            0.04993304246766067,
+            1.5397454516060638,
+            0.09312403669700195
+          ],
+          [
+            0.09041063210168017,
+            1.6195558610514804,
+            0.11211322774348595
+          ],
+          [
+            -0.03401980646260587,
+            1.660009889982903,
+            0.21668932812151073
+          ],
+          [
+            0.07174430566323928,
+            1.465708278205263,
+            0.1571553778803514
+          ],
+          [
+            0.6818266209745656,
+            1.21925659501011,
+            0.292109104254066
+          ],
+          [
+            -0.06473056117167669,
+            0.970387415975038,
+            0.017042410411247058
+          ],
+          [
+            0.03993463796575315,
+            0.011976664827313991,
+            -0.15352783349591798
+          ],
+          [
+            0.07422808216055983,
+            0.10584890998742316,
+            -0.1406719807577592
+          ],
+          [
+            -0.0962193403013318,
+            0.20079920157166004,
+            0.26004883832031955
+          ],
+          [
+            0.11967885680501804,
+            0.9782365304574995,
+            -0.023467259061826964
+          ],
+          [
+            0.08894210277255034,
+            0.1158896184918179,
+            -0.040387639641988535
+          ],
+          [
+            -0.04648509313346693,
+            0.18350140832094805,
+            0.22462851782192378
+          ],
+          [
+            0.04989113533061158,
+            1.5534029091091022,
+            0.09334989298123686
+          ],
+          [
+            0.09045086801147656,
+            1.6344395211462235,
+            0.10622655416334854
+          ],
+          [
+            -0.03340341249703907,
+            1.683079052821031,
+            0.2079611930369896
+          ],
+          [
+            0.06950966683950868,
+            1.4782728581630848,
+            0.1561202368963957
+          ],
+          [
+            0.23196066694851364,
+            1.815511060524894,
+            0.12857394006191866
+          ],
+          [
+            -0.0644422733417888,
+            0.9841337078619679,
+            0.017289592166712327
+          ],
+          [
+            -0.011088785375158242,
+            0.03328186517866091,
+            -0.18222022385722877
+          ],
+          [
+            -0.00327737745183819,
+            0.13486008471730782,
+            -0.18589464223997407
+          ],
+          [
+            -0.13970225348422438,
+            0.20843136689313854,
+            0.2233859445123044
+          ],
+          [
+            0.12382308046406801,
+            0.9919678243744973,
+            -0.02068289648969709
+          ],
+          [
+            0.015241367025679157,
+            0.13811659239376223,
+            -0.08552937564284806
+          ],
+          [
+            -0.08544026267991875,
+            0.18801888792634222,
+            0.19186953671561285
+          ]
+        ]
+      }
+    },
+    {
+      "id": "woman-punk",
+      "source": "modular-women.fbx",
+      "meshes": [
+        "Worker_Feet",
+        "Adventurer_Body",
+        "Pistol",
+        "Sword",
+        "Soldier_Head",
+        "Formad_Head",
+        "Suit_Head",
+        "Worker_Legs",
+        "Medieval_Feet",
+        "Medieval_Body",
+        "Formal_Body",
+        "Witch_Body",
+        "Casual_Feet",
+        "Formal_Legs",
+        "Suit_Feet",
+        "Casual_Head",
+        "Punk_Feet",
+        "Punk_Head",
+        "SciFi_Legs",
+        "Soldier_Legs",
+        "Worker_Head",
+        "Formal_Feet",
+        "Medieval_Legs",
+        "Casual_Body",
+        "Suit_Body",
+        "Adventurer_Head",
+        "SciFi_Head",
+        "Witch_Legs",
+        "Casual_Legs",
+        "SciFi_Body",
+        "SciFi_Feet",
+        "Punk_Body",
+        "Worker_Body",
+        "Adventurer_Legs",
+        "Witch_Feet",
+        "Adventurer_Feet",
+        "Witch_Head",
+        "Soldier_Body",
+        "Medieval_Head",
+        "Punk_Legs",
+        "Soldier_Feet",
+        "Suit_Legs"
+      ],
+      "importedBoneObjects": 2497,
+      "clips": [
+        {
+          "name": "CharacterArmature|Idle_Sword",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Left",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Punch_Left",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Neutral",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Roll",
+          "duration": 1.3333333730697632,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|HitRecieve",
+          "duration": 0.5666666626930237,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Kick_Left",
+          "duration": 0.9333333373069763,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Gun_Shoot",
+          "duration": 0.6000000238418579,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|HitRecieve_2",
+          "duration": 0.5666666626930237,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Kick_Right",
+          "duration": 0.9333333373069763,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Sword_Slash",
+          "duration": 1.0333333015441895,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Right",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Interact",
+          "duration": 1.2666666507720947,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Wave",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Walk",
+          "duration": 1.3333333730697632,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Back",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Death",
+          "duration": 1.0666667222976685,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run_Shoot",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Punch_Right",
+          "duration": 0.8333333134651184,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun_Pointing",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle_Gun_Shoot",
+          "duration": 0.6666666865348816,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Run",
+          "duration": 0.800000011920929,
+          "tracks": 189
+        },
+        {
+          "name": "CharacterArmature|Idle",
+          "duration": 1.6666666269302368,
+          "tracks": 189
+        }
+      ],
+      "warnings": [
+        {
+          "message": "THREE.FBXLoader: Vertex has more than 4 skinning weights assigned to vertex. Deleting additional weights.",
+          "count": 30
+        }
+      ],
+      "textureMaps": [],
+      "selection": [
+        "Punk_Head",
+        "Punk_Body",
+        "Punk_Legs",
+        "Punk_Feet"
+      ],
+      "joints": 62,
+      "exportedClips": [
+        "Idle_Neutral",
+        "Interact",
+        "Wave",
+        "Walk",
+        "Idle"
+      ],
+      "skinSamplesMetres": {
+        "Idle_Neutral": [
+          [
+            0.13619592283272128,
+            0.3664437393186845,
+            0.03545015074726421
+          ],
+          [
+            0.06594883508030085,
+            0.0021235586810003366,
+            0.05427192396061399
+          ],
+          [
+            -0.08857287712090595,
+            0.42675988090965494,
+            0.010662527257164729
+          ],
+          [
+            0.035428172899602206,
+            1.5629027229311097,
+            0.060836323887945326
+          ],
+          [
+            -0.023117590612128106,
+            1.6960155579598664,
+            -0.047041753285088604
+          ],
+          [
+            -0.005077578432610681,
+            1.8105826718320626,
+            -0.12698835684982968
+          ],
+          [
+            0.051599959139572625,
+            1.5184805368594247,
+            0.02532567467411822
+          ],
+          [
+            0.21339607521522813,
+            0.9258677908522949,
+            0.1202901758357417
+          ],
+          [
+            -0.06771350182811696,
+            1.1171454871663455,
+            0.15287581178309678
+          ],
+          [
+            0.10009373648761094,
+            0.376625804502255,
+            0.02815317104480831
+          ],
+          [
+            0.08402629751477544,
+            0.5728986688816382,
+            0.15988045272200457
+          ],
+          [
+            -0.06771350182811696,
+            1.1171454871663455,
+            0.15287581178309678
+          ],
+          [
+            0.13640953494427369,
+            0.3664814110922958,
+            0.03865534450551169
+          ],
+          [
+            0.06612581337920152,
+            0.0021826649542157996,
+            0.05695916736123914
+          ],
+          [
+            -0.0887755614015618,
+            0.42667246028538247,
+            0.013594267937485341
+          ],
+          [
+            0.03542827660787047,
+            1.5629282213955522,
+            0.06077285589293969
+          ],
+          [
+            -0.023120012294601873,
+            1.69534311935578,
+            -0.047946373157310325
+          ],
+          [
+            -0.005082358886367267,
+            1.8093507954080537,
+            -0.12868928570498334
+          ],
+          [
+            0.051542673560797135,
+            1.5185317509392555,
+            0.025262017522001017
+          ],
+          [
+            0.21507578550278242,
+            0.9262562898812434,
+            0.11845524811332409
+          ],
+          [
+            -0.0677071094227693,
+            1.1172458024045289,
+            0.1526618843545147
+          ],
+          [
+            0.1003043893015806,
+            0.3766203702923542,
+            0.031313124163025584
+          ],
+          [
+            0.08418047228777839,
+            0.573494560910146,
+            0.16215013326345612
+          ],
+          [
+            -0.0677071094227693,
+            1.1172458024045289,
+            0.1526618843545147
+          ],
+          [
+            0.1364773092986277,
+            0.36647613729909984,
+            0.03924142915008358
+          ],
+          [
+            0.06618421304602837,
+            0.002194452266474223,
+            0.0576099118298026
+          ],
+          [
+            -0.08883918249300676,
+            0.42662199251612926,
+            0.014082551637392639
+          ],
+          [
+            0.03542824918901348,
+            1.5629634598134763,
+            0.06034056739813958
+          ],
+          [
+            -0.023119241977567536,
+            1.6943908015935256,
+            -0.04955034121820627
+          ],
+          [
+            -0.005080995846468143,
+            1.8076047948330212,
+            -0.1314022715972286
+          ],
+          [
+            0.05128169317626923,
+            1.5187268425653138,
+            0.024872802539092194
+          ],
+          [
+            0.2234296395221222,
+            0.9284233600067597,
+            0.11119337000137516
+          ],
+          [
+            -0.06770515746110563,
+            1.117277346417362,
+            0.15215407227398536
+          ],
+          [
+            0.10037111335778312,
+            0.37659960533380754,
+            0.03188301506571811
+          ],
+          [
+            0.08422730089756945,
+            0.5736819197735548,
+            0.1624038691546702
+          ],
+          [
+            -0.06770515746110563,
+            1.117277346417362,
+            0.15215407227398536
+          ]
+        ],
+        "Interact": [
+          [
+            0.12729109813827225,
+            0.3678291795729209,
+            -0.09576389428769606
+          ],
+          [
+            0.07160014005711021,
+            0.001374938329009146,
+            -0.09652005132369086
+          ],
+          [
+            -0.06247082689193529,
+            0.4224780653100085,
+            0.16955430214922124
+          ],
+          [
+            0.02198185082499786,
+            1.5298356014808998,
+            0.09775925037957352
+          ],
+          [
+            -0.035826986085323,
+            1.6740919840720285,
+            0.004847668481886989
+          ],
+          [
+            -0.0172184174236459,
+            1.7966982172066417,
+            -0.061965140269004605
+          ],
+          [
+            0.04227726820062077,
+            1.4898266482184817,
+            0.06246802967748772
+          ],
+          [
+            0.2171233104192885,
+            0.8869825455350886,
+            0.07769417928129235
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.09942454508583608,
+            0.37550056905062473,
+            -0.07076606585336571
+          ],
+          [
+            0.202121721923461,
+            0.5480650884381112,
+            0.05896698997554379
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.11513789481474801,
+            0.3776176515589743,
+            -0.10409749996292235
+          ],
+          [
+            0.061216267037382074,
+            0.00745923669669541,
+            -0.103557455222989
+          ],
+          [
+            -0.06280502602498435,
+            0.43142673789615554,
+            0.16733406735225875
+          ],
+          [
+            0.02198185075268106,
+            1.5393425949490447,
+            0.09775926966462645
+          ],
+          [
+            -0.03582698431700534,
+            1.6835986496709414,
+            0.0048471860638800305
+          ],
+          [
+            -0.01721841386373306,
+            1.8062046273452284,
+            -0.061966090974730305
+          ],
+          [
+            0.04227726820062076,
+            1.4993336301256945,
+            0.06246802967748774
+          ],
+          [
+            0.2171233104192884,
+            0.8964895274157392,
+            0.07769417928129232
+          ],
+          [
+            -0.03204347822152047,
+            1.1022050572285411,
+            0.17025542732678786
+          ],
+          [
+            0.08746794212374513,
+            0.3854768088824365,
+            -0.07894011948126485
+          ],
+          [
+            0.19353211804074347,
+            0.5545491158621143,
+            0.05264525574668837
+          ],
+          [
+            -0.03204347822152047,
+            1.1022050572285411,
+            0.17025542732678786
+          ],
+          [
+            0.11513789481474798,
+            0.3842899008396505,
+            -0.10409749996292236
+          ],
+          [
+            0.06121626703738207,
+            0.011168901471157582,
+            -0.103557455222989
+          ],
+          [
+            -0.06280502602498435,
+            0.4380989871768316,
+            0.16733406735225875
+          ],
+          [
+            0.021496633951174002,
+            1.5460160391903104,
+            0.09907412913249813
+          ],
+          [
+            -0.02487880432205295,
+            1.6902501392829319,
+            0.0026514196003590567
+          ],
+          [
+            0.0022433283762358456,
+            1.8128410252985014,
+            -0.06121080352996317
+          ],
+          [
+            0.04227726820062077,
+            1.5060058794560827,
+            0.06246802967748772
+          ],
+          [
+            0.2171233104192885,
+            0.903161776727485,
+            0.07769417928129234
+          ],
+          [
+            -0.03204347822152047,
+            1.108877306459505,
+            0.1702554273267879
+          ],
+          [
+            0.08746794212374509,
+            0.39214905816311263,
+            -0.07894011948126485
+          ],
+          [
+            0.19353211804074344,
+            0.561221365341639,
+            0.05264525574668838
+          ],
+          [
+            -0.03204347822152047,
+            1.108877306459505,
+            0.1702554273267879
+          ]
+        ],
+        "Wave": [
+          [
+            0.12729109813827225,
+            0.3678291795729209,
+            -0.09576389428769606
+          ],
+          [
+            0.07160014005711021,
+            0.001374938329009146,
+            -0.09652005132369086
+          ],
+          [
+            -0.06247082689193529,
+            0.4224780653100085,
+            0.16955430214922124
+          ],
+          [
+            0.02198185082499786,
+            1.5298356014808998,
+            0.09775925037957352
+          ],
+          [
+            -0.035826986085323,
+            1.6740919840720285,
+            0.004847668481886989
+          ],
+          [
+            -0.0172184174236459,
+            1.7966982172066417,
+            -0.061965140269004605
+          ],
+          [
+            0.04259602755716478,
+            1.4896777402401717,
+            0.062468067959550455
+          ],
+          [
+            0.19620532212365754,
+            0.8830484017668253,
+            0.07769529044964985
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.09942454508583608,
+            0.37550056905062473,
+            -0.07076606585336571
+          ],
+          [
+            0.202121721923461,
+            0.5480650884381112,
+            0.05896698997554379
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.10984636492702579,
+            0.3733783001586812,
+            -0.10671245651465122
+          ],
+          [
+            0.056446780750594554,
+            0.005455182735688804,
+            -0.10597886363942792
+          ],
+          [
+            -0.06634909557742043,
+            0.4256036868194121,
+            0.15647679805837778
+          ],
+          [
+            0.021959548335658753,
+            1.5349581715292409,
+            0.09731911175547803
+          ],
+          [
+            -0.03585534110068436,
+            1.6789969177461392,
+            0.004074242054691784
+          ],
+          [
+            -0.017251895943777528,
+            1.8014490565890338,
+            -0.06302198854059665
+          ],
+          [
+            0.035350956571346126,
+            1.4941153119636577,
+            0.05885020214815198
+          ],
+          [
+            0.5598534886886639,
+            1.249631242358671,
+            0.3001250663144966
+          ],
+          [
+            -0.03189865763361876,
+            1.0974218354769119,
+            0.17066789577669506
+          ],
+          [
+            0.08221916577208388,
+            0.38137234378471474,
+            -0.08155058971793437
+          ],
+          [
+            0.1896405184097149,
+            0.548898456281787,
+            0.050918622687826785
+          ],
+          [
+            -0.03189865763361876,
+            1.0974218354769119,
+            0.17066789577669506
+          ],
+          [
+            0.09681048944785242,
+            0.3879897463584021,
+            -0.11341986336482307
+          ],
+          [
+            0.045152009586012704,
+            0.014430501328127477,
+            -0.1116482519499779
+          ],
+          [
+            -0.06824188430270782,
+            0.4390488511766171,
+            0.152489693745421
+          ],
+          [
+            0.021943223855223477,
+            1.5491919779224639,
+            0.09764962812649175
+          ],
+          [
+            -0.036420039244911065,
+            1.6859812445049558,
+            -0.005534205695525554
+          ],
+          [
+            -0.018249614435574494,
+            1.8027265687550609,
+            -0.08223416283729024
+          ],
+          [
+            0.033840467319802114,
+            1.5067328925199672,
+            0.058119455898662985
+          ],
+          [
+            0.18903554199643316,
+            1.710343411565283,
+            0.1215197185069371
+          ],
+          [
+            -0.03183128097082673,
+            1.1112695607638328,
+            0.17082107415182926
+          ],
+          [
+            0.06945401614654269,
+            0.39626607981406375,
+            -0.08805429430382138
+          ],
+          [
+            0.1807408229172543,
+            0.560234042596885,
+            0.04567004214970042
+          ],
+          [
+            -0.03183128097082673,
+            1.1112695607638328,
+            0.17082107415182926
+          ]
+        ],
+        "Walk": [
+          [
+            0.11564555008617429,
+            0.39077673113683903,
+            0.3049547879579485
+          ],
+          [
+            0.04306708234775075,
+            0.04792460009238891,
+            0.43000877782023383
+          ],
+          [
+            -0.09235160729600231,
+            0.4769098324142627,
+            -0.17612096263985869
+          ],
+          [
+            0.03745037827646419,
+            1.5122549787694062,
+            0.054069927936314204
+          ],
+          [
+            -0.026214622595905575,
+            1.6577108889420722,
+            -0.03371973880162113
+          ],
+          [
+            -0.01224722640199312,
+            1.7791872704388412,
+            -0.10365498555113631
+          ],
+          [
+            0.050695115431328035,
+            1.469318256109965,
+            0.01700381871343567
+          ],
+          [
+            0.13691941962811524,
+            0.8786178931341267,
+            -0.14613041458823578
+          ],
+          [
+            -0.08697120000577997,
+            1.0667471471139696,
+            0.15625670765944827
+          ],
+          [
+            0.07972452565547729,
+            0.3983993641010909,
+            0.2943783177723297
+          ],
+          [
+            0.06247998319809317,
+            0.6277912841318789,
+            0.3584517001396748
+          ],
+          [
+            -0.08697120000577997,
+            1.0667471471139696,
+            0.15625670765944827
+          ],
+          [
+            0.11385405482956282,
+            0.3463910233288292,
+            0.2261055351315818
+          ],
+          [
+            0.03357606195460943,
+            -0.002189374848144318,
+            0.25148993387014235
+          ],
+          [
+            -0.09777643852982079,
+            0.4365187832385006,
+            -0.03267482400492309
+          ],
+          [
+            0.05414521173872383,
+            1.5015294134698003,
+            0.05917861757781253
+          ],
+          [
+            -0.005156569010866557,
+            1.64719523256872,
+            -0.030386552726515675
+          ],
+          [
+            0.012657233203058192,
+            1.768130965229291,
+            -0.10038480400530166
+          ],
+          [
+            0.0690386297121615,
+            1.4595774440904734,
+            0.02109562774253639
+          ],
+          [
+            0.1683841017117446,
+            0.8567153075582395,
+            -0.10416616489050519
+          ],
+          [
+            -0.06727209557128125,
+            1.0619891633351004,
+            0.15183501364082694
+          ],
+          [
+            0.07838390876847977,
+            0.3560188540935652,
+            0.21564322174516123
+          ],
+          [
+            0.06502101259669998,
+            0.5770483096912865,
+            0.3041971842962666
+          ],
+          [
+            -0.06727209557128125,
+            1.0619891633351004,
+            0.15183501364082694
+          ],
+          [
+            0.12063333752576223,
+            0.3853411620020183,
+            -0.19277813738729666
+          ],
+          [
+            0.038195735481790706,
+            0.0858913207822178,
+            -0.37579521623924306
+          ],
+          [
+            -0.08192876085572864,
+            0.47450933559929376,
+            0.20347567399124486
+          ],
+          [
+            0.07214600831366591,
+            1.5223324423461695,
+            0.05792113841577684
+          ],
+          [
+            0.022427348078288153,
+            1.668117179251783,
+            -0.03551176129553278
+          ],
+          [
+            0.04843072254615911,
+            1.7882943334002794,
+            -0.10424177196453181
+          ],
+          [
+            0.0920496123667189,
+            1.4783980925132267,
+            0.01812845801196512
+          ],
+          [
+            0.14414212329879172,
+            1.0237808822600225,
+            0.4147416313519653
+          ],
+          [
+            -0.0427246939826801,
+            1.088421764533457,
+            0.14219250067881542
+          ],
+          [
+            0.08601416560877356,
+            0.40102269783609723,
+            -0.1967642016518327
+          ],
+          [
+            0.0691262602080709,
+            0.5225671380848965,
+            0.007725722998502509
+          ],
+          [
+            -0.0427246939826801,
+            1.088421764533457,
+            0.14219250067881542
+          ]
+        ],
+        "Idle": [
+          [
+            0.12729109813827225,
+            0.3678291795729209,
+            -0.09576389428769606
+          ],
+          [
+            0.07160014005711021,
+            0.001374938329009146,
+            -0.09652005132369086
+          ],
+          [
+            -0.06247082689193529,
+            0.4224780653100085,
+            0.16955430214922124
+          ],
+          [
+            0.02198185082499786,
+            1.5298356014808998,
+            0.09775925037957352
+          ],
+          [
+            -0.035826986085323,
+            1.6740919840720285,
+            0.004847668481886989
+          ],
+          [
+            -0.0172184174236459,
+            1.7966982172066417,
+            -0.061965140269004605
+          ],
+          [
+            0.04259602755716478,
+            1.4896777402401717,
+            0.062468067959550455
+          ],
+          [
+            0.19620532212365754,
+            0.8830484017668253,
+            0.07769529044964985
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.09942454508583608,
+            0.37550056905062473,
+            -0.07076606585336571
+          ],
+          [
+            0.202121721923461,
+            0.5480650884381112,
+            0.05896698997554379
+          ],
+          [
+            -0.03206071983091451,
+            1.092763421942749,
+            0.17015851083397093
+          ],
+          [
+            0.12404703024470959,
+            0.36956234460927906,
+            -0.09804295426968003
+          ],
+          [
+            0.06885424197115189,
+            0.002496710984724324,
+            -0.098447022030441
+          ],
+          [
+            -0.06297863478502629,
+            0.42357668909498386,
+            0.16588988138576452
+          ],
+          [
+            0.021980995332005784,
+            1.531626216397473,
+            0.09727279046657542
+          ],
+          [
+            -0.035827370878941014,
+            1.6764510716337864,
+            0.00523178534661989
+          ],
+          [
+            -0.017218377710544946,
+            1.7995111176276053,
+            -0.0607413084596924
+          ],
+          [
+            0.042534665651495565,
+            1.4914450734588949,
+            0.06213535130223251
+          ],
+          [
+            0.19996946273835448,
+            0.8853168541334037,
+            0.07819471050980742
+          ],
+          [
+            -0.03203619046692567,
+            1.0943954207704163,
+            0.1703066445746683
+          ],
+          [
+            0.09621137267281296,
+            0.377282334765951,
+            -0.07302567364910105
+          ],
+          [
+            0.19969304200165428,
+            0.5489313779303906,
+            0.05728524765060418
+          ],
+          [
+            -0.03203619046692567,
+            1.0943954207704163,
+            0.1703066445746683
+          ],
+          [
+            0.12013167596988503,
+            0.37411314869168405,
+            -0.10062098289654678
+          ],
+          [
+            0.06546389668437338,
+            0.005238635934201597,
+            -0.10063414216328584
+          ],
+          [
+            -0.0629863074024939,
+            0.4279891448758141,
+            0.16583482510350384
+          ],
+          [
+            0.021980994099798645,
+            1.5360453860821204,
+            0.09727154578518481
+          ],
+          [
+            -0.03582733888297713,
+            1.680891094763065,
+            0.005262893395329997
+          ],
+          [
+            -0.017218317334548053,
+            1.8039673044035653,
+            -0.060680033376186146
+          ],
+          [
+            0.04233425399742796,
+            1.4959593998089347,
+            0.062157714900223635
+          ],
+          [
+            0.21277698383039906,
+            0.8913982574138907,
+            0.07858112770960848
+          ],
+          [
+            -0.03203583541912613,
+            1.0988138844890956,
+            0.17030878662524068
+          ],
+          [
+            0.09238130693549976,
+            0.38189886408871393,
+            -0.07552942909369002
+          ],
+          [
+            0.19708297423399307,
+            0.5524131246315438,
+            0.055295791080364566
+          ],
+          [
+            -0.03203583541912613,
+            1.0988138844890956,
+            0.17030878662524068
+          ]
+        ]
+      }
+    }
+  ],
+  "car": {
+    "file": "assets-source/neon-rebellion/vehicles/cyberpunk_car.glb",
+    "bytes": 2491076,
+    "sha256": "16dec5200c2f5f882e3ce90ee59bdf6b2e467c863fb57aa32e861facfe7a4101",
+    "metadata": {
+      "extras": {
+        "author": "4d_Bob (https://sketchfab.com/3d_Bob)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/cyberpunk-car-b4301ff99d214d16a7a43708a5866bf0",
+        "title": "Cyberpunk car"
+      },
+      "generator": "Sketchfab-15.42.0",
+      "version": "2.0"
+    },
+    "extensions": [
+      "KHR_materials_emissive_strength"
+    ],
+    "meshes": 1,
+    "primitives": 1,
+    "triangles": 11424,
+    "nodes": [
+      "Sketchfab_model",
+      "925ec99b43b64a739d7f25d7c5c3d5cf.fbx",
+      "RootNode",
+      "cb_car_export",
+      "cb_car_export_cb_car_0"
+    ],
+    "skins": [],
+    "clips": [],
+    "images": 4,
+    "dependencies": []
+  },
+  "builds": [
+    {
+      "file": "assets/models/neon-validation/Building_Small_1.glb",
+      "bytes": 4018684,
+      "sha256": "9502118519cd65f4ec381f0ae392105d29057bef48cca88a1d02b31318a05a5b",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0"
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "primitives": 13,
+      "triangles": 18344,
+      "nodes": [
+        "Building_Small_1"
+      ],
+      "skins": [],
+      "clips": [],
+      "images": 19,
+      "dependencies": []
+    },
+    {
+      "file": "assets/models/neon-validation/Building_Medium_2_001.glb",
+      "bytes": 3442648,
+      "sha256": "c61589ec0e61f30ea80688a111855efda7e11a42e7d90b84b07620442bc33bc7",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0"
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "primitives": 12,
+      "triangles": 25612,
+      "nodes": [
+        "Building_Medium_2.001"
+      ],
+      "skins": [],
+      "clips": [],
+      "images": 15,
+      "dependencies": []
+    },
+    {
+      "file": "assets/models/neon-validation/Building_Large_2.glb",
+      "bytes": 4409284,
+      "sha256": "2f4edc58c3161ef277db321a6d2529a50a8dc786ea7d76ebb5cc351308b8f5e8",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0"
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "primitives": 12,
+      "triangles": 45122,
+      "nodes": [
+        "Building_Large_2"
+      ],
+      "skins": [],
+      "clips": [],
+      "images": 18,
+      "dependencies": []
+    },
+    {
+      "file": "assets/models/neon-validation/man-punk.glb",
+      "bytes": 417484,
+      "sha256": "4488ee8e868daba36a3c20a1b48ab96364b87ca595ae5e500e985aeb7121274a",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0"
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 4,
+      "primitives": 4,
+      "triangles": 5500,
+      "nodes": [
+        "Punk_Head",
+        "Punk_Body",
+        "Punk_Feet",
+        "PTR",
+        "FootL",
+        "LowerLegR",
+        "UpperLegR",
+        "Head",
+        "Neck",
+        "Thumb3R",
+        "Thumb2R",
+        "Thumb1R",
+        "Index4R",
+        "Index3R",
+        "Index2R",
+        "Index1R",
+        "Ring4R",
+        "Ring3R",
+        "Ring2R",
+        "Ring1R",
+        "Middle4R",
+        "Middle3R",
+        "Middle2R",
+        "Middle1R",
+        "Pinky4R",
+        "Pinky3R",
+        "Pinky2R",
+        "Pinky1R",
+        "WristR",
+        "LowerArmR",
+        "UpperArmR",
+        "ShoulderR",
+        "Middle4L",
+        "Middle3L",
+        "Middle2L",
+        "Middle1L",
+        "Index4L",
+        "Index3L",
+        "Index2L",
+        "Index1L",
+        "Ring4L",
+        "Ring3L",
+        "Ring2L",
+        "Ring1L",
+        "Thumb3L",
+        "Thumb2L",
+        "Thumb1L",
+        "Pinky4L",
+        "Pinky3L",
+        "Pinky2L",
+        "Pinky1L",
+        "WristL",
+        "LowerArmL",
+        "UpperArmL",
+        "ShoulderL",
+        "Chest",
+        "Torso",
+        "Abdomen",
+        "Hips",
+        "LowerLegL",
+        "UpperLegL",
+        "Body",
+        "PTL",
+        "FootR",
+        "Root",
+        "CharacterArmature",
+        "Punk_Legs",
+        "Quaternius_Punk_Character"
+      ],
+      "skins": [
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        }
+      ],
+      "clips": [
+        "Walk",
+        "Interact",
+        "Idle",
+        "Idle_Neutral",
+        "Wave"
+      ],
+      "images": 0,
+      "dependencies": []
+    },
+    {
+      "file": "assets/models/neon-validation/woman-punk.glb",
+      "bytes": 427900,
+      "sha256": "dffd30457bc512af960f363c49194a85f1f11bfc66744690c70b0b92ef1d773a",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0"
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 4,
+      "primitives": 4,
+      "triangles": 5956,
+      "nodes": [
+        "FootL",
+        "FootR",
+        "PTR",
+        "Head",
+        "Neck",
+        "Ring4R",
+        "Ring3R",
+        "Ring2R",
+        "Ring1R",
+        "Pinky4R",
+        "Pinky3R",
+        "Pinky2R",
+        "Pinky1R",
+        "Middle4R",
+        "Middle3R",
+        "Middle2R",
+        "Middle1R",
+        "Index4R",
+        "Index3R",
+        "Index2R",
+        "Index1R",
+        "Thumb3R",
+        "Thumb2R",
+        "Thumb1R",
+        "WristR",
+        "LowerArmR",
+        "UpperArmR",
+        "ShoulderR",
+        "Pinky4L",
+        "Pinky3L",
+        "Pinky2L",
+        "Pinky1L",
+        "Middle4L",
+        "Middle3L",
+        "Middle2L",
+        "Middle1L",
+        "Index4L",
+        "Index3L",
+        "Index2L",
+        "Index1L",
+        "Ring4L",
+        "Ring3L",
+        "Ring2L",
+        "Ring1L",
+        "Thumb3L",
+        "Thumb2L",
+        "Thumb1L",
+        "WristL",
+        "LowerArmL",
+        "UpperArmL",
+        "ShoulderL",
+        "Chest",
+        "Torso",
+        "Abdomen",
+        "Hips",
+        "LowerLegL",
+        "UpperLegL",
+        "LowerLegR",
+        "UpperLegR",
+        "Body",
+        "PTL",
+        "Root",
+        "CharacterArmature",
+        "Punk_Feet",
+        "Punk_Head",
+        "Punk_Body",
+        "Punk_Legs",
+        "Quaternius_Punk_Character"
+      ],
+      "skins": [
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        },
+        {
+          "joints": 62
+        }
+      ],
+      "clips": [
+        "Idle_Neutral",
+        "Interact",
+        "Wave",
+        "Walk",
+        "Idle"
+      ],
+      "images": 0,
+      "dependencies": []
+    },
+    {
+      "file": "assets/models/neon-validation/cyberpunk-car.glb",
+      "bytes": 2072628,
+      "sha256": "25917446324993f3731aeda171fa2ef689452b7c139318f02380fa3e3dc18f45",
+      "metadata": {
+        "generator": "glTF-Transform v4.2.1",
+        "version": "2.0",
+        "extras": {
+          "author": "4d_Bob (https://sketchfab.com/3d_Bob)",
+          "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "source": "https://sketchfab.com/3d-models/cyberpunk-car-b4301ff99d214d16a7a43708a5866bf0",
+          "title": "Cyberpunk car"
+        }
+      },
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 11424,
+      "nodes": [
+        "Sketchfab_model",
+        "925ec99b43b64a739d7f25d7c5c3d5cf.fbx",
+        "RootNode",
+        "cb_car_export",
+        "cb_car_export_cb_car_0"
+      ],
+      "skins": [],
+      "clips": [],
+      "images": 4,
+      "dependencies": []
+    }
+  ]
+}

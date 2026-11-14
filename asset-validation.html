@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ENVISION — Asset validation</title><link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="src/validation/validation.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header><div><span class="eyebrow">ENVISION / NEON REBELLION</span><h1>Asset lab<span>Milestone B · validation only</span></h1></div><a href="index.html">Return to city ↗</a></header>
+  <main>
+    <section class="workbench" aria-label="3D asset inspection">
+      <div class="toolbar"><label>Selected asset<select id="asset-select" disabled><option>Reading asset manifest…</option></select></label><label>Lighting<select id="lighting"><option value="neutral">Neutral studio</option><option value="night">Night readability</option></select></label><button id="fit">Fit model</button></div>
+      <div id="viewport"><p id="fallback" role="status">Preparing the asset viewer. This is separate from the production city.</p></div>
+      <p class="hint" id="orbit-help">Drag to orbit · wheel / pinch to zoom · right drag / two fingers to pan. Focus the canvas and use arrow keys to pan. Grid = 1 metre. Red = X, green = Y, blue = Z.</p>
+      <div class="toolbar secondary"><label>Animation<select id="clip" disabled><option>No animation</option></select></label><button id="play" disabled aria-pressed="false">Play clip</button><label class="check"><input id="bounds" type="checkbox" checked>Bounds</label><label class="check"><input id="bones" type="checkbox">Skeleton</label><label class="check"><input id="city-scale" type="checkbox">Fit car to 4.2 m length</label></div>
+    </section>
+    <aside aria-label="Inspection results"><p class="eyebrow">SOURCE → BROWSER</p><h2 id="model-title">Select a model</h2><p id="load-status" role="status" aria-live="polite">No candidate has been promoted to the city.</p><dl id="facts"></dl><p id="asset-note"></p><p><a id="source" hidden target="_blank" rel="noopener noreferrer">Original source / attribution ↗</a></p><details><summary>Live resource measurements</summary><pre id="metrics">Waiting for a render…</pre></details><p class="caution">These are selected validation derivatives. This scene does not certify final city performance, NPC behaviour, car rigging or real TSDC accuracy.</p></aside>
+  </main>
+  <script type="module" src="src/validation/main.js"></script>
+</body></html>

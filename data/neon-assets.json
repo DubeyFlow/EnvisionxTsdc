@@ -1,0 +1,66 @@
+{
+  "status": "validation-only",
+  "textureLimit": 512,
+  "assets": [
+    {
+      "id": "Building_Small_1",
+      "label": "Building Small 1",
+      "kind": "building",
+      "src": "assets/models/neon-validation/Building_Small_1.glb",
+      "scale": 1,
+      "license": "CC0 1.0 — Quaternius",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "note": "Selected MegaKit building; 512px validation textures. Original floor/window fake-interior shader is not part of glTF."
+    },
+    {
+      "id": "Building_Medium_2_001",
+      "label": "Building Medium 2 001",
+      "kind": "building",
+      "src": "assets/models/neon-validation/Building_Medium_2_001.glb",
+      "scale": 1,
+      "license": "CC0 1.0 — Quaternius",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "note": "Selected MegaKit building; 512px validation textures. Original floor/window fake-interior shader is not part of glTF."
+    },
+    {
+      "id": "Building_Large_2",
+      "label": "Building Large 2",
+      "kind": "building",
+      "src": "assets/models/neon-validation/Building_Large_2.glb",
+      "scale": 1,
+      "license": "CC0 1.0 — Quaternius",
+      "source": "https://quaternius.com/packs/downtowncitymegakit.html",
+      "note": "Selected MegaKit building; 512px validation textures. Original floor/window fake-interior shader is not part of glTF."
+    },
+    {
+      "id": "man-punk",
+      "label": "Modular man · Punk",
+      "kind": "character",
+      "src": "assets/models/neon-validation/man-punk.glb",
+      "scale": 1,
+      "license": "CC0 1.0 — Quaternius",
+      "source": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+      "note": "Four selected modular parts / one shared 62-joint skin; real source clips only. Vertex colours, no texture dependency."
+    },
+    {
+      "id": "woman-punk",
+      "label": "Modular woman · Punk",
+      "kind": "character",
+      "src": "assets/models/neon-validation/woman-punk.glb",
+      "scale": 1,
+      "license": "CC0 1.0 — Quaternius",
+      "source": "https://quaternius.com/packs/ultimatemodularwomen.html",
+      "note": "Four selected modular parts / one shared 62-joint skin; real source clips only. Vertex colours, no texture dependency."
+    },
+    {
+      "id": "sports-car",
+      "label": "Cyberpunk car · 4d_Bob",
+      "kind": "car",
+      "src": "assets/models/neon-validation/cyberpunk-car.glb",
+      "scale": 1,
+      "license": "CC BY 4.0 — 4d_Bob",
+      "source": "https://sketchfab.com/3d-models/cyberpunk-car-b4301ff99d214d16a7a43708a5866bf0",
+      "note": "Source metadata matches title, author, URL and licence. Single static mesh; wheels and cockpit are not rigged. Validation only."
+    }
+  ]
+}

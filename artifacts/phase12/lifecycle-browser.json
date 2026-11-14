@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "reducedMotionNoAutoplay": true,
+      "skeletonVisible": true,
+      "realTouchPinch": {
+        "before": 3.234569132790279,
+        "after": 1.2440650510731839
+      }
+    },
+    {
+      "explicitCarNormalization": true,
+      "missingAsset": {
+        "loaded": false,
+        "retained": true,
+        "running": true,
+        "prompt": "Could not load this candidate: Asset HTTP 404. Select another model to retry."
+      }
+    },
+    {
+      "interruptedLoadDisposed": {
+        "pending": 0,
+        "caches": 0,
+        "textures": 0,
+        "geometry": 0,
+        "canvases": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "intentionalFailures": [
+    "HTTP 404 missing candidate",
+    "aborted delayed candidate"
+  ]
+}
