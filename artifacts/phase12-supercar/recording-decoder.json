@@ -1,0 +1,30 @@
+[
+  {
+    "time": 0.9542,
+    "width": 1440,
+    "height": 900,
+    "sum": 40497068,
+    "quality": 14
+  },
+  {
+    "time": 1.8985,
+    "width": 1440,
+    "height": 900,
+    "sum": 40497068,
+    "quality": 14
+  },
+  {
+    "time": 2.8424,
+    "width": 1440,
+    "height": 900,
+    "sum": 40595657,
+    "quality": 17
+  },
+  {
+    "time": 3.7754,
+    "width": 1440,
+    "height": 900,
+    "sum": 40772418,
+    "quality": 25
+  }
+]

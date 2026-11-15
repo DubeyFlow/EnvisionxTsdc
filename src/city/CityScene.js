@@ -7,6 +7,7 @@ import { DrivingCamera } from './DrivingCamera.js';
 import { DESTINATIONS } from './config.js';
 import { buildEnvironment } from './EnvironmentArt.js';
 import { bindFieldCar } from './FieldCar.js';
+import { bindSupercar, SUPERCAR_ASSET } from './SupercarRig.js';
 import { batch } from './StaticBatch.js';
 import { reducedMotion } from './MotionPreference.js';
 import { HQFacade } from './neon/HQFacade.js';
@@ -97,6 +98,7 @@ export class CityScene {
     this.roadSurface.setQuality(quality);void this.configureEffects();
     this.shadowLODClock=Infinity;
     this.npcs?.setQuality(quality);
+    this.car?.setQuality?.(quality);
   }
   setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;this.billboards.setReduced(reduced);this.npcs?.setReduced(reduced);if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
   suspendMedia(value){this.billboards?.suspend(value);this.npcs?.suspend(value);}
@@ -121,6 +123,8 @@ export class CityScene {
   loadOptionalAssets() {
     if (this.optionalPromise) return this.optionalPromise;
     this.optionalPromise = (async () => {
+      const sports=await this.assets.model(SUPERCAR_ASSET);
+      if(sports&&!this.disposed){try{const replacement=bindSupercar(sports,this.assets),previous=this.car;this.scene.add(replacement.root);this.assets.releaseGeometry(previous.root);this.car=replacement;this.rig.setVehicleView(replacement.view);replacement.setQuality(this.quality||{level:'medium'});this.vehicleAsset='supercar.glb';document.querySelector('#vehicle-credit')?.removeAttribute('hidden');return;}catch(error){console.warn('[City] Supplied car rig unavailable; Field Car retained.',error);}}
       const vehicle=await this.assets.model('assets/models/envision/field-car-optimized.glb');
       if(vehicle&&!this.disposed){
         try {const replacement=batchCar(bindFieldCar(vehicle,this.materials)),previous=this.car;this.scene.add(replacement.root);this.assets.releaseGeometry(previous.root);this.car=replacement;this.vehicleAsset='field-car-optimized.glb';}

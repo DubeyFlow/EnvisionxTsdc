@@ -7,6 +7,7 @@ export function segmentDistanceSquared(p,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math
 function insideExpandedBox(p,box,radius){const dx=Math.max(0,Math.abs(p.x-box.x)-box.width/2),dz=Math.max(0,Math.abs(p.z-box.z)-box.depth/2);return dx*dx+dz*dz<radius*radius;}
 function compact(points){const result=[];for(const p of points){while(result.length>=2){const a=result.at(-2),b=result.at(-1);if(Math.abs((b.x-a.x)*(p.z-b.z)-(b.z-a.z)*(p.x-b.x))>.00001)break;result.pop();}result.push(p);}return result;}
 
+import { VEHICLE_FOOTPRINT } from '../VehicleFootprint.js';
 export class PedestrianNetwork {
   constructor(roads,collision){
     this.roads=roads;this.nodes=new Map();this.edges=[];this.roadSegments=[];this.boxes=[...collision.boxes,...HQ_PROPS.map(p=>({x:p.x,z:p.z,width:p.width,depth:p.depth}))];this.entrances=DESTINATIONS.map(d=>({a:d.bay,b:d.entrance,width:1.7}));this.radius=.32;this.roadClearance=.65;
@@ -27,5 +28,5 @@ export class PedestrianNetwork {
     const a=this.nodes.get(start),b=this.nodes.get(goal);if(!a||!b)return null;const open=new Set([start]),g=new Map([[start,0]]),parent=new Map();
     while(open.size){const id=[...open].reduce((best,k)=>(g.get(k)+dist(this.nodes.get(k),b))<(g.get(best)+dist(this.nodes.get(best),b))?k:best);if(id===goal){const result=[];for(let k=id;k!==undefined;k=parent.get(k))result.unshift(this.nodes.get(k));return result;}open.delete(id);const from=this.nodes.get(id);for(const next of from.links){const to=this.nodes.get(next);if(!this.sweep(from,to))continue;const cost=g.get(id)+dist(from,to);if(cost<(g.get(next)??Infinity)){g.set(next,cost);parent.set(next,id);open.add(next);}}}return null;
   }
-  vehicleClear(p,car,radius=this.radius){if(!car)return true;for(const offset of[-1.05,0,1.05]){const x=car.x+Math.sin(car.yaw||0)*offset,z=car.z-Math.cos(car.yaw||0)*offset;if((p.x-x)**2+(p.z-z)**2<(1.0+radius)**2)return false;}return true;}
+  vehicleClear(p,car,radius=this.radius){if(!car)return true;for(const offset of VEHICLE_FOOTPRINT.offsets){const x=car.x+Math.sin(car.yaw||0)*offset,z=car.z-Math.cos(car.yaw||0)*offset;if((p.x-x)**2+(p.z-z)**2<(VEHICLE_FOOTPRINT.radius+.09+radius)**2)return false;}return true;}
 }

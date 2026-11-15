@@ -20,7 +20,7 @@ export async function openCity(context){
   if(!await page.evaluate(()=>!!window.__cityQA.app))throw Error('City failed to start: '+errors.join('\n'));
   await page.locator('#intro-skip').click();await page.waitForFunction(()=>window.__cityQA.app.flow.canDrive);
   if(await page.locator('#tutorial-dismiss').isVisible())await page.locator('#tutorial-dismiss').click();
-  await page.waitForFunction(()=>window.__cityQA.app.scene.vehicleAsset==='field-car-optimized.glb',null,{timeout:30000});
+  await page.waitForFunction(()=>['field-car-optimized.glb','supercar.glb'].includes(window.__cityQA.app.scene.vehicleAsset),null,{timeout:30000});
   return {page,errors,warnings};
 }
 export async function disposeCity(page){return page.evaluate(()=>{const {app,intro,destinations,settings}=window.__cityQA;app.dispose();intro.dispose();destinations.dispose();settings.dispose();return{running:app.loop.running,pending:app.loop.pending,canvases:document.querySelectorAll('#city canvas').length,geometries:app.scene.renderer.info.memory.geometries,textures:app.scene.renderer.info.memory.textures,audioNodes:app.audio.nodes.length};});}

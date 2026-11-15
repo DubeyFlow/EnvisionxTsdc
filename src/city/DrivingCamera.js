@@ -8,11 +8,13 @@ export class DrivingCamera {
     this.target = new this.Vector(); this.velocity = new this.Vector(); this.targetVelocity = new this.Vector(); this.switchTime = 0;
   }
   toggle() { this.firstPerson = !this.firstPerson; this.switchTime = this.reduced ? 0 : .4; if (this.reduced) this.initial = true; this.velocity.set(0, 0, 0); }
+  setVehicleView(view){this.vehicleView=view;this.initial=true;}
   capture() { return { position: { ...this.camera.position }, target: { ...this.target }, fov: this.camera.fov, firstPerson: this.firstPerson }; }
   drivingView(car) {
     const x = Math.sin(car.yaw), z = -Math.cos(car.yaw), first = this.firstPerson;
-    const position = first ? { x: car.x + x * .08 + Math.cos(car.yaw) * .38, y: 1.4, z: car.z + z * .08 + Math.sin(car.yaw) * .38 } : { x: car.x - x * 7.2, y: 3.2, z: car.z - z * 7.2 };
-    const target = first ? { x: position.x + x * 14, y: 1.28, z: position.z + z * 14 } : { x: car.x + x * (car.speed < -.1 ? 1.5 : 4), y: .9, z: car.z + z * (car.speed < -.1 ? 1.5 : 4) };
+    const v=this.vehicleView||{eyeForward:.08,eyeSide:.38,eyeHeight:1.4,targetHeight:1.28};
+    const position = first ? { x: car.x + x * v.eyeForward + Math.cos(car.yaw) * v.eyeSide, y: v.eyeHeight, z: car.z + z * v.eyeForward + Math.sin(car.yaw) * v.eyeSide } : { x: car.x - x * 7.2, y: 3.2, z: car.z - z * 7.2 };
+    const target = first ? { x: position.x + x * 14, y: v.targetHeight, z: position.z + z * 14 } : { x: car.x + x * (car.speed < -.1 ? 1.5 : 4), y: .9, z: car.z + z * (car.speed < -.1 ? 1.5 : 4) };
     return { position: clearCameraPosition({ x: car.x, y: 1.3, z: car.z }, position, this.collision.boxes), target, fov: first ? 58 : 50, firstPerson: first };
   }
   transitionTo(view, duration) {
@@ -39,7 +41,7 @@ export class DrivingCamera {
     const anchor = new this.Vector(car.x, 1.3, car.z);
     const position = new this.Vector(car.x, 0, car.z), target = position.clone();
     if (overview) { position.add(new this.Vector(45, 37, 53)); target.set(car.x - 9, 0, car.z - 10); }
-    else if (this.firstPerson) { position.addScaledVector(forward, .08); position.add(new this.Vector(Math.cos(car.yaw) * .38, 0, Math.sin(car.yaw) * .38)); position.y = 1.4; target.copy(position).addScaledVector(forward, 14); target.y = 1.28; }
+    else if (this.firstPerson) { const v=this.vehicleView||{eyeForward:.08,eyeSide:.38,eyeHeight:1.4,targetHeight:1.28};position.addScaledVector(forward, v.eyeForward); position.add(new this.Vector(Math.cos(car.yaw) * v.eyeSide, 0, Math.sin(car.yaw) * v.eyeSide)); position.y = v.eyeHeight; target.copy(position).addScaledVector(forward, 14); target.y = v.targetHeight; }
     else {
       position.addScaledVector(forward,-7.2);position.y=3.2;
       const wanted=car.speed<-.1?1.5:4;
