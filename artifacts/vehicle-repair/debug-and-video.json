@@ -1,0 +1,41 @@
+{
+  "normal": {
+    "panels": 0,
+    "moduleRequests": 0
+  },
+  "before": 11,
+  "added": 12,
+  "removed": 11,
+  "errors": [],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "video": [
+    {
+      "time": 2.3122,
+      "width": 1440,
+      "height": 900,
+      "sum": 52552763,
+      "frames": 15
+    },
+    {
+      "time": 4.5282,
+      "width": 1440,
+      "height": 900,
+      "sum": 52519930,
+      "frames": 40
+    },
+    {
+      "time": 6.7518,
+      "width": 1440,
+      "height": 900,
+      "sum": 50779730,
+      "frames": 73
+    }
+  ]
+}

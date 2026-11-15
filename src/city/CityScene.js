@@ -56,10 +56,10 @@ export class CityScene {
       for (const d of DESTINATIONS) {
         const facade=d.id==='hq'?new HQFacade(d,m,this.billboards):new DestinationFacade(d,m,this.billboards);if(d.id==='hq')this.hq=facade;
         const root=facade.root;root.userData.front=d.front;root.userData.depth=['E','W'].includes(d.front)?d.width:d.depth;root.userData.artStatus='architecture-loading';this.scene.add(root);this.landmarks.set(d.id,root);this.facades.set(d.id,facade);
-        collision.addBox(d.x,d.z,d.width,d.depth,d.id==='hq'?HQ_COLLISION_HEIGHT:d.height+3);
+        collision.addBox(d.x,d.z,d.width,d.depth,d.id==='hq'?HQ_COLLISION_HEIGHT:d.height+3,0,{id:d.id,category:'building'});
       }
-      collision.addBox(0, 26, 5, 2, 7);
-      for (const x of [-13, 13]) collision.addBox(x, 29, 5, 1.2, 1);
+      collision.addBox(0,26,5,2,7,0,{id:'plaza-sculpture',category:'prop'});
+      for(const x of[-13,13])collision.addBox(x,29,5,1.2,1,0,{id:'plaza-bench-'+x,category:'prop'});
       this.car = batchCar(buildCar(m)); this.scene.add(this.car.root); this.assets.own(this.scene);
       this.hqStreet=new HQStreetscape(this.scene,this.hq,m);this.cityStreet=new CityEnvironment(this.scene,m,DESTINATIONS);this.roadSurface=new RoadSurface(this.scene,m,DESTINATIONS);
       this.reduced=reducedMotion();this.doorOpen=0;this.shadowClock=Infinity;
@@ -72,6 +72,7 @@ export class CityScene {
       this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container); this.resize();
       // Three curated shells stream once during the intro; Skip remains immediate.
       this.pedestrians=new PedestrianNetwork(roads,collision);this.scene.add(pedestrianPaving(this.pedestrians,m.concrete));this.npcs=new NPCManager(this.scene,this.assets,{network:this.pedestrians});this.npcs.setReduced(this.reduced);this.heroStatus=this.cityStatus='loading';this.cityPromise=this.loadCity();this.hqPromise=this.cityPromise;this.npcPromise=this.cityPromise.then(()=>{if(!this.disposed)return this.npcs.load();});
+      if(new URLSearchParams(location.search).get('debug')==='collision')void import('./CollisionDebug.js').then(({CollisionDebug})=>{if(!this.disposed)this.collisionDebug=new CollisionDebug(this.scene,roads,collision,this.npcs,this.assets);});
     } catch (error) { this.dispose(); throw error; }
   }
   highlight(id) {
@@ -156,6 +157,7 @@ export class CityScene {
     }
     const nearEye = Math.hypot(this.camera.position.x - pose.x, this.camera.position.z - pose.z) < 2.2;
     this.car.update(pose, this.rig.firstPerson && !overview && ((!this.rig.cinematic && !this.rig.scripted) || nearEye), dt);
+    this.collisionDebug?.update(pose);
     const entering=this.storeState==='STORE_TRANSITION'||this.storeState==='STORE_PAGE';
     this.doorOpen+=(Number(entering)-this.doorOpen)*(this.reduced?1:1-Math.exp(-dt*7));
     for(const {id,left,right}of this.doors){const amount=id===this.activeStore?this.doorOpen:0;if(left)left.position.x=-1.06-amount*1.9;if(right)right.position.x=1.06+amount*1.9;}
@@ -172,6 +174,6 @@ export class CityScene {
   dispose() {
     if (this.disposed) return; this.disposed = true; this.abort?.abort(); this.observer?.disconnect();
     this.scene?.traverse(o => { if (o.isLight) o.shadow?.dispose?.(); });
-    this.effects?.dispose();this.effects=null;this.npcs?.dispose();this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
+    this.effects?.dispose();this.effects=null;this.collisionDebug?.dispose();this.npcs?.dispose();this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
   }
 }

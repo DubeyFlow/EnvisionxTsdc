@@ -1,0 +1,129 @@
+{
+  "pose": {
+    "x": -4,
+    "z": 51.25,
+    "yaw": 0,
+    "speed": 0,
+    "steer": 0,
+    "wheel": 0,
+    "acceleration": 0,
+    "braking": false
+  },
+  "footprintPerimeterOnVisibleRoadUnion": true,
+  "collisionValid": false,
+  "boxes": [
+    {
+      "x": -38,
+      "z": 80,
+      "width": 30,
+      "depth": 22,
+      "height": 28,
+      "base": 0
+    },
+    {
+      "x": 112,
+      "z": 22,
+      "width": 32,
+      "depth": 34,
+      "height": 19,
+      "base": 0
+    },
+    {
+      "x": 38,
+      "z": 80,
+      "width": 26,
+      "depth": 20,
+      "height": 12,
+      "base": 0
+    },
+    {
+      "x": -38,
+      "z": -82,
+      "width": 30,
+      "depth": 22,
+      "height": 15,
+      "base": 0
+    },
+    {
+      "x": 38,
+      "z": -82,
+      "width": 28,
+      "depth": 20,
+      "height": 20,
+      "base": 0
+    },
+    {
+      "x": -112,
+      "z": -28,
+      "width": 30,
+      "depth": 24,
+      "height": 14,
+      "base": 0
+    },
+    {
+      "x": 112,
+      "z": -28,
+      "width": 28,
+      "depth": 24,
+      "height": 15,
+      "base": 0
+    },
+    {
+      "x": -112,
+      "z": 22,
+      "width": 30,
+      "depth": 28,
+      "height": 17,
+      "base": 0
+    },
+    {
+      "x": 0,
+      "z": 26,
+      "width": 5,
+      "depth": 2,
+      "height": 7,
+      "base": 0
+    },
+    {
+      "x": -13,
+      "z": 29,
+      "width": 5,
+      "depth": 1.2,
+      "height": 1,
+      "base": 0
+    },
+    {
+      "x": 13,
+      "z": 29,
+      "width": 5,
+      "depth": 1.2,
+      "height": 1,
+      "base": 0
+    }
+  ],
+  "carVisual": "supercar.glb",
+  "decorativeMeshUsedForCarCollision": false,
+  "after": {
+    "pose": {
+      "x": -4,
+      "z": 51.25,
+      "yaw": 0,
+      "speed": 0,
+      "steer": 0,
+      "wheel": 0,
+      "acceleration": 0,
+      "braking": false
+    },
+    "blocked": true
+  },
+  "roadCenterlineOverlaps": [],
+  "errors": [],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

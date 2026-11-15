@@ -1,0 +1,90 @@
+{
+  "units": "1 world unit = 1 metre",
+  "vehicle": {
+    "maxForwardSpeed": 33.333333333333336,
+    "maxReverseSpeed": 2.7777777777777777,
+    "acceleration": 4.55,
+    "accelerationFalloff": 0.25,
+    "reverseAcceleration": 2.3,
+    "brakeLow": 7.5,
+    "brakeHigh": 13,
+    "brakeResponse": 10,
+    "reverseDelay": 0.3,
+    "coastBase": 0.65,
+    "coastDrag": 0.045,
+    "wheelbase": 2.5,
+    "wheelRadius": 0.34,
+    "steerLow": 0.62,
+    "steerSpeedReduction": 0.08,
+    "lateralAcceleration": 8,
+    "steerRate": 2.8,
+    "steerResponse": 8,
+    "maxUpdateDelta": 0.03333333333333333,
+    "contactStopSpeed": 0.25,
+    "auto": {
+      "cruiseSpeed": 4.6,
+      "turnSpeed": 1.5,
+      "acceleration": 1.5,
+      "braking": 2.4,
+      "engineAcceleration": 3.5,
+      "engineFalloff": 0.45,
+      "engineReferenceSpeed": 9.72,
+      "brake": 7.5
+    },
+    "camera": {
+      "distance": 7.2,
+      "distanceGain": 2,
+      "height": 3.2,
+      "heightGain": 0.3,
+      "fov": 50,
+      "fovGain": 4,
+      "firstPersonFov": 58,
+      "lookAhead": 4,
+      "lookAheadGain": 2
+    }
+  },
+  "milestones": [
+    {
+      "kmh": 25,
+      "seconds": 1.5333333333333334,
+      "distance": 5.3971825759037415
+    },
+    {
+      "kmh": 60,
+      "seconds": 3.75,
+      "distance": 31.79103623673341
+    },
+    {
+      "kmh": 100,
+      "seconds": 6.5,
+      "distance": 93.36781366119777
+    },
+    {
+      "kmh": 120,
+      "seconds": 8.05,
+      "distance": 140.85877770125512
+    }
+  ],
+  "braking": [
+    {
+      "kmh": 25,
+      "seconds": 1,
+      "distance": 3.6237107417454837
+    },
+    {
+      "kmh": 60,
+      "seconds": 2.066666666666667,
+      "distance": 16.849599303738053
+    },
+    {
+      "kmh": 120,
+      "seconds": 3.466666666666667,
+      "distance": 52.69534099337511
+    }
+  ],
+  "firstSecond": {
+    "oldSpeed": 3.2351762362995373,
+    "newSpeed": 4.543123113307351
+  },
+  "measurement": "Actual controller, isolated open-surface CPU simulation at 60 Hz; not a browser FPS result."
+}

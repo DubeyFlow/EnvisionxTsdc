@@ -1,0 +1,729 @@
+{
+  "stage": "final upgrade",
+  "checks": [
+    "Actual W/S input at spawn and the formerly invisible junction block",
+    "Both steering directions and parallel road-edge driving remain stable",
+    "Bounded curb contact and reverse recovery without launching or flipping",
+    "Actual keyboard acceleration from standstill reaches 25/60/100/120 km/h on the existing cross street",
+    "Manual braking at low/medium/120 km/h stops without collision or instant reverse",
+    "High-speed full-lock steering stays bounded; swept collision stops at a 4 cm QA wall",
+    "Safe-profile Auto Drive parks at HQ with a closed store",
+    "Developer collision helpers toggle without changing gameplay",
+    "Actual Auto Drive → hq → explicit E → exact return",
+    "Actual Auto Drive → events → explicit E → exact return",
+    "Actual Auto Drive → registration → explicit E → exact return",
+    "Actual Auto Drive → campus → explicit E → exact return",
+    "Actual Auto Drive → schedule → explicit E → exact return",
+    "Actual Auto Drive → media → explicit E → exact return",
+    "Actual Auto Drive → arcade → explicit E → exact return",
+    "Actual Auto Drive → tsdc → explicit E → exact return"
+  ],
+  "manual": [
+    {
+      "name": "spawn forward",
+      "before": {
+        "x": 0,
+        "z": 68,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": 0,
+          "z": 66.05634730719666,
+          "yaw": 0,
+          "speed": 4.076098307490714,
+          "steer": 0,
+          "wheel": 5.716625567068646,
+          "acceleration": -0.8340499613080787,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "spawn reverse",
+      "before": {
+        "x": 0,
+        "z": 68,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": 0,
+          "z": 70.51233333333322,
+          "yaw": 0,
+          "speed": -2.7777777777777777,
+          "steer": 0,
+          "wheel": -7.389215686274174,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0.9999999847700203
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "formerly blocked road union",
+      "before": {
+        "x": -4,
+        "z": 51.25,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -4,
+          "z": 50.62470819918808,
+          "yaw": 0,
+          "speed": 2.26162197292408,
+          "steer": 0,
+          "wheel": 1.8390935317997712,
+          "acceleration": -0.7523372417128726,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "left steering",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -58.3006900863993,
+          "z": -0.32261862906228467,
+          "yaw": 1.2003017809723473,
+          "speed": 3.9388721680442256,
+          "steer": -0.4736210349857254,
+          "wheel": 5.11954035975292,
+          "acceleration": 4.5347204937662156,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "right steering",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -58.36372791214304,
+          "z": 0.3080740860422113,
+          "yaw": 1.9339652526118494,
+          "speed": 3.863293493148122,
+          "steer": 0.47581903181185287,
+          "wheel": 4.9264583907311605,
+          "acceleration": 4.535312556873876,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "beside sidewalk",
+      "before": {
+        "x": -60,
+        "z": 2.45,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -54.485705316361255,
+          "z": 2.45,
+          "yaw": 1.5707963267948966,
+          "speed": 7.026726464101852,
+          "steer": 0,
+          "wheel": 16.218513775408077,
+          "acceleration": 4.500525869524257,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "curb contact",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -56.21065833609889,
+          "z": 1.541012398008166,
+          "yaw": 2.3608064981182886,
+          "speed": 0,
+          "steer": 0.6199958606094753,
+          "wheel": 12.395659775925575,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": true,
+        "hit": "road-boundary",
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "high-speed a",
+      "before": {
+        "x": -65,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 33.333333333333336,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -50.013952553982406,
+          "z": -0.5252751812452846,
+          "yaw": 1.4900770123208407,
+          "speed": 33.333333333333336,
+          "steer": -0.01750628248076771,
+          "wheel": 44.11764705882357,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "high-speed d",
+      "before": {
+        "x": -65,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 33.333333333333336,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "after": {
+        "pose": {
+          "x": -50.56829448406276,
+          "z": 0.4804316558838723,
+          "yaw": 1.6476207930836886,
+          "speed": 33.2975,
+          "steer": 0.017436140370610316,
+          "wheel": 42.48190359477128,
+          "acceleration": -2.150000000000176,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "acceleration": [
+    {
+      "pose": {
+        "x": -70.60281742409623,
+        "z": -3.3048211829971865e-16,
+        "yaw": 1.5707963267948966,
+        "speed": 6.951717699609781,
+        "steer": 0,
+        "wheel": 15.874066399716968,
+        "acceleration": 4.501588006733428,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "kmh": 25.026183718595213,
+      "hud": "24",
+      "blocked": false,
+      "cameraFov": 50.41057179033643
+    },
+    {
+      "pose": {
+        "x": -44.208963763266546,
+        "z": -1.946639538444653e-15,
+        "yaw": 1.5707963267948966,
+        "speed": 16.70175564701914,
+        "steer": 0,
+        "wheel": 93.50304775509841,
+        "acceleration": 4.2668530325669,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "kmh": 60.12632032926891,
+      "hud": "59",
+      "blocked": false,
+      "cameraFov": 51.94741293348847
+    },
+    {
+      "pose": {
+        "x": 17.36781366119784,
+        "z": -5.717129707178616e-15,
+        "yaw": 1.5707963267948966,
+        "speed": 27.782285181338278,
+        "steer": 0,
+        "wheel": 274.611216650582,
+        "acceleration": 3.7633769840934406,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "kmh": 100.0162266528178,
+      "hud": "99",
+      "blocked": false,
+      "cameraFov": 53.67348287232048
+    },
+    {
+      "pose": {
+        "x": 69.85877770125522,
+        "z": -8.931274261969366e-15,
+        "yaw": 1.5707963267948966,
+        "speed": 33.333333333333336,
+        "steer": 0,
+        "wheel": 428.9964050036923,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0
+      },
+      "kmh": 120.00000000000001,
+      "hud": "120",
+      "blocked": false,
+      "cameraFov": 53.99975539923532
+    }
+  ],
+  "braking": [
+    {
+      "startingKmh": 25,
+      "distance": 3.6237107417454624,
+      "pose": {
+        "x": -61.37628925825454,
+        "z": -2.2188828804572444e-16,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 10.657972769839594,
+        "acceleration": 0,
+        "braking": false,
+        "brakePressure": 0.9999615697891447
+      },
+      "blocked": false
+    },
+    {
+      "startingKmh": 60,
+      "distance": 16.849599303738067,
+      "pose": {
+        "x": -48.15040069626193,
+        "z": -1.0317403927119147e-15,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 49.55764501099431,
+        "acceleration": -5.297243103415255,
+        "braking": true,
+        "brakePressure": 0.9999999989417685
+      },
+      "blocked": false
+    },
+    {
+      "startingKmh": 120,
+      "distance": 52.695340993375105,
+      "pose": {
+        "x": -12.304659006624894,
+        "z": -3.226659033875758e-15,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 154.98629703933864,
+        "acceleration": -4.276250943392063,
+        "braking": true,
+        "brakePressure": 0.9999999999999991
+      },
+      "blocked": false
+    }
+  ],
+  "wall": {
+    "pose": {
+      "x": -2.370063489583336,
+      "z": -5.012838033222311e-16,
+      "yaw": 1.5707963267948966,
+      "speed": 0,
+      "steer": 0,
+      "wheel": 22.44098973651959,
+      "acceleration": -13,
+      "braking": false,
+      "brakePressure": 0
+    },
+    "hit": "qa-thin-wall"
+  },
+  "arrivals": [
+    {
+      "id": "hq",
+      "before": {
+        "pose": {
+          "x": -37.81842060139421,
+          "z": 60.03501953638641,
+          "yaw": -1.4011556884596754,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 176.56524739859242,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      },
+      "after": {
+        "pose": {
+          "x": -37.81842060139421,
+          "z": 60.03501953638641,
+          "yaw": -1.4011556884596754,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 176.56524739859242,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      }
+    },
+    {
+      "id": "events",
+      "before": {
+        "pose": {
+          "x": 86.02612010550014,
+          "z": 21.820450228567516,
+          "yaw": 3.266901967823498,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 734.0914868381321,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      },
+      "after": {
+        "pose": {
+          "x": 86.02612010550014,
+          "z": 21.820450228567516,
+          "yaw": 3.266901967823498,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 734.0914868381321,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      }
+    },
+    {
+      "id": "registration",
+      "before": {
+        "pose": {
+          "x": 38.18166080782445,
+          "z": 60.03503089304799,
+          "yaw": 4.88209165100393,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 951.3836519132747,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      },
+      "after": {
+        "pose": {
+          "x": 38.18166080782445,
+          "z": 60.03503089304799,
+          "yaw": 4.88209165100393,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 951.3836519132747,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      }
+    },
+    {
+      "id": "campus",
+      "before": {
+        "pose": {
+          "x": -38.18171749178414,
+          "z": -60.03505659976945,
+          "yaw": 8.023641596819488,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 1692.0350190707113,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      },
+      "after": {
+        "pose": {
+          "x": -38.18171749178414,
+          "z": -60.03505659976945,
+          "yaw": 8.023641596819488,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 1692.0350190707113,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      }
+    },
+    {
+      "id": "schedule",
+      "before": {
+        "pose": {
+          "x": 37.81913396704261,
+          "z": -60.03514214487211,
+          "yaw": 8.02467290048706,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 1951.8608250643529,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      },
+      "after": {
+        "pose": {
+          "x": 37.81913396704261,
+          "z": -60.03514214487211,
+          "yaw": 8.02467290048706,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 1951.8608250643529,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      }
+    },
+    {
+      "id": "media",
+      "before": {
+        "pose": {
+          "x": -86.02620964138045,
+          "z": -27.820421041196997,
+          "yaw": 12.692074677783499,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 2491.748529933305,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      },
+      "after": {
+        "pose": {
+          "x": -86.02620964138045,
+          "z": -27.820421041196997,
+          "yaw": 12.692074677783499,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 2491.748529933305,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      }
+    },
+    {
+      "id": "arcade",
+      "before": {
+        "pose": {
+          "x": 86.04104089833658,
+          "z": -28.180397305324654,
+          "yaw": 15.910781280535927,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 3080.6217931458123,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      },
+      "after": {
+        "pose": {
+          "x": 86.04104089833658,
+          "z": -28.180397305324654,
+          "yaw": 15.910781280535927,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 3080.6217931458123,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": true
+      }
+    },
+    {
+      "id": "tsdc",
+      "before": {
+        "pose": {
+          "x": -86.02610624300219,
+          "z": 22.179547619922907,
+          "yaw": 18.974805297458175,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 3758.9867613743713,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      },
+      "after": {
+        "pose": {
+          "x": -86.02610624300219,
+          "z": 22.179547619922907,
+          "yaw": 18.974805297458175,
+          "speed": 0,
+          "steer": 0,
+          "wheel": 3758.9867613743713,
+          "acceleration": 0,
+          "braking": false,
+          "brakePressure": 0
+        },
+        "first": false
+      }
+    }
+  ],
+  "npc": {
+    "status": "ready",
+    "actors": 16,
+    "vehicleBoxes": 11,
+    "npcRegisteredAsObstacle": false
+  },
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

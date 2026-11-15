@@ -12,10 +12,10 @@ export async function localContext(browser,options={}){
     if(url.startsWith('http://127.0.0.1:8000/')||url.startsWith('blob:http://127.0.0.1:8000/'))return route.continue();return route.abort();
   });return {context,requests};
 }
-export async function openCity(context){
+export async function openCity(context,{path='/'}={}){
   const page=await context.newPage(),errors=[],warnings=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());if(m.type()==='warning')warnings.push(m.text());});
-  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:8000'+path,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__cityQA?.app||document.body.dataset.graphics==='unavailable',null,{timeout:30000});
   if(!await page.evaluate(()=>!!window.__cityQA.app))throw Error('City failed to start: '+errors.join('\n'));
   await page.locator('#intro-skip').click();await page.waitForFunction(()=>window.__cityQA.app.flow.canDrive);

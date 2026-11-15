@@ -1,79 +1,91 @@
-# Vehicle regression — E1/E2
+# Vehicle regression — collision repair and 120 km/h upgrade
 
-15 November 2026. Final integration runs passed. These are E1/E2 verification checks; the E4 performance/optimization campaign has not started.
+15 November 2026. All six focused repair stages completed. No deployment. Previous E1/E2 report is retained in `artifacts/phase12-supercar/VEHICLE_REGRESSION_E1_E2.md` and checkpoint **fa85a3f**.
 
-## Automated checks
+## Test results
 
 | Run | Actual result |
 |---|---|
-| `npm test` | **129 passed, 0 failed**, about 54 s; saved in `artifacts/phase12-supercar/unit-tests.txt` |
-| JS syntax (`node --check`, src/scripts/tests) | **158 files passed** |
-| `git diff --check` | Passed; Git emits only existing LF/CRLF conversion notices |
-| `node scripts/verify-supercar.mjs` | **8 integration checks passed**, no console errors or warnings |
-| `node scripts/verify-phase11.mjs --functional-only --out=artifacts/phase12-supercar/regression` | **14 checks passed**, no console errors or warnings; 10 axe audits, **0 WCAG A/AA violations** |
+| Pre-fix browser diagnosis | Reproduced a false junction collision: footprint covered by road union, `valid=false`, W produced no movement |
+| Original-speed restoration, before tuning | 36 existing +5 new CPU checks passed; 5 browser groups passed before any speed setting changed |
+| Final `npm test` | **137 passed /0 failed**, about 11.8 seconds |
+| `node --check`, src/scripts/tests | **164 JavaScript files passed** |
+| `git diff --check` | Passed; only Git LF/CRLF notices |
+| `node scripts/verify-vehicle-repair.mjs` | **16 final browser groups passed**, including real manual driving and all eight real-time Auto Drive arrivals |
+| Existing `verify-phase11.mjs --functional-only` | **14 groups passed**, desktop/mobile content and lifecycle |
+| Accessibility | **10 axe audits, 0 WCAG A/AA violations** |
+| Console | **0 unexpected errors or warnings** in the final vehicle and functional browser runs |
 
-Existing CPU tests exercised all eight destinations from eight road starts/directions, all 56 ordered store-to-store trips, rerouting, blocked/unreachable paths, parking without teleporting, manual interruption, camera switching and state-machine return. These ran against the new shared vehicle footprint. These route matrices are simulation tests, not claims of 64 browser-driven recordings.
+## Browser environment
 
-New asset tests decode the actual Meshopt derivative, check source/output hashes and licence metadata, confirm all 11,424 triangles and four unchanged texture images, validate normal/tangent orthogonality, and test every model vertex against the collision proxy at full steering lock and multiple wheel roll angles.
+Isolated headless Brave/Chromium 157, Windows, ANGLE Direct3D11 on an NVIDIA GeForce RTX 3050 6 GB Laptop GPU. The in-app browser connection was attempted and unavailable; the established localhost harness was used. No personal browser profile or deployment. Pinned Three.js/GSAP were served from installed copies; live CDN availability is not certified.
 
-## Actual browser interactions
+## Actual manual driving
 
-Testing used isolated headless Brave/Chromium **157**, Windows, ANGLE Direct3D11 on **NVIDIA RTX 3050 6 GB Laptop GPU**. No personal browser profile. The in-app browser connection was attempted but unavailable, so the existing localhost harness was used. Pinned Three.js/GSAP dependencies were served from installed copies for deterministic offline testing; live CDN availability is not certified by this run.
+These were real browser keyboard inputs controlling the production vehicle; manual driving is not inferred only from pathfinding or unit tests.
 
-| Behavior | Evidence/result |
+- W forward and S reverse from spawn; A and D steering.
+- The formerly blocked junction pose now moves freely. Parallel driving close to the sidewalk stays valid.
+- Curb contact remains bounded and permits reverse recovery. No launching/flipping was observed; visual Y stays .025 m and body X/Z roll remain zero.
+- W from **standstill at X=−76, Z=0, yaw=π/2** accelerates along the existing connected cross street through 25/60/100/**120 km/h**. No extended test road, position animation or disabled collision was used for this run.
+- Final actual speed **33.333333 m/s**, HUD **120**, FOV about **54°**, no collision. Speed samples/screenshots use actual controller telemetry.
+- Braking from independent starting momenta at 25/60/120 km/h stops without collision or instant reverse. The initial momenta are test setup, not a claim that each braking run began from rest.
+- Full steering in both directions at 120 km/h stays finite and bounded on the actual street. Unit tests additionally enforce the 8 m/s² lateral cap and bounded heading changes over sustained steering.
+- A temporary **4 cm QA wall** registered as a solid building obstacle stops the high-speed car at X≈−2.370 m. It is removed after the test; no QA obstacle is shipped in the city.
+- C switches to the validated hood-level fallback; first-person driving is captured. There is no fabricated cockpit. Existing camera obstruction and switching tests pass.
+
+Measured browser stopping distances match fixed-step calibration:
+
+| Starting speed | Stop distance, excluding reaction time |
 |---|---|
-| Primary supplied car and textures | `supercar.glb`, correct body/wheel nodes, 1024px maps, shader compilation; no errors |
-| Forward, steer, brake, reverse | Actual W/A/S input, changing wheel roll, front-only steering, brake uniform and reverse lamp response |
-| Cameras | Chase and C-switched hood view render; first-person remains active through an Auto Drive trip |
-| Auto Drive and parking | Browser trip from spawn physically arrives at HQ, speed 0, bay error ≈0.185 m; page stays closed until explicit E |
-| Store entry/return | E opens HQ; W cannot drive while reading; exit restores exact X/Z/yaw and camera mode |
-| Eight sections | Existing browser suite enters/returns from all eight stores on an emulated touch viewport, preserving pose and alternating camera modes |
-| Mobile controls | Two-finger steer/throttle, cancellation, brake/reverse, reset, camera, destination selection and cancel passed in emulation |
-| Campus and essential content | Search, floor switch, pinch, fit, Quick Browse, page scroll/exit, mute and reduced-motion replay passed |
-| Responsive layout | 320×568, 390×844, 768×1024, 1024×768, 844×390; tested critical touch-control rectangles have no clipping/overlap |
-| NPC compatibility | Existing occupied-path guard waits with 0 m travel while blocked, resumes after clearance; no advanced awareness claimed |
-| Loading/failure | One primary-car request per session; forced 404s for both supplied and optimized fallback cars retain drivable authored geometry without uncaught errors |
-| Renderer lifecycle | Desktop/mobile cleanup: loop stopped, 0 pending callbacks, 0 city canvases, 0 GPU geometry/texture ledger entries, 0 city audio nodes |
-| WebGL failure | Initial failure and context loss retain Quick Browse and the 2D campus tools |
+| 25 km/h | 3.62 m |
+| 60 km/h | 16.85 m |
+| 120 km/h | 52.70 m |
 
-The model tests cover visible-body containment; the browser suite verifies gameplay and road/parking behavior. No expensive mesh-level contact physics was added.
+The full acceleration run is recorded in [manual-0-to-120.webm](artifacts/vehicle-repair/manual-0-to-120.webm). It records the live Three.js canvas through a 2D copy for browser compatibility. It is motion evidence, not an FPS benchmark.
 
-## Captures
+## Eight-destination browser tour
 
-All below are actual localhost browser renders under the existing night lighting:
+The final run uses M and the destination selection panel, waits for real-time vehicle arrival, requires explicit E to enter, tests that W cannot drive while reading, exits and checks exact X/Z/yaw and camera-mode restoration. Each route departs from the preceding destination; pages never open automatically.
 
-- [Front three-quarter](artifacts/phase12-supercar/front-three-quarter.png)
-- [Rear three-quarter](artifacts/phase12-supercar/rear-three-quarter.png)
-- [Night headlights on the road](artifacts/phase12-supercar/headlights-night.png)
-- [Red brake lamps](artifacts/phase12-supercar/brake-lamps.png)
-- [Third-person driving](artifacts/phase12-supercar/chase-driving.png)
-- [First-person hood fallback](artifacts/phase12-supercar/first-person-hood.png)
-- [Parked HQ with explicit entry prompt](artifacts/phase12-supercar/parked-hq.png)
-- [Actual wheel motion/steering recording](artifacts/phase12-supercar/actual-wheel-motion.webm)
+| Destination | Drive/park | Explicit page entry | Exact return |
+|---|---|---|---|
+| ENVISION HQ | Pass | About | Pass |
+| Event Arena | Pass | Events | Pass |
+| Registration Hub | Pass | Registration | Pass |
+| Campus Navigation Center | Pass | Campus Map | Pass |
+| Schedule Station | Pass | Schedule | Pass |
+| Media Garage | Pass | Gallery | Pass |
+| Game Arcade | Pass | Games | Pass |
+| TSDC Building | Pass | College | Pass |
 
-The clip records the live renderer through a 2D canvas copy; no fabricated wheel animation or postproduction. Decoding verified 1440×900 nonblank frames and changing imagery. `recording-decoder.json` and `recording-frame-*.png` contain playback evidence. Headless capture has irregular frame delivery; it is motion evidence, not an FPS benchmark. Debugging corrected capture/test fixtures: the default Playwright encoder was unavailable, direct WebGL capture initially produced an empty clip, and braking/navigation assertions needed independent starting poses after the recording. Final successful evidence supersedes those attempts.
+Auto Drive retains a 4.6 m/s cruise cap (16.56 km/h), 1.5 m/s turns and the existing parking controller. Separate CPU route matrices test eight starts per destination, all 56 ordered store-to-store trips, blocked/unreachable routes, replanning and manual interruption using the corrected collisions. These CPU matrices are additional simulation coverage, distinct from the eight actual browser arrivals.
 
-## Limited performance observation
+The actual browser has sixteen loaded NPCs, eleven vehicle obstacle boxes and **zero NPC-registered vehicle obstacles**. Existing NPC movement/waiting regression tests pass. There is no new anticipatory awareness, traffic or NPC behavior system.
 
-Five-second **parked HQ** sample, desktop 1440×900, Auto/High, DPR1, 2048px city shadow map; NPC system active. From `artifacts/phase12-supercar/results.json`:
+## Mobile, content and lifecycle
 
-| Measurement | Observed |
-|---|---|
-| Duration | 5,005 ms |
-| Render intervals | 300 |
-| Mean render cadence | **60.01 FPS** |
-| Median / p95 render interval | **14 / 21 ms** |
-| RAF stalls >100 ms | 0 |
-| Last observed render submission time | 4.1 ms, CPU-side; not GPU execution time |
-| Last frame, including shadows | 151 draw calls / 203,638 triangles, entire scene |
-| Scene resource estimate | 31,862,124 geometry-buffer bytes; 103,131,819 texture bytes, estimates rather than measured GPU allocation |
+The existing functional browser suite passed two-finger steering/throttle, brake/reverse, touch cancellation, reset, camera switching, destination selection/cancellation, all eight responsive store pages, saved pose/camera, Quick Browse, campus search/floor switch/pinch/fit, mute and reduced-motion intro replay. Critical control bounds passed at 320×568, 390×844, 768×1024, 1024×768 and 844×390.
 
-This short parked sample on a laptop GPU does **not** establish sustained driving performance, a source/optimized-car speedup, mobile 30 FPS, thermal stability or all-device targets. E4 comparison/profiling remains deferred.
+Missing both car downloads retains a drivable authored fallback. KTX2 normal/fallback transcode paths, initial WebGL failure and live context loss passed. No extra render loop was introduced. Desktop, mobile and debug cleanup returned: loop stopped, 0 pending callbacks, 0 city canvases, 0 GPU geometry/texture ledger entries and 0 city audio nodes.
 
-Browser resource observations: across all eight pages JS heap went from 19,561,012 to 20,605,860 bytes after loading page modules. Repeated HQ visits went from 20,973,784 to 20,737,704 bytes; event listeners stayed at 96. No growth trend was observed in this short repeat test; this is not a prolonged leak certification.
+Short repeated-page checks: 96 listeners remained constant; repeated HQ visits changed JS heap from 20,688,820 to 20,693,228 bytes and DOM nodes stayed at 1,037. This is bounded short-run evidence, not a long-session leak certification. Graphics FPS targets were not profiled or claimed in this focused repair.
 
-## Untested or remaining
+## Evidence and reproduction
 
-Physical Android/iOS controls, Safari/WebKit, real phones/tablets, prolonged GPU/thermal behavior, wall-clock all-destination browser tours and external CDN availability still require testing. No authentic cockpit, engine recording, Ackermann/suspension rig or shadow-casting headlight occlusion is present. The source black finish remains difficult to read from some unlit angles. Broader chase/body-motion/driving polish is E3. No deployment, E3 or E4 work was performed.
+- `artifacts/vehicle-repair/before-diagnosis.json`, `before-junction-block.png`: original failure.
+- `restoration.json`, `collision-stage-tests.txt`: collision restoration at original speed.
+- `final.json`: 16 final groups, telemetry, all eight arrivals/returns and cleanup.
+- `manual-25kmh.png`, `manual-60kmh.png`, `manual-100kmh.png`, **`manual-120kmh.png`**, `hood-driving.png`: actual driving captures.
+- `fixed-junction-debug.png`, `debug-overlay.png`: collision helper views.
+- `parked-*.png`: eight actual arrivals and entry prompts.
+- `debug-and-video.json`: overlay isolation/revision/disposal and recording playback checks.
+- `calibration.json`, `unit-tests.txt`, `regression/functional-results.json`: tuning and complete test evidence.
 
-Machine-readable results: `artifacts/phase12-supercar/results.json`, `regression/functional-results.json` and `recording-decoder.json`.
+Serve the project with `node scripts/serve.mjs`. Run `npm test`, then `node scripts/verify-vehicle-repair.mjs`, then `node scripts/verify-phase11.mjs --functional-only --out=artifacts/vehicle-repair/regression`. Run browser suites in isolation. `--collision-only` uses the currently checked-out controller settings; the saved restoration report is the historical pre-tuning run. The diagnostic script similarly records the current checkout; use fa85a3f to reproduce the original implementation.
+
+Early test iterations were corrected: fixed wall-clock waits could expire during shader compilation, a junction test held W long enough to reach the legitimate opposite curb after acceleration increased, and old 35 km/h/brake-duration assertions needed updating. Final successful results supersede those test-fixture failures.
+
+## Remaining limits
+
+Physical phones/tablets, Safari/WebKit, thermal behavior and prolonged sessions remain unqualified. 120 km/h needs substantial braking distance and is unsuitable for this city's tight corners. Real curbs/buildings still stop the car. Junction disk coverage is a conservative sampled union query, not general-purpose mesh physics. The model still uses a hood-view fallback, dark source paint and the existing synthesized engine sound. Official registration-service/event data remains pending; no backend success or event details were invented. No city, architecture, NPC, billboard or website redesign was performed.

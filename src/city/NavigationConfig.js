@@ -1,6 +1,7 @@
 // Metres, seconds and radians. Separate from manual driving's city speed limit.
+import { VEHICLE } from './VehicleTuning.js';
 export const NAVIGATION = Object.freeze({
-  cruiseSpeed: 4.6, turnSpeed: 1.5, acceleration: 1.5, braking: 2.4,
+  ...VEHICLE.auto,
   lookaheadBase: 1.7, lookaheadSpeed: .5, lookaheadMin: 2, lookaheadMax: 4.5,
   parkingTolerance: .32, parkingSpeed: .045, parkingHeadingTolerance: .3, parkingBrakeReserve: .45,
   cornerTrim: 4.5, sampleSpacing: .65, deviationTolerance: 3,

@@ -1,4 +1,5 @@
 import { DESTINATIONS } from './config.js';
+import { toKmh } from './VehicleTuning.js';
 export class CityHUD {
   constructor(roads) {
     this.roads = roads; this.canvas = document.querySelector('#mini-map'); this.ctx = this.canvas.getContext('2d');
@@ -8,8 +9,8 @@ export class CityHUD {
   draw(car, auto, nearby, time, active) {
     this.prompt.hidden = !nearby || !active;
     const label=nearby?`${nearby.title} — ${nearby.section}`:'';if(label!==this.enterLabel.textContent)this.enterLabel.textContent=label;
-    if (time - this.last < 90) return; this.last = time;
-    this.speed.textContent = String(Math.round(Math.abs(car.speed) * 3.6));
+    if(time-this.last<90)return;const elapsed=Math.max(0,time-this.last)/1000;this.last=time;
+    const actual=toKmh(Math.abs(car.speed));this.displaySpeed=actual<.18?0:(this.displaySpeed??actual)+(actual-(this.displaySpeed??actual))*(1-Math.exp(-elapsed*16));this.speed.textContent=String(Math.round(this.displaySpeed));
     this.mode.textContent = auto.active ? `AUTO DRIVE / ${auto.destination.title.toUpperCase()}` : active ? 'FREE DRIVE' : 'PARKED / READY';
     this.routeStatus.hidden = !auto.active && !(auto.status === 'arrived' && nearby);
     this.routeStatus.textContent = auto.active ? `${auto.status === 'parking' ? 'Parking' : auto.status === 'recalculated' ? 'Route recalculated' : 'Following route'} · ${Math.ceil(auto.remaining)} m to bay` : 'Parked · Press E or tap Enter Store';

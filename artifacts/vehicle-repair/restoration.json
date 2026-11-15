@@ -1,0 +1,246 @@
+{
+  "stage": "collision restoration at original speed",
+  "checks": [
+    "Actual W/S input at spawn and the formerly invisible junction block",
+    "Both steering directions and parallel road-edge driving remain stable",
+    "Bounded curb contact and reverse recovery without launching or flipping",
+    "Original-speed Auto Drive parks at HQ with a closed store",
+    "Developer collision helpers toggle without changing gameplay"
+  ],
+  "manual": [
+    {
+      "name": "spawn forward",
+      "before": {
+        "x": 0,
+        "z": 68,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": 0,
+          "z": 67.1922809117892,
+          "yaw": 0,
+          "speed": 2.266908310619517,
+          "steer": 0,
+          "wheel": 2.375644377090596,
+          "acceleration": 3.1411599650057287,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "spawn reverse",
+      "before": {
+        "x": 0,
+        "z": 68,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": 0,
+          "z": 68.78179644444444,
+          "yaw": 0,
+          "speed": -1.8277866666666664,
+          "steer": 0,
+          "wheel": -2.299401307189525,
+          "acceleration": 0.7328000000000046,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "formerly blocked road union",
+      "before": {
+        "x": -4,
+        "z": 51.25,
+        "yaw": 0,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": -4,
+          "z": 49.82408392285459,
+          "yaw": 0,
+          "speed": 2.9217305296397544,
+          "steer": 0,
+          "wheel": 4.193870815133556,
+          "acceleration": -0.7820644221503947,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "left steering",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": -59.11997813211575,
+          "z": -0.08561803527982638,
+          "yaw": 1.371879790874525,
+          "speed": 2.3711898710671817,
+          "steer": -0.5229730384310708,
+          "wheel": 2.6055615076423964,
+          "acceleration": 3.124216732747298,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "right steering",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": -59.34106550559119,
+          "z": 0.05306453329921342,
+          "yaw": 1.729031766896405,
+          "speed": 2.056645505415683,
+          "steer": 0.5343455437596071,
+          "wheel": 1.946578210787548,
+          "acceleration": 3.175322587127827,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "beside sidewalk",
+      "before": {
+        "x": -60,
+        "z": 2.45,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": -57.132727754632114,
+          "z": 2.45,
+          "yaw": 1.5707963267948966,
+          "speed": 4.154949964002124,
+          "steer": 0,
+          "wheel": 8.433153662846719,
+          "acceleration": 2.834398845307202,
+          "braking": false
+        },
+        "blocked": false,
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    },
+    {
+      "name": "curb contact",
+      "before": {
+        "x": -60,
+        "z": 0,
+        "yaw": 1.5707963267948966,
+        "speed": 0,
+        "steer": 0,
+        "wheel": 0,
+        "acceleration": 0,
+        "braking": false
+      },
+      "after": {
+        "pose": {
+          "x": -56.45589652675839,
+          "z": 1.5209305723870958,
+          "yaw": 2.3821736035575642,
+          "speed": 0,
+          "steer": 0.62,
+          "wheel": 11.691528177897284,
+          "acceleration": 0,
+          "braking": false
+        },
+        "blocked": true,
+        "hit": "road-boundary",
+        "valid": true,
+        "visual": {
+          "y": 0.025,
+          "rx": 0,
+          "rz": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

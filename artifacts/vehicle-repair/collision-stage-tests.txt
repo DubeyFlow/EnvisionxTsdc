@@ -1,0 +1,44 @@
+✔ all destinations park from eight road locations/directions, including lateral offsets and moving starts (1542.787ms)
+✔ collision-aware A* routes around a blocked cross street and parks without contacting it (44.7913ms)
+✔ a newly added obstacle invalidates the route cache and recalculates before reaching the obstruction (31.1344ms)
+✔ closed edges reroute A* and disconnected or invalid destinations fail safely (9.9659ms)
+✔ graph revision reroutes around a closed edge without an artificial collision box (42.2626ms)
+✔ chase/cockpit camera switching during a real Auto Drive trip leaves the route and car untouched (39.618ms)
+✔ touch steering cancels Auto Drive and lost pointer capture releases input; overlays suppress touch driving (6.3036ms)
+✔ HUD draws the remaining route and destination, displays parking, and clears cancellation controls (7.6127ms)
+✔ already parked selection completes without moving or opening a page (44.5973ms)
+✔ manual pedals/steering cancel, camera actions do not; cancellation does not modify vehicle pose or speed (28.3345ms)
+✔ unrecoverable stalled vehicle stops retrying with a readable failure instead of loading or looping forever (10.8838ms)
+✔ all graph nodes and all eight destinations belong to the arrival component (4.9906ms)
+✔ acceleration is progressive, bounded and drives wheel roll (4.6455ms)
+✔ coasting naturally decelerates without spontaneous reverse (2.6725ms)
+✔ braking stops before reverse; held brake engages limited reverse (0.6645ms)
+✔ automatic braking cannot engage reverse (0.7085ms)
+✔ steering is speed-dependent and reverse changes yaw in the opposite direction (0.4587ms)
+✔ road-edge collision prevents leaving asphalt and permits backing away (28.6513ms)
+✔ solid proxy in the street blocks the car without tunnelling (7.285ms)
+✔ reset chooses a nearby valid location, clears motion and leaves remote spawn alone (4.0954ms)
+✔ fixed simulation produces identical travel at 30/60/144 rendering Hz (2.5901ms)
+✔ camera spring settles consistently without overshoot at 30/60/144 Hz (0.5407ms)
+✔ Auto Drive reaches all eight bays through the connected street using the same vehicle simulation (123.1416ms)
+✔ camera retracts before a wall, leaves clear views alone and respects height (0.8844ms)
+✔ resource registry disposes shared resources once and null model slots do not load (0.4162ms)
+✔ keyboard ignores forms, suspends input, releases on blur and removes listeners on dispose (0.6552ms)
+✔ chase and cockpit switching is smooth, eye-aligned and preserves car state (1.7479ms)
+✔ reversing keeps camera behind the vehicle and turning keeps a comfortable horizon (0.5257ms)
+✔ reduced-motion camera changes are immediate and obstruction retracts the actual rig (0.1827ms)
+✔ actual camera rig performs entrance and reverse transitions and restores its captured mode (0.4523ms)
+✔ all eight stores have distinct architecture, a single page key, safe bay, entrance and trigger (11.878ms)
+✔ all eight reachable from arrival and all 56 ordered store-to-store routes drive without teleporting (860.5352ms)
+✔ one persistent car visits every physical store and preserves alternating camera modes on exit (145.8926ms)
+✔ entering transitions can be interrupted safely without revealing a stale page (7.6491ms)
+✔ a queued route after return captures a new snapshot without corrupting the previous one (8.3569ms)
+✔ the shared render scheduler cannot duplicate loops across start, overlay visits, suspend and resume (0.3926ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1914.4353

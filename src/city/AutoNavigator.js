@@ -3,6 +3,7 @@ import { CollisionWorld } from './CollisionWorld.js';
 import { segmentProjection } from './RoadNetwork.js';
 import { bearing, smoothRoute } from './NavigationPath.js';
 import { NAVIGATION } from './NavigationConfig.js';
+import { VEHICLE,engineAcceleration,brakeDeceleration,steeringLimit } from './VehicleTuning.js';
 
 export class AutoNavigator {
   constructor(roads, collision = new CollisionWorld(roads), tuning = {}) {
@@ -88,8 +89,8 @@ export class AutoNavigator {
     let i = this.index;
     while (i < this.path.length - 1 && this.lengths[i] < this.progress + lookahead) i++;
     const target = this.path[i];
-    const delta = angleDelta(bearing(car, target), car.yaw), limit = .62 / (1 + Math.abs(car.speed) * .08);
-    const steer = clamp(Math.atan(2 * 2.5 * Math.sin(delta) / Math.max(1, distance(car, target))) / limit, -1, 1);
+    const delta=angleDelta(bearing(car,target),car.yaw),limit=steeringLimit(car.speed);
+    const steer=clamp(Math.atan(2*VEHICLE.wheelbase*Math.sin(delta)/Math.max(1,distance(car,target)))/limit,-1,1);
     let desired = cfg.cruiseSpeed;
     // Brake for upcoming turns before reaching the junction.
     for (let j = this.index; j < this.path.length - 1 && this.lengths[j] - this.progress < 12; j++) {
@@ -102,8 +103,8 @@ export class AutoNavigator {
     if (this.remaining < 3) { desired = Math.min(desired, Math.max(.12, (this.remaining - cfg.parkingTolerance) * .85)); this.status = 'parking'; }
     if (atBay) desired = 0;
     const speedError = desired - car.speed, acceleration = clamp(speedError * 2, -cfg.braking, cfg.acceleration);
-    const engineForce = 3.5 * (1 - .45 * Math.max(0, car.speed) / 9.72);
+    const engineForce=engineAcceleration(car.speed,'auto');
     return { steer, throttle: desired > 0 && acceleration > 0 && !atBay ? clamp(acceleration / engineForce, 0, 1) : 0,
-      brake: acceleration < 0 || atBay ? clamp(Math.max(-acceleration, atBay ? .4 : 0) / 7.5, 0, 1) : 0, allowReverse: false };
+      brake:acceleration<0||atBay?clamp(Math.max(-acceleration,atBay?.4:0)/brakeDeceleration(car.speed,'auto'),0,1):0,allowReverse:false,profile:'auto'};
   }
 }

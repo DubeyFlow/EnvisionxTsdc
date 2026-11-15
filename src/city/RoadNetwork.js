@@ -1,4 +1,5 @@
 import { distance, DESTINATIONS } from './config.js';
+import { RoadSurfaceQuery } from './RoadSurfaceQuery.js';
 
 export function segmentProjection(p, a, b) {
   const dx = b.x - a.x, dz = b.z - a.z;
@@ -39,6 +40,7 @@ export class RoadNetwork {
     this.edges.push({ a: this.nodes[a], b: this.nodes[b] });
   }
   addPath(points, halfWidth, kind = 'road') {
+    this.surfaceQuery=null;
     const samples = [];
     for (let i = 0; i < points.length - 1; i++) {
       const a = points[i], b = points[i + 1], n = Math.max(1, Math.ceil(distance(a, b) / 2));
@@ -60,12 +62,9 @@ export class RoadNetwork {
   }
   nearest(p) { return this.nodes.reduce((best, n) => distance(p, n) < distance(p, best) ? n : best, this.nodes[0]); }
   contains(x, z, radius = 0) {
-    const p = { x, z };
-    for (const path of this.paths) for (let i = 1; i < path.points.length; i++) {
-      if (distance(p, segmentProjection(p, path.points[i - 1], path.points[i])) <= path.halfWidth - radius) return true;
-    }
-    return false;
+    return this.surface().contains(x,z,radius);
   }
+  surface(){return this.surfaceQuery??=new RoadSurfaceQuery(this.paths);}
   edgeKey(a, b) { return a < b ? `${a}:${b}` : `${b}:${a}`; }
   setEdgeClosed(a, b, closed = true) {
     const key = this.edgeKey(a, b);

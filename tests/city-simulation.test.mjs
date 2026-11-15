@@ -10,6 +10,7 @@ import { AssetRegistry } from '../src/city/AssetRegistry.js';
 import { InputManager } from '../src/city/InputManager.js';
 import { DrivingCamera } from '../src/city/DrivingCamera.js';
 import { CITY, DESTINATIONS, distance } from '../src/city/config.js';
+import { VEHICLE } from '../src/city/VehicleTuning.js';
 
 const roads = new RoadNetwork();
 const coast = { throttle: 0, brake: 0, steer: 0 };
@@ -25,13 +26,13 @@ test('all graph nodes and all eight destinations belong to the arrival component
 });
 test('acceleration is progressive, bounded and drives wheel roll', () => {
   const car = make(); at(car, -60, 0, Math.PI / 2); run(car, go, 1); const first = car.state.speed;
-  assert.ok(first > 2 && first < 4); run(car, go, 5); assert.ok(car.state.speed <= 9.72); assert.ok(car.state.speed > first); assert.ok(car.state.wheel > 0); assert.ok(car.state.x > -40);
+  assert.ok(first > 4 && first < 5); run(car, go, 5); assert.ok(car.state.speed <= VEHICLE.maxForwardSpeed); assert.ok(car.state.speed > first); assert.ok(car.state.wheel > 0); assert.ok(car.state.x > -40);
 });
 test('coasting naturally decelerates without spontaneous reverse', () => {
   const car = make(); at(car, -60, 0, Math.PI / 2); run(car, go, 1.5); const speed = car.state.speed; run(car, coast, 1); assert.ok(car.state.speed > 0 && car.state.speed < speed); run(car, coast, 10); assert.equal(car.state.speed, 0);
 });
 test('braking stops before reverse; held brake engages limited reverse', () => {
-  const car = make(); at(car, -40, 0, Math.PI / 2); run(car, go, 1); run(car, brake, .5); assert.equal(car.state.speed, 0); run(car, brake, .8); assert.ok(car.state.speed < 0); run(car, brake, 1); assert.ok(car.state.speed >= -2.78); assert.ok(car.state.wheel < 8);
+  const car = make(); at(car, -40, 0, Math.PI / 2); run(car, go, 1); run(car, brake, .75); assert.equal(car.state.speed, 0); run(car, brake, .8); assert.ok(car.state.speed < 0); run(car, brake, 1); assert.ok(car.state.speed >= -2.78); assert.ok(car.state.wheel < 8);
 });
 test('automatic braking cannot engage reverse', () => { const car = make(); run(car, { ...brake, allowReverse: false }, 2); assert.equal(car.state.speed, 0); });
 test('steering is speed-dependent and reverse changes yaw in the opposite direction', () => {
