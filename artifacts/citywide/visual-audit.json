@@ -1,0 +1,321 @@
+{
+  "status": "ready",
+  "architecture": [
+    {
+      "id": "small",
+      "url": "assets/models/neon/city/small.glb",
+      "shared": null
+    },
+    {
+      "id": "medium",
+      "url": "assets/models/neon/city/medium.glb",
+      "shared": {
+        "sharedSlots": 19,
+        "removedTextures": 15
+      }
+    },
+    {
+      "id": "large",
+      "url": "assets/models/neon/city/large.glb",
+      "shared": {
+        "sharedSlots": 23,
+        "removedTextures": 18
+      }
+    }
+  ],
+  "stores": [
+    {
+      "id": "hq",
+      "loaded": true,
+      "architecture": "broadcast-house",
+      "assets": [
+        "small/full"
+      ],
+      "entrance": [
+        -38,
+        0.14,
+        71
+      ],
+      "size": [
+        28.60106670379639,
+        26.91000022888184,
+        15.25601253509521
+      ]
+    },
+    {
+      "id": "events",
+      "loaded": true,
+      "architecture": "arena",
+      "assets": [
+        "large/podium"
+      ],
+      "entrance": [
+        98,
+        0.14,
+        22.000000000000004
+      ],
+      "size": [
+        24.912123441696167,
+        18.29999933242798,
+        34
+      ]
+    },
+    {
+      "id": "registration",
+      "loaded": true,
+      "architecture": "access",
+      "assets": [
+        "small/podium",
+        "small/podium"
+      ],
+      "entrance": [
+        38,
+        0.14,
+        72
+      ],
+      "size": [
+        25.248262405395508,
+        11.02750015258789,
+        13.004404783248901
+      ]
+    },
+    {
+      "id": "campus",
+      "loaded": true,
+      "architecture": "command",
+      "assets": [
+        "small/podium",
+        "small/podium"
+      ],
+      "entrance": [
+        -38,
+        0.14,
+        -73
+      ],
+      "size": [
+        30,
+        13.5,
+        18.949999570846558
+      ]
+    },
+    {
+      "id": "schedule",
+      "loaded": true,
+      "architecture": "transit",
+      "assets": [
+        "medium/podium"
+      ],
+      "entrance": [
+        38,
+        0.14,
+        -74
+      ],
+      "size": [
+        27,
+        18.799999237060547,
+        15.227875232696533
+      ]
+    },
+    {
+      "id": "media",
+      "loaded": true,
+      "architecture": "depot",
+      "assets": [
+        "small/podium",
+        "small/podium"
+      ],
+      "entrance": [
+        -99,
+        0.14,
+        -27.999999999999996
+      ],
+      "size": [
+        24.422964811325073,
+        12.5,
+        24.000000000000004
+      ]
+    },
+    {
+      "id": "arcade",
+      "loaded": true,
+      "architecture": "arcade",
+      "assets": [
+        "small/podium",
+        "small/podium"
+      ],
+      "entrance": [
+        100,
+        0.14,
+        -27.999999999999996
+      ],
+      "size": [
+        20.822964429855347,
+        14.446016311645508,
+        24.03911399841309
+      ]
+    },
+    {
+      "id": "tsdc",
+      "loaded": true,
+      "architecture": "civic",
+      "assets": [
+        "medium/podium",
+        "small/podium"
+      ],
+      "entrance": [
+        -99,
+        0.14,
+        22.000000000000004
+      ],
+      "size": [
+        24.450803756713867,
+        15.9350004196167,
+        27.5
+      ]
+    }
+  ],
+  "billboards": {
+    "activeVideos": 0,
+    "retainedVideos": 0,
+    "cachedImages": 8,
+    "suspended": false,
+    "records": [
+      {
+        "id": "hq",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "events",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "registration",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "campus",
+        "type": "image",
+        "status": "image",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "schedule",
+        "type": "image",
+        "status": "image",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "media",
+        "type": "image",
+        "status": "image",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "arcade",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "tsdc",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "drawCallsIncludingShadows": 218,
+    "trianglesIncludingShadows": 450666,
+    "cpuRenderMs": 6.099999999627471,
+    "geometryBuffersBytes": 29957056,
+    "estimatedTextureBytes": 77769387,
+    "instances": 215,
+    "detailLods": 0,
+    "gpuResources": {
+      "geometries": 156,
+      "textures": 52
+    },
+    "dpr": 1,
+    "shadows": true,
+    "shadowSize": 2048
+  },
+  "errors": [],
+  "warnings": [],
+  "modelRequests": [
+    "http://127.0.0.1:8000/assets/models/neon/city/small.glb",
+    "http://127.0.0.1:8000/assets/models/envision/field-car-optimized.glb",
+    "http://127.0.0.1:8000/assets/models/neon/city/medium.glb",
+    "http://127.0.0.1:8000/assets/models/neon/city/large.glb"
+  ],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

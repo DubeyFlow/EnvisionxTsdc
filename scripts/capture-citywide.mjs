@@ -1,0 +1,14 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {launchBrowser,localContext,openCity,disposeCity} from './browser-harness.mjs';
+const out='artifacts/citywide';await mkdir(out,{recursive:true});const browser=await launchBrowser();
+try{
+  const {context,requests}=await localContext(browser,{viewport:{width:1440,height:900}}),{page,errors,warnings}=await openCity(context);
+  await page.evaluate(()=>window.__cityQA.app.scene.cityPromise);await page.evaluate(()=>{const a=window.__cityQA.app;a.pause();a.performance.setPreset('high');});
+  const audit=await page.evaluate(async()=>{const a=window.__cityQA.app,s=a.scene,{Vector3,Box3}=await import('three');return{status:s.cityStatus,architecture:s.library.report,stores:[...s.facades].map(([id,f])=>({id,loaded:f.loaded,architecture:f.root.userData.architecture,assets:f.root.userData.importedAssets,entrance:f.root.getObjectByName('Entrance').getWorldPosition(new Vector3()).toArray(),size:(f.bounds||new Box3().setFromObject(f.root,true)).getSize(new Vector3()).toArray()})),billboards:s.billboards.snapshot(),stats:s.stats()};});
+  for(const store of audit.stores){
+    await page.evaluate(async id=>{const a=window.__cityQA.app,{getStore}=await import('/src/city/config.js'),d=getStore(id);a.car.state={...a.car.state,...d.bay,speed:0};a.car.previous={...a.car.state};const dir={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]}[d.front],side=[dir[1],-dir[0]],distance=id==='hq'?26:38;a.scene.rig.scripted={position:{x:d.entrance.x+dir[0]*distance+side[0]*12,y:id==='hq'?13:11,z:d.entrance.z+dir[1]*distance+side[1]*12},target:{x:d.x,y:id==='hq'?11:7.5,z:d.z},fov:id==='hq'?52:48};},store.id);
+    await page.waitForTimeout(1100);await page.screenshot({path:`${out}/${store.id}.png`});const hide=await page.addStyleTag({content:'#city-shell > :not(#city){visibility:hidden!important}'});await page.screenshot({path:`${out}/${store.id}-clean.png`});await hide.evaluate(e=>e.remove());
+  }
+  for(const [name,position,target]of[['city-wide',{x:125,y:91,z:152},{x:0,y:8,z:0}],['street-intersection',{x:67,y:5,z:15},{x:-65,y:8,z:-4}],['arrival',{x:13,y:5,z:68},{x:0,y:4,z:20}]]){await page.evaluate(({position,target})=>window.__cityQA.app.scene.rig.scripted={position,target,fov:55},{position,target});await page.waitForTimeout(600);await page.screenshot({path:`${out}/${name}.png`});const hide=await page.addStyleTag({content:'#city-shell > :not(#city){visibility:hidden!important}'});await page.screenshot({path:`${out}/${name}-clean.png`});await hide.evaluate(e=>e.remove());}
+  audit.billboards=await page.evaluate(()=>window.__cityQA.app.scene.billboards.snapshot());audit.errors=errors;audit.warnings=warnings;audit.modelRequests=requests.filter(u=>/\.glb$/.test(u));audit.cleanup=await disposeCity(page);await writeFile(`${out}/visual-audit.json`,JSON.stringify(audit,null,2));console.log(JSON.stringify(audit,null,2));await context.close();
+}finally{await browser.close();}

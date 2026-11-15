@@ -1,5 +1,7 @@
 # Milestone C — rendered visual review
 
+Historical HQ-only review. See [CITYWIDE_VISUAL_REVIEW.md](CITYWIDE_VISUAL_REVIEW.md) for the approved city-wide expansion and current screenshots.
+
 14 November 2026. Reviewed actual localhost browser renders, not only tests. This is an engineering/art review by the implementing agent; the masterplan's independent three-observer recognition test is **not** claimed complete. No physical mobile display review is claimed.
 
 ## Iteration before expansion

@@ -1,5 +1,7 @@
 # ENVISION — Asset Manifest & Production Pipeline
 
+Current Phase 12 city-wide inventory: three selected MegaKit GLBs (`assets/models/neon/city/`), eight original WebP posters (`assets/posters/`) and the unchanged Field Car. These are actual local runtime assets, not the proposed paths below. Exact provenance, variants, bytes and triangle counts are in `assets/models/neon/city/SOURCE.md` and `build.json`; replacement instructions are in BILLBOARD_GUIDE.md. The earlier daylight production targets below remain historical design references. Official programme/posters/media, registration service and measured TSDC plans/models are still pending. Characters and sports car remain outside this delivery.
+
 Version: 1.0 · 12 November 2026  
 Status: PRODUCTION TARGETS AND LOCAL INVENTORY — remaining planned paths are not acquired assets  
 Companions: [Creative direction](CREATIVE_DIRECTION.md) · [City layout](CITY_LAYOUT.md)

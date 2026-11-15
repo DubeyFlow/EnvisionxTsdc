@@ -3,7 +3,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { AssetRegistry } from './AssetRegistry.js';
 import { Materials } from './Materials.js';
 import { buildStreet, buildCar } from './Geometry.js';
-import { buildLandmark } from './Landmarks.js';
 import { DrivingCamera } from './DrivingCamera.js';
 import { DESTINATIONS } from './config.js';
 import { buildEnvironment } from './EnvironmentArt.js';
@@ -14,9 +13,13 @@ import { HQFacade } from './neon/HQFacade.js';
 import { NightLighting } from './neon/NightLighting.js';
 import { applyNightMaterials } from './neon/NeonMaterials.js';
 import { HQStreetscape } from './neon/HQStreetscape.js';
-import { HQ_ASSET, HQ_CONTEXT_ASSET, HQ_COLLISION_HEIGHT, HQ_CONTEXT } from './neon/district-config.js';
+import { HQ_COLLISION_HEIGHT } from './neon/district-config.js';
 import { RoadSurface } from './neon/RoadSurface.js';
-import { shareTextures } from './neon/SharedTextures.js';
+import { BillboardManager } from './billboards/BillboardManager.js';
+import { DestinationFacade } from './neon/DestinationFacade.js';
+import { ArchitectureLibrary, ArchitectureInstances } from './neon/ArchitectureLibrary.js';
+import { CITY_BLOCKS, CITY_MODELS } from './neon/CityArtConfig.js';
+import { CityEnvironment } from './neon/CityEnvironment.js';
 
 function batchCar(car){
   for(const name of ['Body','Cockpit','Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR']){const part=car.root.getObjectByName(name);if(part)batch(part);}
@@ -43,22 +46,18 @@ export class CityScene {
       this.camera = new THREE.PerspectiveCamera(50, 1, .08, 500);
       this.rig = new DrivingCamera(this.camera, reducedMotion(), collision);
       onProgress('Lighting and camera prepared. Building the connected street…');
-      const m = this.materials = new Materials(this.assets), street = new THREE.Group(); applyNightMaterials(m); buildStreet(street, roads, m); buildEnvironment(street,m); batch(street); this.scene.add(street);
-      this.landmarks = new Map(); this.optionalModels = [];
+      const m = this.materials = new Materials(this.assets), street = new THREE.Group(); applyNightMaterials(m); buildStreet(street, roads, m); buildEnvironment(street,m,{legacyBackground:false}); batch(street); this.scene.add(street);
+      this.billboards=new BillboardManager();this.library=new ArchitectureLibrary(this.assets);this.architecture=new ArchitectureInstances(this.scene,this.library,m);
+      this.landmarks = new Map(); this.facades=new Map();
       for (const d of DESTINATIONS) {
-        const fallback = buildLandmark(d, m);
-        // Glazing and thin metal trim receive lighting without extra caster draws.
-        fallback.traverse(o=>{if(o.material===m.glass||o.material===m.steel)o.castShadow=false;});
-        batch(fallback); this.scene.add(fallback); collision.addBox(d.x, d.z, d.width, d.depth, d.id==='hq'?HQ_COLLISION_HEIGHT:d.height + 3);
-        if(d.id==='hq') { this.hq = new HQFacade(d,m); this.hq.root.visible=false;this.scene.add(this.hq.root);this.hqFallback=fallback;this.landmarks.set(d.id,this.hq.root); }
-        else this.landmarks.set(d.id, fallback);
-        // Slots intentionally null until real optimised assets exist. No probing or speculative requests.
-        if (d.model) this.optionalModels.push({ destination: d, fallback });
+        const facade=d.id==='hq'?new HQFacade(d,m,this.billboards):new DestinationFacade(d,m,this.billboards);if(d.id==='hq')this.hq=facade;
+        const root=facade.root;root.userData.front=d.front;root.userData.depth=['E','W'].includes(d.front)?d.width:d.depth;root.userData.artStatus='architecture-loading';this.scene.add(root);this.landmarks.set(d.id,root);this.facades.set(d.id,facade);
+        collision.addBox(d.x,d.z,d.width,d.depth,d.id==='hq'?HQ_COLLISION_HEIGHT:d.height+3);
       }
       collision.addBox(0, 26, 5, 2, 7);
       for (const x of [-13, 13]) collision.addBox(x, 29, 5, 1.2, 1);
       this.car = batchCar(buildCar(m)); this.scene.add(this.car.root); this.assets.own(this.scene);
-      this.hqStreet=new HQStreetscape(this.scene,this.hq,m);this.hqStreet.root.visible=false;this.roadSurface=new RoadSurface(this.scene,m);
+      this.hqStreet=new HQStreetscape(this.scene,this.hq,m);this.cityStreet=new CityEnvironment(this.scene,m,DESTINATIONS);this.roadSurface=new RoadSurface(this.scene,m,DESTINATIONS);
       this.reduced=reducedMotion();this.doorOpen=0;this.shadowClock=Infinity;
       this.doors=[...this.landmarks].map(([id,root])=>({id,left:root.getObjectByName('DoorLeft'),right:root.getObjectByName('DoorRight')}));
       this.detailLods=[];this.scene.traverse(o=>{if(o.isLOD)this.detailLods.push(o);});
@@ -67,12 +66,13 @@ export class CityScene {
       this.renderer.domElement.setAttribute('aria-hidden', 'true'); container.append(this.renderer.domElement);
       this.renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); onLost(); }, { signal: this.abort.signal });
       this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container); this.resize();
-      // The hero shell streams during the existing intro, without delaying Skip.
-      this.heroStatus='loading';this.hqPromise=this.loadHQ();
+      // Three curated shells stream once during the intro; Skip remains immediate.
+      this.heroStatus=this.cityStatus='loading';this.cityPromise=this.loadCity();this.hqPromise=this.cityPromise;
     } catch (error) { this.dispose(); throw error; }
   }
   highlight(id) {
     if (id === this.highlighted) return; this.highlighted = id;
+    for(const[storeId,record]of this.billboards.records)record.material.emissiveIntensity=storeId===id?1.22:1.05;
     for (const [storeId, root] of this.landmarks) root.traverse(o => {
       if (o.material?.isMeshBasicMaterial && o.material.map && !o.material.userData.environmentGraphic) o.material.color.set(storeId === id ? '#fff3b7' : '#ffffff');
       if(o.name==='ThresholdStripe')o.material.emissiveIntensity=storeId===id?.35:0;
@@ -90,18 +90,29 @@ export class CityScene {
     for(const lod of this.detailLods)lod.levels[1].distance=quality.detailDistance;
     this.materials.setQuality(quality);this.resize();
     this.lighting.setQuality(quality);
-    this.hq.broadcast.setQuality(quality);
+    this.hq.broadcast?.setQuality(quality);this.billboards.setQuality(quality);
     this.roadSurface.setQuality(quality);void this.configureEffects();
     this.shadowLODClock=Infinity;
   }
-  setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
-  async loadHQ() {
-    const model=await this.assets.model(HQ_ASSET);if(this.disposed)return;
-    if(!model){this.heroStatus='fallback';return;}
-    try {this.hq.install(model);this.hqStreet.installContext(model,HQ_CONTEXT.slice(0,1));this.hq.root.visible=true;this.hqStreet.root.visible=true;this.assets.releaseGeometry(this.hqFallback);this.hqFallback=null;this.heroStatus='ready';this.renderer.shadowMap.needsUpdate=true;this.contextPromise=this.loadHQContext(model);}
-    catch(error){this.heroStatus='fallback';console.warn('[City] HQ asset alignment unavailable; previous facade retained.',error);}
+  setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;this.billboards.setReduced(reduced);if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
+  suspendMedia(value){this.billboards?.suspend(value);}
+  async loadCity(){
+    try{
+      // Sequential decoding keeps peak memory bounded and shares the first atlas.
+      for(const id of Object.keys(CITY_MODELS)){await this.library.load(id);if(this.disposed)return;}
+      for(const [id,facade]of this.facades){
+        if(id==='hq'){const source=this.library.get('small');if(source){facade.install(source,this.architecture);facade.root.userData.asset=CITY_MODELS.small;facade.root.userData.importedAssets=['small/full'];}}
+        else facade.install(this.library,this.architecture);
+        facade.root.userData.artStatus=facade.loaded?'imported-megakit-city':'asset-unavailable';
+      }
+      // Only native, immutable facade geometry is merged here. Imported shells
+      // remain instances; animated doors, threshold highlights and screens stay out.
+      const fixed=new THREE.Group();fixed.name='SharedDistrictFacades';for(const[id,facade]of this.facades){facade.bounds=new THREE.Box3().setFromObject(facade.root,true);for(const item of this.architecture.items.filter(item=>item.storeId===id))facade.bounds.union(new THREE.Box3().setFromObject(this.library.get(item.asset,item.variant),true).applyMatrix4(item.matrix));for(const group of[facade.fixed,facade.roofs].filter(Boolean)){group.updateWorldMatrix(true,true);group.traverse(o=>{if(!o.isMesh)return;const mesh=new THREE.Mesh(o.geometry.clone(),o.material);mesh.applyMatrix4(o.matrixWorld);mesh.receiveShadow=true;fixed.add(mesh);});this.assets.releaseGeometry(group);group.clear();}}
+      batch(fixed);fixed.traverse(o=>{o.castShadow=false;});this.scene.add(fixed);this.fixedFacades=fixed;
+      const q=new THREE.Quaternion(),scale=new THREE.Vector3();for(const [asset,x,z,s,yaw]of CITY_BLOCKS)this.architecture.add(asset,'full',new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),scale.setScalar(s)),{background:true});
+      this.cityStatus=[...this.facades.values()].every(f=>f.loaded)?'ready':'partial';this.heroStatus=this.hq.loaded?'ready':'fallback';this.hqStreet.root.visible=!!this.hq.loaded;this.renderer.shadowMap.needsUpdate=true;
+    }catch(error){if(!this.disposed){this.cityStatus='asset-unavailable';this.heroStatus='fallback';console.warn('[City] Architecture unavailable; entrance frames and all content remain usable.',error);}}
   }
-  async loadHQContext(reference){const model=await this.assets.model(HQ_CONTEXT_ASSET);if(!model||this.disposed)return;this.sharedContextTextures=shareTextures(reference,model);model.traverse(o=>{for(const m of[].concat(o.material||[]))if(/FakeInterior/.test(m.name)){m.emissive.set('#f4c089');m.emissiveMap=m.map;m.emissiveIntensity=.42;}});this.hqStreet.installContext(model,HQ_CONTEXT.slice(1));}
   loadOptionalAssets() {
     if (this.optionalPromise) return this.optionalPromise;
     this.optionalPromise = (async () => {
@@ -109,11 +120,6 @@ export class CityScene {
       if(vehicle&&!this.disposed){
         try {const replacement=batchCar(bindFieldCar(vehicle,this.materials)),previous=this.car;this.scene.add(replacement.root);this.assets.releaseGeometry(previous.root);this.car=replacement;this.vehicleAsset='field-car-optimized.glb';}
         catch(error){console.warn('[City] Vehicle rig unavailable; authored fallback retained.',error);}
-      }
-      for (const { destination, fallback } of this.optionalModels) {
-        if (this.disposed) return;
-        const model = await this.assets.model(destination.model);
-        if (model && !this.disposed) { const visual = model.clone(true); visual.position.copy(fallback.position); visual.rotation.copy(fallback.rotation); fallback.visible = false; this.scene.add(visual); }
       }
     })(); return this.optionalPromise;
   }
@@ -127,12 +133,15 @@ export class CityScene {
   render(pose, dt, overview) {
     if (this.disposed) return;
     this.environmentTime=((this.environmentTime||0)+Math.max(0,dt))%600;
-    this.hq.update(this.environmentTime,this.reduced,this.highlighted==='hq',this.camera.position.distanceTo(this.hq.root.position)<95);this.lighting.update(this.environmentTime,this.reduced);
+    for(const[id,facade]of this.facades)facade.update(this.environmentTime,this.reduced,this.highlighted===id);
     this.rig.update(pose, dt, overview);
+    this.lighting.update(this.environmentTime,this.reduced,this.camera,this.landmarks);this.architecture.update(this.camera,pose,this.quality,dt);this.billboards.update(this.camera,dt);
     this.shadowLODClock=(this.shadowLODClock||0)+dt;
-    if(this.shadowLODClock>.5){this.shadowLODClock=0;let changed=false;
-      for(const root of this.landmarks.values()){const distance=Math.hypot(root.position.x-pose.x,root.position.z-pose.z),enabled=this.quality?.level==='high'||this.quality?.level==='medium'&&distance<85;
-        root.traverse(o=>{if(!o.isMesh)return;if(o.userData.nightCaster===undefined)o.userData.nightCaster=o.castShadow;const next=o.userData.nightCaster&&enabled;if(o.castShadow!==next){o.castShadow=next;changed=true;}});
+    if(this.shadowLODClock>.1){this.shadowLODClock=0;let changed=false;
+      this.hqStreet.root.visible=!!this.hq.loaded&&(this.quality?.level!=='low'||this.camera.position.distanceTo(this.hq.root.position)<90);
+      for(const root of this.landmarks.values()){const distance=Math.hypot(root.position.x-pose.x,root.position.z-pose.z),enabled=this.quality?.level==='high'&&distance<60||this.quality?.level==='medium'&&distance<42;
+        const detailDistance=root.position.distanceTo(this.camera.position),range=this.quality?.level==='high'?90:this.quality?.level==='medium'?65:50;if(detailDistance>range+5)root.userData.entryDetail=false;else if(detailDistance<range-5)root.userData.entryDetail=true;const entry=root.getObjectByName('EntranceDoors');if(entry)entry.visible=root.userData.entryDetail!==false;
+        root.traverse(o=>{if(!o.isMesh)return;if(o.name==='ThresholdStripe')o.visible=root.userData.entryDetail!==false;if(o.userData.nightCaster===undefined)o.userData.nightCaster=o.castShadow;const next=o.userData.nightCaster&&enabled;if(o.castShadow!==next){o.castShadow=next;changed=true;}});
       }if(changed)this.renderer.shadowMap.needsUpdate=true;
     }
     const nearEye = Math.hypot(this.camera.position.x - pose.x, this.camera.position.z - pose.z) < 2.2;
@@ -153,6 +162,6 @@ export class CityScene {
   dispose() {
     if (this.disposed) return; this.disposed = true; this.abort?.abort(); this.observer?.disconnect();
     this.scene?.traverse(o => { if (o.isLight) o.shadow?.dispose?.(); });
-    this.effects?.dispose();this.effects=null;this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
+    this.effects?.dispose();this.effects=null;this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
   }
 }

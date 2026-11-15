@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { box,rounded,cylinder } from './MeshPrimitives.js';
 
 // Authored positions keep props away from the shared drivable surface/proxies.
-export function buildEnvironment(root,m) {
+export function buildEnvironment(root,m,{legacyBackground=true}={}) {
   const crownMatrices=[],windowGeometry=new THREE.BoxGeometry(1.15,1.55,.06),matrix=new THREE.Object3D();
   for(const x of[-68,68])for(const z of[-32,20]) {
     box(root,m.concrete,.7,.14,.7,x,.1,z);box(root,m.steel,.18,.18,.18,x,4.5,z);
@@ -21,6 +21,7 @@ export function buildEnvironment(root,m) {
     const face=new THREE.Mesh(new THREE.PlaneGeometry(3.6,.9),m.sign('TAKE A TURN',{subtitle:'DISCOVER THE DISTRICT',background:'#F2D44B'}));face.position.set(0,2.6,.08);sign.add(face);
     box(sign,m.ink,3.7,1,.12,0,2.6);
   }
+  if(legacyBackground){
   // Branching, layered crowns replace a single faceted oval; subtle colour variation.
   for(const [x,z]of[[-58,25],[58,25],[-58,-25],[58,-25],[-16,-26],[16,-26],[20,30],[-20,30]]) {
     cylinder(root,m.concrete,1.6,.24,x,.12,z,32);
@@ -39,6 +40,7 @@ export function buildEnvironment(root,m) {
     const windows=new THREE.InstancedMesh(windowGeometry,m.windowLight||m.glass,positions.length);windows.name='BackgroundWindows';
     positions.forEach(([a,y,z],i)=>{matrix.position.set(a,y,z);matrix.scale.set(1,1,1);matrix.updateMatrix();windows.setMatrixAt(i,matrix.matrix);if(m.windowLight)windows.setColorAt(i,new THREE.Color(i%7<2?'#243343':i%5?'#f1c68c':'#4d9fbb'));});windows.computeBoundingSphere();
     const lod=new THREE.LOD();lod.name='BackgroundDetail';lod.addLevel(windows,0);lod.addLevel(new THREE.Group(),125,.1);group.add(lod);
+  }
   }
   // Grounded plaza furnishings: slatted seat backs and restrained litter bins.
   for(const x of[-13,13])for(let i=0;i<3;i++)rounded(root,m.sage,5,.09,.10,.02,x,.88+i*.13,28.48);

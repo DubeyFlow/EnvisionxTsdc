@@ -1,0 +1,396 @@
+{
+  "checks": [
+    "Eight distinct configured posters decode and render on eight imported destinations",
+    "Image replacement through configuration and cover fit",
+    "Actual muted WebM/VP8 plays and updates THREE.VideoTexture with contain fit",
+    "Offscreen video unloads, pauses and cancels native video-frame callbacks",
+    "Several visible video-configured stores retain only one video decoder",
+    "Low uses posters only and re-decodes cached posters to 512px",
+    "Reduced motion substitutes a static poster",
+    "Store page suspends media and the city loop; return resumes the same session",
+    "Hidden-document lifecycle unloads video and resumes safely",
+    "Autoplay rejection retains poster; a subsequent user gesture retries successfully",
+    "Missing video keeps its poster and does not retry every frame",
+    "Missing poster displays generated store-name fallback",
+    "Full nine-second intro replay preserves the car and cockpit selection with imported city assets",
+    "Dispose releases all city geometries, textures, callbacks, audio and canvas",
+    "Unavailable city GLBs fail once each; driving, Quick Browse and return remain usable"
+  ],
+  "posters": {
+    "activeVideos": 0,
+    "retainedVideos": 0,
+    "cachedImages": 8,
+    "suspended": false,
+    "records": [
+      {
+        "id": "hq",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "events",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "registration",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "campus",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "schedule",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "media",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "arcade",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "tsdc",
+        "type": "image",
+        "status": "image",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      }
+    ]
+  },
+  "playing": {
+    "activeVideos": 1,
+    "retainedVideos": 1,
+    "cachedImages": 8,
+    "suspended": false,
+    "records": [
+      {
+        "id": "hq",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "events",
+        "type": "video",
+        "status": "video",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0.8189,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "registration",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "campus",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "schedule",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "media",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "arcade",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "tsdc",
+        "type": "image",
+        "status": "image",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      }
+    ]
+  },
+  "concurrency": {
+    "activeVideos": 1,
+    "retainedVideos": 1,
+    "cachedImages": 7,
+    "suspended": false,
+    "records": [
+      {
+        "id": "hq",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "events",
+        "type": "video",
+        "status": "video",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0.6057,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "registration",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "campus",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "schedule",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "media",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "arcade",
+        "type": "video",
+        "status": "poster",
+        "eligible": true,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      },
+      {
+        "id": "tsdc",
+        "type": "video",
+        "status": "placeholder",
+        "eligible": false,
+        "error": null,
+        "videoTime": 0,
+        "fit": "contain",
+        "imageSize": [
+          1024,
+          256
+        ]
+      }
+    ]
+  },
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "expected404Errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "errors": [],
+  "warnings": [],
+  "posterRequests": [
+    "http://127.0.0.1:8000/assets/posters/hq.webp",
+    "http://127.0.0.1:8000/assets/posters/events.webp",
+    "http://127.0.0.1:8000/assets/posters/registration.webp",
+    "http://127.0.0.1:8000/assets/posters/campus.webp",
+    "http://127.0.0.1:8000/assets/posters/schedule.webp",
+    "http://127.0.0.1:8000/assets/posters/media.webp",
+    "http://127.0.0.1:8000/assets/posters/arcade.webp",
+    "http://127.0.0.1:8000/assets/posters/tsdc.webp",
+    "http://127.0.0.1:8000/assets/posters/missing.webp"
+  ],
+  "architectureFallback": {
+    "requests": [
+      "http://127.0.0.1:8000/assets/models/neon/city/small.glb",
+      "http://127.0.0.1:8000/assets/models/neon/city/medium.glb",
+      "http://127.0.0.1:8000/assets/models/neon/city/large.glb"
+    ],
+    "unexpectedErrors": [],
+    "cleanup": {
+      "running": false,
+      "pending": 0,
+      "canvases": 0,
+      "geometries": 0,
+      "textures": 0,
+      "audioNodes": 0
+    }
+  }
+}

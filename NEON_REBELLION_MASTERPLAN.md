@@ -1,6 +1,6 @@
 # ENVISION: Neon Rebellion — production masterplan
 
-14 November 2026. **A/B completed; the subsequently approved Milestone C HQ benchmark district is implemented through C1–C4. D–I have not started and require approval. No deployment.** The latest Phase 12 request supersedes the earlier daylight/bright-punk art constraints in AGENTS.md and CREATIVE_DIRECTION.md. It preserves their city-as-homepage, accessibility, content accuracy and engineering contracts.
+14 November 2026. **A/B and the subsequent city-wide Milestone C correction are implemented. All eight destinations and surrounding blocks use imported architecture, with eight configurable image/video billboards. D–I have not started. No deployment.** See CITYWIDE_IMPLEMENTATION_REPORT.md, CITYWIDE_VISUAL_REVIEW.md and BILLBOARD_GUIDE.md for current evidence. Phase 12 supersedes the earlier daylight art constraints while preserving city-as-homepage, accessibility, content accuracy and engineering contracts. The HQ-only implementation was checkpointed as `d366066d751c40c070ee1c5fea208d9fa437c357` before this expansion; no push occurred.
 
 ## A — audited foundation and recovery
 

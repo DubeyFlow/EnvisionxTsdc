@@ -1,5 +1,7 @@
 # Milestone C — HQ hero district implementation
 
+Historical HQ-only delivery. Superseded by [CITYWIDE_IMPLEMENTATION_REPORT.md](CITYWIDE_IMPLEMENTATION_REPORT.md). Measurements and reproduction scripts below describe the earlier checkpoint.
+
 14 November 2026. Local delivery of the **HQ benchmark district through C1–C4**, not a claim that every district is finished. No Milestones D–I, registration changes or Netlify deployment. The existing city is still the homepage, with the same renderer, vehicle/controller, road graph and store/session architecture.
 
 ## Recovery and boundary

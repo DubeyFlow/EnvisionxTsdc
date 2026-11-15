@@ -1,8 +1,10 @@
 # ENVISION: Neon Rebellion — design system
 
-Production specification for C–H. Approved Phase 12 direction replaces the older daylight palette while retaining readable, original ENVISION identity. A/B left production art unchanged; the subsequent C delivery implements the **HQ benchmark district**, not a completed city/page restyle. D–I remain unstarted.
+Production specification for C–H. Approved Phase 12 direction replaces the older daylight palette while retaining readable, original ENVISION identity. The latest C correction implements **all eight destinations and surrounding city architecture**, with central image/video screen configuration. Content/HUD composition and D–I remain outside this update. See CITYWIDE_VISUAL_REVIEW.md for current captures; the following HQ benchmark notes are historical.
 
 ## Implemented C benchmark / review limits
+
+Current city-wide correction: night sky `#111E32`, fog `#182E44`, readable structural metal `#465D6D` and raised ink `#263D50` lift the facade detail. Cyan/magenta/amber accents remain shared. All eight upper displays use the central billboard manager; image emission stays legible under facade spots. The three local light pools follow the nearest landmark. Imported surroundings share model LOD/culling with their original facade/roof details. See CITYWIDE_IMPLEMENTATION_REPORT.md for measured limits; the HQ-only paragraphs below describe the earlier checkpoint.
 
 HQ now uses the verified Small/Mid-size MegaKit shells, an original split-E crown, oversized ENVISION broadcast graphic with TSDC/Mumbai identity, recessed cyan-framed entry, amber path and magenta/cyan facade light. Original furniture/planters/service equipment, raised cables and a three-building rear layer add local density. The actual footprint stays within the registry while the new crown reaches ~26.9 m. See [C visual review](MILESTONE_C_VISUAL_REVIEW.md) for actual screenshots and rejected first-pass details.
 

@@ -25,9 +25,9 @@ Open [the root city](http://127.0.0.1:8000/). Three.js r170 loads through the im
 - Game Arcade → three existing playable mini-games.
 - TSDC Building → verified-information/pending College view.
 
-The fictional city uses replaceable development architecture. Phase 10 adds an original local Field Car GLB, authored cockpit, shared surface artwork, detailed entrances, background depth, local licensed Anton typography and optional synthesized city audio. These assets have not received final-art approval. Floor maps remain explicitly unverified demonstrations.
+The fictional city now uses three curated imported MegaKit models across all eight destinations and 27 surrounding buildings, with original ENVISION facades, night lighting and one configurable digital billboard per destination. See [CITYWIDE_IMPLEMENTATION_REPORT.md](CITYWIDE_IMPLEMENTATION_REPORT.md) and [BILLBOARD_GUIDE.md](BILLBOARD_GUIDE.md). The original Field Car, content and registration architecture remain in place. Temporary ENVISION posters and demonstration floor maps await official college assets.
 
-All eight are physical destinations with distinct replaceable graybox silhouettes, 3D signs, doorways, marked bays and connected driveways. Quick Browse is a secondary shortcut to those same full-screen views. Unsupplied official dates, event listings, registration endpoint, photographs, real plans and scans remain honestly unpublished. See [PHASE5_REPORT.md](PHASE5_REPORT.md) for the asset gaps and full acceptance record.
+All eight are physical destinations with distinct architectural compositions, 3D signs, doorways, marked bays and connected driveways. Quick Browse is a secondary shortcut to those same full-screen views. Unsupplied official dates, event listings, registration endpoint, photographs, real plans and scans remain honestly unpublished. The earlier [PHASE5_REPORT.md](PHASE5_REPORT.md) records the original interaction milestone.
 
 Phase 7 adds destination-specific editorial pages, a shared verified programme with event details/filtering and a timeline, a complete gated registration client, a full-screen photo/film viewer, and a lazy-loaded arcade shelf. College facts include official source links; historical ENVISION 2025 information is clearly dated. Current programme/media/registration details are still pending, as confirmed by the project owner. See [PHASE7_REPORT.md](PHASE7_REPORT.md) and [CONTENT_GUIDE.md](CONTENT_GUIDE.md).
 
@@ -86,7 +86,7 @@ npm ci --ignore-scripts
 npm test
 ```
 
-114 tests pass, retaining the road-start matrix, store-to-store routes and continuous eight-store tour. Phase 11 adds adaptive-quality/cadence, compressed-rig/batching, scope/disposal, settings, keyboard/touch and live reduced-motion checks. Phase 12 A/B adds six asset dependency/provenance/skin-fidelity checks; C adds five HQ asset/footprint/clearance/texture/motion checks. Optional development dependencies support tests and asset production; the website remains browser-native and buildless. No physical-device FPS target is claimed.
+120 tests pass, retaining the road-start matrix, store-to-store routes and continuous eight-store tour. Phase 12 adds asset/provenance, HQ and city-wide asset/footprint/billboard checks. Optional development dependencies support tests and asset production; the website remains browser-native and buildless. No physical-device FPS target is claimed.
 
 The offline CPU geometry check uses installed pinned Three.js r170: `node scripts/verify-city-geometry.mjs`. All eight meshes, bounds, entrance anchors, material batching, street/car construction, 541 intro samples and exact camera handoff pass. No art files are downloaded by this check.
 
@@ -98,14 +98,29 @@ The obsolete landing implementation was removed only after a verified, recoverab
 
 Design specifications remain [CREATIVE_DIRECTION.md](CREATIVE_DIRECTION.md), [CITY_LAYOUT.md](CITY_LAYOUT.md) and [ASSET_MANIFEST.md](ASSET_MANIFEST.md).
 
-## Phase 12 — asset validation only
+## Phase 12 — asset validation history
 
 The latest Neon Rebellion brief supersedes the old daylight art direction. A/B validation and provenance are documented in [NEON_REBELLION_MASTERPLAN.md](NEON_REBELLION_MASTERPLAN.md) and [ASSET_INTEGRATION_REPORT.md](ASSET_INTEGRATION_REPORT.md). All four supplied asset groups were found locally; six selected optimized candidates load at `http://127.0.0.1:8000/asset-validation.html` when the local server is running. This is a separate asset inspection tool, never the homepage. Source snapshots stay under `assets-source/` and are denied by the preview server. Keep them and the lab out of production deployment packaging.
 
 See [ASSET_INVENTORY.md](ASSET_INVENTORY.md), [NPC_ANIMATION_PLAN.md](NPC_ANIMATION_PLAN.md), [SUPERCAR_INTEGRATION_PLAN.md](SUPERCAR_INTEGRATION_PLAN.md) and [CYBERPUNK_DESIGN_SYSTEM.md](CYBERPUNK_DESIGN_SYSTEM.md) for licences, measured bounds, supported clips, car rig limitations and the staged city/page production specification. C promotes only the two architecture shells described below; characters and the sports car remain validation-only. A verified pre-change Git commit and recovery bundle are recorded in the masterplan. No deployment was performed.
 
-## Milestone C — HQ night district
+## Milestone C — earlier HQ benchmark
 
 The subsequently approved C delivery promotes the Small and Medium MegaKit shells into the actual city: HQ towers/portal/crown and instanced rear layer, original forecourt/roof detail, night light/fog, shared atlases, damp road treatment and High-only subtle threshold bloom. Other facades and the arrival plaza remain earlier development art; the car/controller, all store coordinates and content/registration remain unchanged. No D–I work or deployment.
 
-Read [MILESTONE_C_IMPLEMENTATION_REPORT.md](MILESTONE_C_IMPLEMENTATION_REPORT.md) and [MILESTONE_C_VISUAL_REVIEW.md](MILESTONE_C_VISUAL_REVIEW.md) for staged screenshots, actual profiles, preserved behaviour and remaining weaknesses. Short profiles use an RTX 3050 host; physical mobile/Safari/sustained FPS are unqualified, desktop P95 is above 20 ms, and Medium/Low recorded long-frame events. Reproduce with the local server, `node scripts/capture-hq.mjs --out=artifacts/milestone-c/final`, `node scripts/verify-milestone-c.mjs`, and `node scripts/verify-phase11.mjs --functional-only --out=artifacts/milestone-c/regression`.
+The earlier [MILESTONE_C_IMPLEMENTATION_REPORT.md](MILESTONE_C_IMPLEMENTATION_REPORT.md) and [MILESTONE_C_VISUAL_REVIEW.md](MILESTONE_C_VISUAL_REVIEW.md) retain historical HQ-only evidence. Their assertions describe that checkpoint; use the scripts below for the current city.
+
+## Milestone C — current city-wide delivery
+
+The approved correction expands C to **all eight destinations, the plaza, roadsides and surrounding visible city**, replacing the seven older production facades and primitive background buildings. Only `small.glb`, `medium.glb`, `large.glb` and the existing Field Car are requested by the city. Character/traffic/sports-car work and store-page redesign have not started. No deployment.
+
+Billboard configuration: `src/city/billboards/config.js`. Copy a poster/clip into `assets/posters/`, change its store entry and refresh. See [BILLBOARD_GUIDE.md](BILLBOARD_GUIDE.md) for exact examples, fitting, video budgets and fallbacks. Production currently uses eight original static posters; video is supported and tested using a silent original WebM fixture.
+
+Current evidence is in `artifacts/citywide/`, with [CITYWIDE_VISUAL_REVIEW.md](CITYWIDE_VISUAL_REVIEW.md) and [CITYWIDE_IMPLEMENTATION_REPORT.md](CITYWIDE_IMPLEMENTATION_REPORT.md). Reproduce with the local server and these isolated browser scripts, one at a time:
+
+```powershell
+node scripts/capture-citywide.mjs
+node scripts/verify-city-billboards.mjs
+node scripts/verify-phase11.mjs --functional-only --out=artifacts/citywide/regression
+node scripts/profile-citywide.mjs
+```

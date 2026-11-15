@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 export function createNeonMaterials(m) {
+  if(m.neonShared)return m.neonShared;
   const own = p => m.assets.material(new THREE.MeshStandardMaterial(p));
-  return {
-    metal: own({ color: '#243744', roughness: .48, metalness: .72 }),
-    dark: own({ color: '#102431', roughness: .73, metalness: .18 }),
+  return m.neonShared={
+    metal: own({ color: '#465d6d', roughness: .48, metalness: .62 }),
+    dark: own({ color: '#263d50', roughness: .73, metalness: .18 }),
     concrete: own({ color: '#66747d', map: m.concrete.map, roughness: .82 }),
     cyan: own({ color: '#39D9EF', emissive: '#39D9EF', emissiveIntensity: 3.2, roughness: .35 }),
     magenta: own({ color: '#F16AAF', emissive: '#F16AAF', emissiveIntensity: 2.4, roughness: .38 }),

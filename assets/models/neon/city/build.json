@@ -1,0 +1,138 @@
+{
+  "sourcesUnchanged": true,
+  "method": "World-transform bake; source-derived podium cut preserving UV/materials and floor scale; independent meshoptimizer LODs. Roof caps are authored facade components.",
+  "models": [
+    {
+      "id": "small",
+      "source": "assets/models/neon/hq-shell.glb",
+      "podiumCutMetres": 10.5,
+      "sourceBounds": {
+        "size": [
+          12.460181524608457,
+          17.025969891808927,
+          14.536011952352546
+        ]
+      },
+      "triangles": {
+        "full": 18344,
+        "low-full": 10664,
+        "podium": 10811,
+        "low-podium": 6565
+      },
+      "output": {
+        "file": "assets/models/neon/city/small.glb",
+        "bytes": 4562376,
+        "sha256": "b5f15b266df488d9e6163216991742497b945d9547de556122b1d3eed32dc5f1",
+        "metadata": {
+          "generator": "glTF-Transform v4.2.1",
+          "version": "2.0"
+        },
+        "extensions": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "meshes": 4,
+        "primitives": 50,
+        "triangles": 46384,
+        "nodes": [
+          "full",
+          "podium",
+          "low-full",
+          "low-podium"
+        ],
+        "skins": [],
+        "clips": [],
+        "images": 19,
+        "dependencies": []
+      }
+    },
+    {
+      "id": "medium",
+      "source": "assets/models/neon/hq-context.glb",
+      "podiumCutMetres": 14,
+      "sourceBounds": {
+        "size": [
+          15.055415771674019,
+          25.00865962356329,
+          13.055760899228119
+        ]
+      },
+      "triangles": {
+        "full": 25612,
+        "low-full": 20822,
+        "podium": 16351,
+        "low-podium": 13143
+      },
+      "output": {
+        "file": "assets/models/neon/city/medium.glb",
+        "bytes": 4405892,
+        "sha256": "83dcc7024f39fb3c20fa6f8b2cfd885ecafa2bb9a22732f4c7cd9b1f2b4b445b",
+        "metadata": {
+          "generator": "glTF-Transform v4.2.1",
+          "version": "2.0"
+        },
+        "extensions": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "meshes": 4,
+        "primitives": 46,
+        "triangles": 75928,
+        "nodes": [
+          "full",
+          "podium",
+          "low-full",
+          "low-podium"
+        ],
+        "skins": [],
+        "clips": [],
+        "images": 15,
+        "dependencies": []
+      }
+    },
+    {
+      "id": "large",
+      "source": "assets/models/neon-validation/Building_Large_2.glb",
+      "podiumCutMetres": 15.3,
+      "sourceBounds": {
+        "size": [
+          20.644334070077548,
+          28.000038146972656,
+          16.64432885892893
+        ]
+      },
+      "triangles": {
+        "full": 45122,
+        "low-full": 26106,
+        "podium": 25145,
+        "low-podium": 15745
+      },
+      "output": {
+        "file": "assets/models/neon/city/large.glb",
+        "bytes": 5476988,
+        "sha256": "6962954358148fd072f9418f4a4f54c15b7b5725ef1353d8fa07faf2291be52c",
+        "metadata": {
+          "generator": "glTF-Transform v4.2.1",
+          "version": "2.0"
+        },
+        "extensions": [
+          "EXT_meshopt_compression",
+          "KHR_mesh_quantization"
+        ],
+        "meshes": 4,
+        "primitives": 46,
+        "triangles": 112118,
+        "nodes": [
+          "full",
+          "podium",
+          "low-full",
+          "low-podium"
+        ],
+        "skins": [],
+        "clips": [],
+        "images": 18,
+        "dependencies": []
+      }
+    }
+  ]
+}

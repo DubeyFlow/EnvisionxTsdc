@@ -1,0 +1,66 @@
+Intro: 541 scripted camera samples and exact driving handoff verified with Three.js r170 (CPU only).
+{
+  "engine": "Three.js r170 (CPU only)",
+  "landmarks": [
+    {
+      "id": "hq",
+      "architecture": "printworks",
+      "triangles": 1838,
+      "materialBatches": 14,
+      "entranceAligned": true
+    },
+    {
+      "id": "events",
+      "architecture": "truss-hall",
+      "triangles": 1560,
+      "materialBatches": 13,
+      "entranceAligned": true
+    },
+    {
+      "id": "registration",
+      "architecture": "ticket-pavilion",
+      "triangles": 3042,
+      "materialBatches": 14,
+      "entranceAligned": true
+    },
+    {
+      "id": "campus",
+      "architecture": "folded-roof",
+      "triangles": 1362,
+      "materialBatches": 14,
+      "entranceAligned": true
+    },
+    {
+      "id": "schedule",
+      "architecture": "station-mast",
+      "triangles": 1356,
+      "materialBatches": 15,
+      "entranceAligned": true
+    },
+    {
+      "id": "media",
+      "architecture": "garage-loft",
+      "triangles": 1590,
+      "materialBatches": 14,
+      "entranceAligned": true
+    },
+    {
+      "id": "arcade",
+      "architecture": "sawtooth",
+      "triangles": 1762,
+      "materialBatches": 15,
+      "entranceAligned": true
+    },
+    {
+      "id": "tsdc",
+      "architecture": "terraced-pavilion",
+      "triangles": 2010,
+      "materialBatches": 14,
+      "entranceAligned": true
+    }
+  ],
+  "totalLandmarkTriangles": 14520,
+  "streetMaterialBatches": 10,
+  "carConstructedAndUpdatedInBothModes": true,
+  "renderedPixelTest": false
+}

@@ -18,7 +18,7 @@ function ribbon(points, inner, outer, y) {
 function mesh(parent, geometry, material) { const m = new THREE.Mesh(geometry, material); m.receiveShadow = true; parent.add(m); return m; }
 
 export function buildStreet(parent, roads, m) {
-  box(parent, m.lawn, 340, .6, 260, 0, -.36, 0).castShadow=false;
+  box(parent, m.lawn, 900, .6, 900, 0, -.36, 0).castShadow=false;
   for (const path of roads.paths) {
     // Sidewalk sections are omitted where a connected road/driveway crosses them.
     mesh(parent, ribbon(path.points, -path.halfWidth, path.halfWidth, .015), m.road);

@@ -1,0 +1,19 @@
+import {mkdir,writeFile} from 'node:fs/promises';
+import {launchBrowser,localContext,openCity,disposeCity} from './browser-harness.mjs';
+const out='artifacts/citywide';await mkdir(out,{recursive:true});const browser=await launchBrowser(),result={environment:'Isolated headless Brave, pinned local dependencies; touch/CPU emulation uses the same desktop GPU, not a physical-device qualification.',profiles:[]};
+try{
+  for(const mobile of[false,true]){
+    const {context}=await localContext(browser,mobile?{viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true,isMobile:true}:{viewport:{width:1440,height:900}}),{page,errors,warnings}=await openCity(context);await page.evaluate(()=>window.__cityQA.app.scene.cityPromise);const cdp=await context.newCDPSession(page);if(mobile)await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+    for(const preset of mobile?['medium','low']:['high','medium','low']){
+      await page.evaluate(preset=>{const a=window.__cityQA.app;a.performance.setPreset(preset);a.pause();a.car.reset(true);a.scene.rig.scripted=null;a.scene.rig.initial=true;a.driveTo('campus');},preset);await page.waitForTimeout(1500);
+      for(const workload of['driving','wide']){
+        if(workload==='wide')await page.evaluate(()=>{const a=window.__cityQA.app;a.pause();a.scene.rig.scripted={position:{x:125,y:91,z:152},target:{x:0,y:8,z:0},fov:55};});await page.waitForTimeout(750);await page.evaluate(()=>window.__cityQA.app.performance.resetMetrics());
+        const measure=await page.evaluate(ms=>new Promise(resolve=>{const a=window.__cityQA.app,start=performance.now(),cpu=[],calls=[],triangles=[];let last=-1;function sample(t){const frame=a.scene.renderer.info.render.frame;if(frame!==last){last=frame;cpu.push(a.scene.cpuRenderMs);calls.push(a.scene.renderer.info.render.calls);triangles.push(a.scene.renderer.info.render.triangles);}if(t-start<ms){requestAnimationFrame(sample);return;}const sorted=cpu.sort((a,b)=>a-b),gl=a.scene.renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');resolve({durationMs:t-start,performance:a.performance.report(),cpuP95Ms:sorted[Math.ceil(sorted.length*.95)-1],maxDrawsIncludingShadows:Math.max(...calls),maxTrianglesIncludingShadows:Math.max(...triangles),scene:a.scene.stats(),visibleArchitecture:a.scene.architecture.visibleItems,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)});}requestAnimationFrame(sample);}),workload==='driving'?10000:6000);
+        result.profiles.push({mobile,viewport:mobile?'390x844 DPR2':'1440x900 DPR1',cpuThrottle:mobile?4:1,preset,workload,...measure});console.log(`${mobile?'Touch':'Desktop'} ${preset} ${workload}: ${measure.performance.meanRenderFps.toFixed(1)} FPS, P95 ${measure.performance.p95RenderMs.toFixed(1)} ms, max draws ${measure.maxDrawsIncludingShadows}`);
+      }
+      if(mobile){await page.evaluate(()=>{const a=window.__cityQA.app;a.scene.rig.scripted=null;a.car.state={...a.car.state,x:-38,z:60,yaw:Math.PI,speed:0};a.car.previous={...a.car.state};a.scene.rig.initial=true;});await page.waitForTimeout(400);await page.screenshot({path:out+'/mobile-'+preset+'.png',scale:'css'});}
+    }
+    const cycles=[];for(let i=0;i<3;i++){await page.evaluate(()=>window.__cityQA.app.performance.setPreset('high'));await page.waitForTimeout(300);await page.evaluate(()=>window.__cityQA.app.performance.setPreset('low'));await page.waitForTimeout(300);cycles.push(await page.evaluate(()=>({...window.__cityQA.app.scene.renderer.info.memory})));}
+    result[mobile?'mobile':'desktop']={qualityCycles:cycles,cleanup:await disposeCity(page),errors,warnings};await context.close();
+  }
+}catch(error){result.failure=error.stack;process.exitCode=1;console.error(error.stack);}finally{await writeFile(out+'/performance-results.json',JSON.stringify(result,null,2));await browser.close();}

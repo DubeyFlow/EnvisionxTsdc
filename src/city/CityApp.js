@@ -35,7 +35,7 @@ export class CityApp {
           destinations.beginTransition();
           this.scene.rig.transitionTo(!direct && store.entranceCamera ? store.entranceCamera : snapshot.camera, duration);
         },
-        onPage: store => {destinations.displayStore(store);this.audio.update(this.car.state,{state:STATES.PAGE});this.performance.resetClock();this.loop.stop();},
+        onPage: store => {destinations.displayStore(store);this.audio.update(this.car.state,{state:STATES.PAGE});this.performance.resetClock();this.scene.suspendMedia?.(true);this.loop.stop();},
         onReturn: ({ snapshot, duration }) => { destinations.hideStore(); this.scene.rig.transitionTo(snapshot.camera, duration);this.startLoop(); },
         onResume: () => { destinations.finishReturn(); this.syncCameraButton(); this.intro?.showTutorial(); },
         onState: state => { document.body.dataset.appState = state; },
@@ -120,8 +120,8 @@ export class CityApp {
     this.stopMotion();
     if (this.flow?.canDrive) this.flow.auto(false);
   }
-  startLoop() { if (this.disposed || this.loop.running || document.hidden || this.suspended||this.destinations.paused||this.flow?.state===STATES.PAGE) return; this.last = performance.now();this.performance?.resetClock(); this.loop.start(); }
-  pauseLoop() { this.loop.stop();this.audio.stop();this.performance?.resetClock(); this.accumulator = 0; }
+  startLoop() { if (this.disposed || this.loop.running || document.hidden || this.suspended||this.destinations.paused||this.flow?.state===STATES.PAGE) return; this.last = performance.now();this.performance?.resetClock(); this.scene.suspendMedia?.(false);this.loop.start(); }
+  pauseLoop() { this.scene.suspendMedia?.(true);this.loop.stop();this.audio.stop();this.performance?.resetClock(); this.accumulator = 0; }
   frame(now) {
     if (this.disposed || document.hidden || this.suspended) return;
     const dt = Math.min((now - this.last) / 1000, .08); this.last = now;
