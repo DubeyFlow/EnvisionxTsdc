@@ -1,0 +1,160 @@
+{
+  "comparison": {
+    "transform": "Source centred on its X/Z bounds, scaled ×10, no rotation",
+    "nativeCenter": [
+      2.2048442219626736,
+      -0.3443885628183394
+    ],
+    "existingGraphNodes": 505,
+    "nodesOnCandidateRoad": 146,
+    "coverageFraction": 0.2891089108910891,
+    "bays": [
+      {
+        "id": "hq",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "events",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "registration",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "campus",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "schedule",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "media",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "arcade",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      },
+      {
+        "id": "tsdc",
+        "centerOnCandidateRoad": false,
+        "envelopeOnCandidateRoad": false
+      }
+    ]
+  },
+  "sourceNode": "Object_32",
+  "criterion": "Ground-mesh triangles with all world Y values within .001 of zero; inferred lower road plane from visual/kerb inspection. Not semantic road labels.",
+  "stepNative": 0.025,
+  "stepAtTrial10": 0.25,
+  "triangles": 284,
+  "nativeTriangleArea": 97.25163234579661,
+  "rawComponents": [
+    {
+      "cells": 155091,
+      "nativeArea": 96.931875
+    }
+  ],
+  "diskClearanceComponents": [
+    {
+      "cells": 117344,
+      "nativeArea": 73.34000000000002
+    }
+  ],
+  "diskRadiusNative": 0.1,
+  "trialScale": 10,
+  "sections": [
+    {
+      "nativeX": -10,
+      "runs": [
+        {
+          "fromZ": -0.6999999999999592,
+          "toZ": 0.3500000000000412,
+          "widthNative": 1.0500000000000005,
+          "widthAtTrial10": 10.500000000000005
+        },
+        {
+          "fromZ": 3.3000000000000336,
+          "toZ": 4.350000000000036,
+          "widthNative": 1.0500000000000025,
+          "widthAtTrial10": 10.500000000000025
+        }
+      ]
+    },
+    {
+      "nativeX": -6,
+      "runs": [
+        {
+          "fromZ": -0.6999999999999592,
+          "toZ": 0.3500000000000412,
+          "widthNative": 1.0500000000000005,
+          "widthAtTrial10": 10.500000000000005
+        }
+      ]
+    },
+    {
+      "nativeX": -2,
+      "runs": [
+        {
+          "fromZ": -0.6999999999999592,
+          "toZ": 0.3500000000000412,
+          "widthNative": 1.0500000000000005,
+          "widthAtTrial10": 10.500000000000005
+        }
+      ]
+    },
+    {
+      "nativeX": 2,
+      "runs": [
+        {
+          "fromZ": -7.625,
+          "toZ": 7.250000000000077,
+          "widthNative": 14.875000000000078,
+          "widthAtTrial10": 148.7500000000008
+        }
+      ]
+    },
+    {
+      "nativeX": 6,
+      "runs": [
+        {
+          "fromZ": -0.6999999999999592,
+          "toZ": 0.3500000000000412,
+          "widthNative": 1.0500000000000005,
+          "widthAtTrial10": 10.500000000000005
+        }
+      ]
+    },
+    {
+      "nativeX": 10,
+      "runs": [
+        {
+          "fromZ": -0.6749999999999592,
+          "toZ": 0.3500000000000412,
+          "widthNative": 1.0250000000000004,
+          "widthAtTrial10": 10.250000000000004
+        }
+      ]
+    },
+    {
+      "nativeX": 14,
+      "runs": [
+        {
+          "fromZ": -0.5999999999999591,
+          "toZ": 0.3500000000000412,
+          "widthNative": 0.9500000000000004,
+          "widthAtTrial10": 9.500000000000004
+        }
+      ]
+    }
+  ],
+  "limitations": "2D ground-only survey excludes props, overhang clearance, road rules, parking and vehicle turning radius. Small gaps/component results are grid-dependent. No production graph or collider is created."
+}

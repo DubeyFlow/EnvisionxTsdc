@@ -1,0 +1,19 @@
+{
+  "selection": {
+    "node": "Object_32",
+    "material": "Material.003",
+    "native": [
+      2.2048442219626727,
+      -0.000004773584064282632,
+      -0.3966447256514348
+    ]
+  },
+  "overflow": false,
+  "errors": [],
+  "failure": {
+    "message": "Asset HTTP 404",
+    "canvases": 0,
+    "running": false,
+    "pending": 0
+  }
+}

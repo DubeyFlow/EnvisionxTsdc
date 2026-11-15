@@ -1,0 +1,267 @@
+{
+  "errors": [],
+  "warnings": [],
+  "views": [
+    "overview",
+    "opposite",
+    "top",
+    "street"
+  ],
+  "inspection": {
+    "bounds": {
+      "min": [
+        -12.71405185138758,
+        -0.285988342359615,
+        -8.215393119518088
+      ],
+      "max": [
+        17.123740295312928,
+        20.251367491737142,
+        7.5266159938814114
+      ],
+      "size": [
+        29.837792146700508,
+        20.537355834096758,
+        15.7420091133995
+      ]
+    },
+    "meshNames": [
+      "Object_8",
+      "Object_11",
+      "Object_14",
+      "Object_17",
+      "Object_18",
+      "Object_20",
+      "Object_23",
+      "Object_26",
+      "Object_29",
+      "Object_32",
+      "Object_35",
+      "Object_38",
+      "Object_41",
+      "Object_44",
+      "Object_47",
+      "Object_50",
+      "Object_53",
+      "Object_56",
+      "Object_59",
+      "Object_62",
+      "Object_65",
+      "Object_68",
+      "Object_71",
+      "Object_74",
+      "Object_77",
+      "Object_80",
+      "Object_83",
+      "Object_86",
+      "Object_89",
+      "Object_92",
+      "Object_95",
+      "Object_98",
+      "Object_101",
+      "Object_104",
+      "Object_107",
+      "Object_110",
+      "Object_111",
+      "Object_113",
+      "Object_116",
+      "Object_119",
+      "Object_122",
+      "Object_123",
+      "Object_125",
+      "Object_128",
+      "Object_129",
+      "Object_131",
+      "Object_134",
+      "Object_135",
+      "Object_138",
+      "Object_139",
+      "Object_141",
+      "Object_144",
+      "Object_147",
+      "Object_150",
+      "Object_153",
+      "Object_156",
+      "Object_159",
+      "Object_162",
+      "Object_165",
+      "Object_168",
+      "Object_171",
+      "Object_174",
+      "Object_177",
+      "Object_180",
+      "Object_183",
+      "Object_186",
+      "Object_189",
+      "Object_192"
+    ],
+    "triangles": 1257909,
+    "materials": 16,
+    "meshes": 68,
+    "skinnedMeshes": 0,
+    "joints": 0,
+    "geometryBytes": 88863668,
+    "estimatedTextureBytes": 69905067,
+    "images": [
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 512,
+        "colorSpace": "",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 512,
+        "colorSpace": "",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 512,
+        "colorSpace": "",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      },
+      {
+        "name": "",
+        "width": 1024,
+        "height": 1024,
+        "colorSpace": "srgb",
+        "compressed": false
+      }
+    ],
+    "clips": []
+  },
+  "metrics": {
+    "renderMode": "on demand; no idle animation loop",
+    "renders": 16,
+    "lastSubmitMs": 0.599999999627471,
+    "drawCalls": 68,
+    "triangles": 1257909,
+    "dpr": 1,
+    "gpuResources": {
+      "geometries": 78,
+      "textures": 13
+    },
+    "geometryBytes": 88863668,
+    "estimatedTextureBytes": 69905067,
+    "scale": 10,
+    "loadedSourceRequests": 1,
+    "pendingFrames": 0
+  },
+  "nativeSize": [
+    29.837792146700508,
+    20.537355834096758,
+    15.7420091133995
+  ],
+  "programs": [
+    {
+      "name": "chrom"
+    },
+    {
+      "name": "material_0"
+    },
+    {
+      "name": "advertising_screens_texture_01"
+    },
+    {
+      "name": "Material.007"
+    },
+    {
+      "name": "Material.001"
+    },
+    {
+      "name": "Material.004"
+    },
+    {
+      "name": "Material.003"
+    },
+    {
+      "name": ""
+    },
+    {
+      "name": ""
+    }
+  ],
+  "requests": 1,
+  "idleRenderStable": true,
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0
+  }
+}
