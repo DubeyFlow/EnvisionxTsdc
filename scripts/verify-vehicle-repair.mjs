@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {launchBrowser,localContext,openCity,disposeCity} from './browser-harness.mjs';
-const collisionOnly=process.argv.includes('--collision-only'),out='artifacts/vehicle-repair';await mkdir(out,{recursive:true});const browser=await launchBrowser(),result={stage:collisionOnly?'collision restoration at original speed':'final upgrade',checks:[],manual:[],errors:[]};let page;
+const collisionOnly=process.argv.includes('--collision-only'),out=process.argv.find(a=>a.startsWith('--out='))?.slice(6)||'artifacts/vehicle-repair';await mkdir(out,{recursive:true});const browser=await launchBrowser(),result={stage:collisionOnly?'collision restoration at original speed':'final upgrade',checks:[],manual:[],errors:[]};let page;
 const check=s=>{result.checks.push(s);console.log(s);};
 try{
   const {context}=await localContext(browser,{viewport:{width:1440,height:900}}),opened=await openCity(context,{path:'/?debug=collision'});page=opened.page;await page.waitForSelector('#collision-debug');await page.evaluate(()=>window.__cityQA.app.scene.npcPromise);
