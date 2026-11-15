@@ -1,6 +1,6 @@
 # Neon Rebellion — NPC animation and population specification
 
-Milestone B findings, 14 November 2026. **No population or NPCManager has been added to the city.** The lab validates genuine male/female rigged characters and selected clips; gameplay population belongs to D after C and user approval.
+Milestone B findings, 14 November 2026. **Update, 15 November: approved D1/D2 are now implemented.** See NPC_SYSTEM_IMPLEMENTATION.md and NPC_BEHAVIOR_TEST_REPORT.md for the actual 16/12/8 population, two production characters, routes and measurements. D3/D4 remain unstarted. The B findings and proposals below are historical: validation files retain four skins; current production files safely rebase those parts into one 62-joint skin and preserve all five verified clips.
 
 ## Actual source animation inventory
 

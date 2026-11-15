@@ -1,0 +1,42 @@
+[
+  {
+    "id": "man",
+    "src": "assets/models/npcs/man-punk.glb",
+    "bodyHeight": 1.936209614358981,
+    "walkMetresPerSecond": 1.3415762494683485,
+    "groundOffsets": {
+      "Walk": 0.018598585109308126,
+      "Interact": 0.004294786118069687,
+      "Idle": 0.004488527683752647,
+      "Idle_Neutral": 0.004431601824321919,
+      "Wave": 0.004294786118069687
+    },
+    "clips": [
+      "Walk",
+      "Interact",
+      "Idle",
+      "Idle_Neutral",
+      "Wave"
+    ]
+  },
+  {
+    "id": "woman",
+    "src": "assets/models/npcs/woman-punk.glb",
+    "bodyHeight": 1.9256824325460202,
+    "walkMetresPerSecond": 1.3415753648947804,
+    "groundOffsets": {
+      "Idle_Neutral": 0,
+      "Interact": 0.0003159877514548871,
+      "Wave": 0.0008276491186070029,
+      "Walk": 0.007783951624304603,
+      "Idle": 0.0003159877514548871
+    },
+    "clips": [
+      "Idle_Neutral",
+      "Interact",
+      "Wave",
+      "Walk",
+      "Idle"
+    ]
+  }
+]

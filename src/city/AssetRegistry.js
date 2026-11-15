@@ -32,7 +32,7 @@ export class AssetRegistry {
         const bytes=await response.arrayBuffer();if(this.disposed)return null;
         const gltf = await loader.parseAsync(bytes,new URL('.',resolved).href);
         if (this.disposed) { disposeResources([gltf.scene]); return null; }
-        return this.own(gltf.scene);
+        gltf.scene.animations=gltf.animations||[];return this.own(gltf.scene);
       } catch (error) { if(!this.disposed)console.warn('[City] Optional model unavailable; temporary geometry remains.', url, error); return null; }
     })());
     return this.pending.get(url);

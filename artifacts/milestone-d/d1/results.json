@@ -1,0 +1,232 @@
+{
+  "stage": "D1",
+  "clips": [
+    {
+      "id": "d1-man",
+      "clip": "Idle",
+      "deformationMetres": 0.004684113502491982,
+      "fromTime": 0.7164000000000006,
+      "toTime": 1.1676999999999997
+    },
+    {
+      "id": "d1-woman",
+      "clip": "Idle",
+      "deformationMetres": 0.010755591009922405,
+      "fromTime": 1.5804000000000002,
+      "toTime": 0.3650333730697628
+    },
+    {
+      "id": "d1-man",
+      "clip": "Idle_Neutral",
+      "deformationMetres": 0.01656982297689069,
+      "fromTime": 0.0009333730697631548,
+      "toTime": 0.5008333730697628
+    },
+    {
+      "id": "d1-woman",
+      "clip": "Idle_Neutral",
+      "deformationMetres": 0.006826272517486132,
+      "fromTime": 0.8649333730697638,
+      "toTime": 1.3648333730697633
+    },
+    {
+      "id": "d1-man",
+      "clip": "Walk",
+      "deformationMetres": 0.587651913215332,
+      "fromTime": 0.014633253860473427,
+      "toTime": 0.4798332538604732
+    },
+    {
+      "id": "d1-woman",
+      "clip": "Walk",
+      "deformationMetres": 0.6815583894339845,
+      "fromTime": 0.8786332538604733,
+      "toTime": 0.010499880790709959
+    },
+    {
+      "id": "d1-man",
+      "clip": "Interact",
+      "deformationMetres": 0.37516821230791875,
+      "fromTime": 1.1339666984558114,
+      "toTime": 0.3325000476837174
+    },
+    {
+      "id": "d1-woman",
+      "clip": "Interact",
+      "deformationMetres": 0.5171415634584269,
+      "fromTime": 0.7313000476837154,
+      "toTime": 1.196500047683716
+    },
+    {
+      "id": "d1-man",
+      "clip": "Wave",
+      "deformationMetres": 0.8525038025970977,
+      "fromTime": 1.3269667461395274,
+      "toTime": 0.11160011920928993
+    },
+    {
+      "id": "d1-woman",
+      "clip": "Wave",
+      "deformationMetres": 0.02922128519024625,
+      "fromTime": 0.5243001192092804,
+      "toTime": 0.9756001192092798
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "initial": {
+    "city": "ready",
+    "npcs": {
+      "status": "ready",
+      "population": 2,
+      "enabled": 2,
+      "visible": 2,
+      "suspended": false,
+      "reduced": false,
+      "mixers": 2,
+      "clock": 0.8876000000000008,
+      "simulationSteps": 26,
+      "actors": [
+        {
+          "id": "d1-man",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -7,
+            "z": 32
+          },
+          "yaw": 0,
+          "currentWaypoint": null,
+          "destinationWaypoint": null,
+          "speed": 0,
+          "activityTimer": 0.64,
+          "visible": true,
+          "lod": {
+            "tier": "near",
+            "poseHz": 30
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.272,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "d1-woman",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -4.4,
+            "z": 32
+          },
+          "yaw": 0,
+          "currentWaypoint": null,
+          "destinationWaypoint": null,
+          "speed": 0,
+          "activityTimer": 1.72,
+          "visible": true,
+          "lod": {
+            "tier": "near",
+            "poseHz": 30
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.136,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedSeconds": 0
+        }
+      ]
+    },
+    "renderers": 1
+  },
+  "assets": [
+    "http://127.0.0.1:8000/assets/models/npcs/manifest.json",
+    "http://127.0.0.1:8000/assets/models/npcs/man-punk.glb",
+    "http://127.0.0.1:8000/assets/models/npcs/woman-punk.glb"
+  ],
+  "final": {
+    "status": "ready",
+    "population": 2,
+    "enabled": 2,
+    "visible": 2,
+    "suspended": false,
+    "reduced": false,
+    "mixers": 2,
+    "clock": 10.392999999999992,
+    "simulationSteps": 311,
+    "actors": [
+      {
+        "id": "d1-man",
+        "model": "man",
+        "state": "WALK",
+        "clip": "Walk",
+        "position": {
+          "x": -7,
+          "z": 32
+        },
+        "yaw": 0,
+        "currentWaypoint": null,
+        "destinationWaypoint": null,
+        "speed": 0,
+        "activityTimer": 0.64,
+        "visible": true,
+        "lod": {
+          "tier": "near",
+          "poseHz": 30
+        },
+        "poseUpdates": 228,
+        "animationTime": 0.49266638851165234,
+        "skinCount": 1,
+        "joints": 62,
+        "enabled": true,
+        "arrivals": 0,
+        "travelled": 0,
+        "blockedSeconds": 0
+      },
+      {
+        "id": "d1-woman",
+        "model": "woman",
+        "state": "WALK",
+        "clip": "Walk",
+        "position": {
+          "x": -4.4,
+          "z": 32
+        },
+        "yaw": 0,
+        "currentWaypoint": null,
+        "destinationWaypoint": null,
+        "speed": 0,
+        "activityTimer": 1.72,
+        "visible": true,
+        "lod": {
+          "tier": "near",
+          "poseHz": 30
+        },
+        "poseUpdates": 228,
+        "animationTime": 0.02333301544187938,
+        "skinCount": 1,
+        "joints": 62,
+        "enabled": true,
+        "arrivals": 0,
+        "travelled": 0,
+        "blockedSeconds": 0
+      }
+    ]
+  },
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

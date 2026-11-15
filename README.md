@@ -112,7 +112,7 @@ The earlier [MILESTONE_C_IMPLEMENTATION_REPORT.md](MILESTONE_C_IMPLEMENTATION_RE
 
 ## Milestone C — current city-wide delivery
 
-The approved correction expands C to **all eight destinations, the plaza, roadsides and surrounding visible city**, replacing the seven older production facades and primitive background buildings. Only `small.glb`, `medium.glb`, `large.glb` and the existing Field Car are requested by the city. Character/traffic/sports-car work and store-page redesign have not started. No deployment.
+The approved correction expands C to **all eight destinations, the plaza, roadsides and surrounding visible city**, replacing the seven older production facades and primitive background buildings. C requests `small.glb`, `medium.glb`, `large.glb` and the existing Field Car. The subsequent D1/D2 update adds two optimized pedestrian GLBs, described below. Advanced NPC behavior, traffic, sports-car replacement and store-page redesign remain outside these deliveries. No deployment.
 
 Billboard configuration: `src/city/billboards/config.js`. Copy a poster/clip into `assets/posters/`, change its store entry and refresh. See [BILLBOARD_GUIDE.md](BILLBOARD_GUIDE.md) for exact examples, fitting, video budgets and fallbacks. Production currently uses eight original static posters; video is supported and tested using a silent original WebM fixture.
 
@@ -124,3 +124,9 @@ node scripts/verify-city-billboards.mjs
 node scripts/verify-phase11.mjs --functional-only --out=artifacts/citywide/regression
 node scripts/profile-citywide.mjs
 ```
+
+## Milestone D — D1/D2 only
+
+Sixteen real Quaternius male/female pedestrians now walk eight safe sidewalk components linking neighboring destinations. High/Medium/Low enable 16/12/8 people; reduced motion suspends the optional population. The two character files share buffers/clips across independent 62-joint actors, with one skinned draw each. Actual Walk and both Idle clips drive walking/stops. Interact/Wave are verified D1 inspection clips; automatic social scenes, anticipatory vehicle reactions and REACT behavior await D3/D4 approval. No car/traffic/page/billboard redesign or deployment.
+
+[NPC_SYSTEM_IMPLEMENTATION.md](NPC_SYSTEM_IMPLEMENTATION.md) lists files, sources, population, route/lifecycle design and recovery checkpoint. [NPC_BEHAVIOR_TEST_REPORT.md](NPC_BEHAVIOR_TEST_REPORT.md) contains actual browser screenshots, animation/walking recordings, test results, profiles and limitations. `assets/models/npcs/SOURCE.md` records the CC0 source provenance and exact conversion. Full suite: 126 passing tests. Browser D1/D2 reproduction: `node scripts/verify-npc-d1.mjs`, `node scripts/verify-npc-d2.mjs`, `node scripts/profile-npc-d2.mjs` with the local server running; profile in isolation. D2's observer runs for two minutes.

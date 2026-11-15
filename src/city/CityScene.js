@@ -20,6 +20,9 @@ import { DestinationFacade } from './neon/DestinationFacade.js';
 import { ArchitectureLibrary, ArchitectureInstances } from './neon/ArchitectureLibrary.js';
 import { CITY_BLOCKS, CITY_MODELS } from './neon/CityArtConfig.js';
 import { CityEnvironment } from './neon/CityEnvironment.js';
+import { NPCManager } from './npc/NPCManager.js';
+import { PedestrianNetwork } from './npc/PedestrianNetwork.js';
+import { pedestrianPaving } from './npc/PedestrianPaving.js';
 
 function batchCar(car){
   for(const name of ['Body','Cockpit','Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR']){const part=car.root.getObjectByName(name);if(part)batch(part);}
@@ -67,7 +70,7 @@ export class CityScene {
       this.renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); onLost(); }, { signal: this.abort.signal });
       this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container); this.resize();
       // Three curated shells stream once during the intro; Skip remains immediate.
-      this.heroStatus=this.cityStatus='loading';this.cityPromise=this.loadCity();this.hqPromise=this.cityPromise;
+      this.pedestrians=new PedestrianNetwork(roads,collision);this.scene.add(pedestrianPaving(this.pedestrians,m.concrete));this.npcs=new NPCManager(this.scene,this.assets,{network:this.pedestrians});this.npcs.setReduced(this.reduced);this.heroStatus=this.cityStatus='loading';this.cityPromise=this.loadCity();this.hqPromise=this.cityPromise;this.npcPromise=this.cityPromise.then(()=>{if(!this.disposed)return this.npcs.load();});
     } catch (error) { this.dispose(); throw error; }
   }
   highlight(id) {
@@ -93,9 +96,10 @@ export class CityScene {
     this.hq.broadcast?.setQuality(quality);this.billboards.setQuality(quality);
     this.roadSurface.setQuality(quality);void this.configureEffects();
     this.shadowLODClock=Infinity;
+    this.npcs?.setQuality(quality);
   }
-  setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;this.billboards.setReduced(reduced);if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
-  suspendMedia(value){this.billboards?.suspend(value);}
+  setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;this.billboards.setReduced(reduced);this.npcs?.setReduced(reduced);if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
+  suspendMedia(value){this.billboards?.suspend(value);this.npcs?.suspend(value);}
   async loadCity(){
     try{
       // Sequential decoding keeps peak memory bounded and shares the first atlas.
@@ -110,6 +114,7 @@ export class CityScene {
       const fixed=new THREE.Group();fixed.name='SharedDistrictFacades';for(const[id,facade]of this.facades){facade.bounds=new THREE.Box3().setFromObject(facade.root,true);for(const item of this.architecture.items.filter(item=>item.storeId===id))facade.bounds.union(new THREE.Box3().setFromObject(this.library.get(item.asset,item.variant),true).applyMatrix4(item.matrix));for(const group of[facade.fixed,facade.roofs].filter(Boolean)){group.updateWorldMatrix(true,true);group.traverse(o=>{if(!o.isMesh)return;const mesh=new THREE.Mesh(o.geometry.clone(),o.material);mesh.applyMatrix4(o.matrixWorld);mesh.receiveShadow=true;fixed.add(mesh);});this.assets.releaseGeometry(group);group.clear();}}
       batch(fixed);fixed.traverse(o=>{o.castShadow=false;});this.scene.add(fixed);this.fixedFacades=fixed;
       const q=new THREE.Quaternion(),scale=new THREE.Vector3();for(const [asset,x,z,s,yaw]of CITY_BLOCKS)this.architecture.add(asset,'full',new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),q.setFromAxisAngle(new THREE.Vector3(0,1,0),yaw),scale.setScalar(s)),{background:true});
+      const pedestrianObstacles=this.architecture.items.filter(item=>item.background).map(item=>{const b=new THREE.Box3().setFromObject(this.library.get(item.asset,item.variant),true).applyMatrix4(item.matrix);return{x:(b.min.x+b.max.x)/2,z:(b.min.z+b.max.z)/2,width:b.max.x-b.min.x,depth:b.max.z-b.min.z};});this.pedestrians?.addObstacles(pedestrianObstacles);
       this.cityStatus=[...this.facades.values()].every(f=>f.loaded)?'ready':'partial';this.heroStatus=this.hq.loaded?'ready':'fallback';this.hqStreet.root.visible=!!this.hq.loaded;this.renderer.shadowMap.needsUpdate=true;
     }catch(error){if(!this.disposed){this.cityStatus='asset-unavailable';this.heroStatus='fallback';console.warn('[City] Architecture unavailable; entrance frames and all content remain usable.',error);}}
   }
@@ -136,6 +141,7 @@ export class CityScene {
     for(const[id,facade]of this.facades)facade.update(this.environmentTime,this.reduced,this.highlighted===id);
     this.rig.update(pose, dt, overview);
     this.lighting.update(this.environmentTime,this.reduced,this.camera,this.landmarks);this.architecture.update(this.camera,pose,this.quality,dt);this.billboards.update(this.camera,dt);
+    this.npcs?.update(dt,this.camera,pose);
     this.shadowLODClock=(this.shadowLODClock||0)+dt;
     if(this.shadowLODClock>.1){this.shadowLODClock=0;let changed=false;
       this.hqStreet.root.visible=!!this.hq.loaded&&(this.quality?.level!=='low'||this.camera.position.distanceTo(this.hq.root.position)<90);
@@ -162,6 +168,6 @@ export class CityScene {
   dispose() {
     if (this.disposed) return; this.disposed = true; this.abort?.abort(); this.observer?.disconnect();
     this.scene?.traverse(o => { if (o.isLight) o.shadow?.dispose?.(); });
-    this.effects?.dispose();this.effects=null;this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
+    this.effects?.dispose();this.effects=null;this.npcs?.dispose();this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
   }
 }

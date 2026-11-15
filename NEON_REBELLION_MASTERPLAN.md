@@ -1,6 +1,6 @@
 # ENVISION: Neon Rebellion — production masterplan
 
-14 November 2026. **A/B and the subsequent city-wide Milestone C correction are implemented. All eight destinations and surrounding blocks use imported architecture, with eight configurable image/video billboards. D–I have not started. No deployment.** See CITYWIDE_IMPLEMENTATION_REPORT.md, CITYWIDE_VISUAL_REVIEW.md and BILLBOARD_GUIDE.md for current evidence. Phase 12 supersedes the earlier daylight art constraints while preserving city-as-homepage, accessibility, content accuracy and engineering contracts. The HQ-only implementation was checkpointed as `d366066d751c40c070ee1c5fea208d9fa437c357` before this expansion; no push occurred.
+15 November 2026. **A/B, the city-wide C correction, and the subsequently approved NPC stages D1/D2 are implemented. D3/D4 and E–I have not started. No deployment.** See NPC_SYSTEM_IMPLEMENTATION.md and NPC_BEHAVIOR_TEST_REPORT.md for current NPC scope/evidence; CITYWIDE_IMPLEMENTATION_REPORT.md, CITYWIDE_VISUAL_REVIEW.md and BILLBOARD_GUIDE.md record the retained eight-store city. Phase 12 supersedes earlier daylight art constraints while preserving city-as-homepage, accessibility, content accuracy and engineering contracts. Complete C was checkpointed locally at `f6b9b4b` before NPC work; the earlier HQ-only checkpoint remains `d366066d751c40c070ee1c5fea208d9fa437c357`. No push occurred.
 
 ## A — audited foundation and recovery
 

@@ -1,0 +1,1964 @@
+{
+  "stage": "D2",
+  "checks": [
+    "16 real people, two loaded models, independent one-skin rigs and valid full-scene routes",
+    "Actual recorded route movement advances all sixteen people with gait animation",
+    "Two-minute actual-browser route observation: no wall/road/entrance intrusion, overlap or teleport",
+    "Occupied path waits and resumes using Walk/Idle, without a fabricated reaction clip",
+    "Store freezes NPC simulation/mixers; return preserves car, camera and all sixteen actor identities",
+    "Hidden-document suspension freezes activity, motion and animation",
+    "Quality density 16/12/8 and reduced-motion population suspension work without creating mixers",
+    "Only two character downloads; all owned palettes, geometry, textures, audio and callbacks release",
+    "Missing character is omitted honestly; remaining people and driving stay functional"
+  ],
+  "errors": [],
+  "warnings": [],
+  "initial": {
+    "city": "ready",
+    "npcs": {
+      "status": "ready",
+      "population": 16,
+      "enabled": 16,
+      "visible": 0,
+      "suspended": false,
+      "reduced": false,
+      "mixers": 16,
+      "clock": 1.8173000000000004,
+      "simulationSteps": 54,
+      "actors": [
+        {
+          "id": "hq-01",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -44,
+            "z": 66
+          },
+          "yaw": -1.5707963267948966,
+          "currentWaypoint": "southwest:0",
+          "destinationWaypoint": "southwest:5",
+          "speed": 0,
+          "activityTimer": 0.6505154639175257,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.2804123711340206,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-01",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 32.5,
+            "z": 66.5
+          },
+          "yaw": -1.5308176396716067,
+          "currentWaypoint": "arrival-promenade:6",
+          "destinationWaypoint": "arrival-promenade:0",
+          "speed": 0,
+          "activityTimer": 0.6711340206185568,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.29690721649484536,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-01",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 94,
+            "z": 30
+          },
+          "yaw": 0,
+          "currentWaypoint": "southeast:5",
+          "destinationWaypoint": "southeast:0",
+          "speed": 0,
+          "activityTimer": 1.434020618556701,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.9072164948453608,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-01",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 94,
+            "z": -21.5
+          },
+          "yaw": 0,
+          "currentWaypoint": "east-forecourt:3",
+          "destinationWaypoint": "east-forecourt:0",
+          "speed": 0,
+          "activityTimer": 2.196907216494845,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.5175257731958762,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-01",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 44,
+            "z": -68.5
+          },
+          "yaw": 1.5707963267948966,
+          "currentWaypoint": "northeast:5",
+          "destinationWaypoint": "northeast:0",
+          "speed": 0,
+          "activityTimer": 0.9597938144329896,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.5278350515463918,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-01",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -32,
+            "z": -68
+          },
+          "yaw": 1.6001996149989017,
+          "currentWaypoint": "north-promenade:3",
+          "destinationWaypoint": "north-promenade:0",
+          "speed": 0,
+          "activityTimer": 1.7226804123711341,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.1381443298969074,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-01",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -94.5,
+            "z": -34.5
+          },
+          "yaw": 3.141592653589793,
+          "currentWaypoint": "northwest:5",
+          "destinationWaypoint": "northwest:0",
+          "speed": 0,
+          "activityTimer": 0.48556701030927835,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.14845360824742268,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-01",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -94.5,
+            "z": 15.5
+          },
+          "yaw": 3.141592653589793,
+          "currentWaypoint": "west-forecourt:3",
+          "destinationWaypoint": "west-forecourt:0",
+          "speed": 0,
+          "activityTimer": 1.2484536082474227,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.7587628865979381,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "hq-02",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -32,
+            "z": 66
+          },
+          "yaw": 1.5707963267948966,
+          "currentWaypoint": "arrival-promenade:0",
+          "destinationWaypoint": "arrival-promenade:6",
+          "speed": 0,
+          "activityTimer": 1.4134020618556702,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.8907216494845361,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-02",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 44.3,
+            "z": 66.5
+          },
+          "yaw": 1.5707963267948966,
+          "currentWaypoint": "southeast:0",
+          "destinationWaypoint": "southeast:5",
+          "speed": 0,
+          "activityTimer": 2.1762886597938143,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.5010309278350515,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-02",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 94,
+            "z": 16.5
+          },
+          "yaw": 3.141592653589793,
+          "currentWaypoint": "east-forecourt:0",
+          "destinationWaypoint": "east-forecourt:3",
+          "speed": 0,
+          "activityTimer": 0.9391752577319588,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.511340206185567,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-02",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 94.5,
+            "z": -34.7
+          },
+          "yaw": 3.141592653589793,
+          "currentWaypoint": "northeast:0",
+          "destinationWaypoint": "northeast:5",
+          "speed": 0,
+          "activityTimer": 1.702061855670103,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.1216494845360825,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-02",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": 32.3,
+            "z": -68.5
+          },
+          "yaw": -1.5707963267948966,
+          "currentWaypoint": "north-promenade:0",
+          "destinationWaypoint": "north-promenade:3",
+          "speed": 0,
+          "activityTimer": 0.46494845360824744,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.13195876288659794,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-02",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -44.5,
+            "z": -68
+          },
+          "yaw": -1.5707963267948966,
+          "currentWaypoint": "northwest:0",
+          "destinationWaypoint": "northwest:5",
+          "speed": 0,
+          "activityTimer": 1.2278350515463918,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.7422680412371134,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-02",
+          "model": "woman",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -94.5,
+            "z": -21.5
+          },
+          "yaw": 0,
+          "currentWaypoint": "west-forecourt:0",
+          "destinationWaypoint": "west-forecourt:3",
+          "speed": 0,
+          "activityTimer": 1.9907216494845361,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.352577319587629,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-02",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -94.5,
+            "z": 30
+          },
+          "yaw": 0,
+          "currentWaypoint": "southwest:5",
+          "destinationWaypoint": "southwest:0",
+          "speed": 0,
+          "activityTimer": 1.9082474226804125,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 1.28659793814433,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 0,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        }
+      ]
+    },
+    "routeIssues": [],
+    "canvases": 1
+  },
+  "recording": {
+    "before": {
+      "status": "ready",
+      "population": 16,
+      "enabled": 16,
+      "visible": 1,
+      "suspended": false,
+      "reduced": false,
+      "mixers": 16,
+      "clock": 9.574499999999981,
+      "simulationSteps": 287,
+      "actors": [
+        {
+          "id": "hq-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -50.22211469962304,
+            "z": 66.17230471475857
+          },
+          "yaw": -1.543111094591021,
+          "currentWaypoint": "southwest:0",
+          "destinationWaypoint": "southwest:5",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": true,
+          "lod": {
+            "tier": "near",
+            "poseHz": 30
+          },
+          "poseUpdates": 33,
+          "animationTime": 0.6253765899729431,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 6.22449999999948,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 26.321462800432798,
+            "z": 66.92543088119844
+          },
+          "yaw": -1.5020485916678015,
+          "currentWaypoint": "arrival-promenade:6",
+          "destinationWaypoint": "arrival-promenade:0",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 17,
+          "animationTime": 0.3805791773572279,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 6.193166666666834,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.14545191976039,
+            "z": 35.656463546257946
+          },
+          "yaw": 0.025708620323353214,
+          "currentWaypoint": "southeast:5",
+          "destinationWaypoint": "southeast:0",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.495831630222028,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.658333333332982,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.11847127615526,
+            "z": -16.399153387753667
+          },
+          "yaw": 0.023221631507962602,
+          "currentWaypoint": "east-forecourt:3",
+          "destinationWaypoint": "east-forecourt:0",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.7024522068826171,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.10222222222226,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 50.54650267038575,
+            "z": -68.66833864009618
+          },
+          "yaw": 1.596504947118113,
+          "currentWaypoint": "northeast:5",
+          "destinationWaypoint": "northeast:0",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.16879288030417655,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 6.548666666667115,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -26.087511819515754,
+            "z": -68.29923451755299
+          },
+          "yaw": 1.621363771625556,
+          "currentWaypoint": "north-promenade:3",
+          "destinationWaypoint": "north-promenade:0",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.4907733615460819,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.920055555555269,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.75584395628877,
+            "z": -41.96211539176631
+          },
+          "yaw": 3.1758649429407084,
+          "currentWaypoint": "northwest:5",
+          "destinationWaypoint": "northwest:0",
+          "speed": 1.1149999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 1.1916480791867112,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 7.466500000000349,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.7143493091158,
+            "z": 9.843559898338661
+          },
+          "yaw": 3.1794692669572577,
+          "currentWaypoint": "west-forecourt:3",
+          "destinationWaypoint": "west-forecourt:0",
+          "speed": 0.9399999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.8418369723772031,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.660500000000067,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "hq-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -26.312211873545174,
+            "z": 65.81385420677104
+          },
+          "yaw": 1.6035119225776808,
+          "currentWaypoint": "arrival-promenade:0",
+          "destinationWaypoint": "arrival-promenade:6",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 21,
+          "animationTime": 1.0793882764147735,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.690833333333295,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 49.40046159098698,
+            "z": 66.3659732720619
+          },
+          "yaw": 1.5970676533844754,
+          "currentWaypoint": "southeast:0",
+          "destinationWaypoint": "southeast:5",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 17,
+          "animationTime": 1.120164181695527,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.1022222222219185,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 93.77560613561613,
+            "z": 9.955178955484204
+          },
+          "yaw": 3.175864942940472,
+          "currentWaypoint": "east-forecourt:0",
+          "destinationWaypoint": "east-forecourt:3",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.2395068331158019,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 6.54866666666661,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.3398165638881,
+            "z": -40.61788805636394
+          },
+          "yaw": 3.1686537152125926,
+          "currentWaypoint": "northeast:0",
+          "destinationWaypoint": "northeast:5",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.2755827383965559,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.9200555555551855,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 24.79871000993967,
+            "z": -68.3111563359152
+          },
+          "yaw": -1.5456268179634591,
+          "currentWaypoint": "north-promenade:0",
+          "destinationWaypoint": "north-promenade:3",
+          "speed": 1.1149999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.693658762886597,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 7.503666666666676,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -50.189810649071376,
+            "z": -67.84827171602451
+          },
+          "yaw": -1.5441359784203303,
+          "currentWaypoint": "northwest:0",
+          "destinationWaypoint": "northwest:5",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.6581346681673488,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.691833333333319,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.37246688643383,
+            "z": -16.36324959245732
+          },
+          "yaw": 0.02482248677664015,
+          "currentWaypoint": "west-forecourt:0",
+          "destinationWaypoint": "west-forecourt:3",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.7774105734481038,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.138333333333457,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.37575726652885,
+            "z": 35.867017969487506
+          },
+          "yaw": 0.021173305960376178,
+          "currentWaypoint": "southwest:5",
+          "destinationWaypoint": "southwest:0",
+          "speed": 1.115,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.6420311920048039,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 5.868333333333221,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        }
+      ]
+    },
+    "after": {
+      "status": "ready",
+      "population": 16,
+      "enabled": 16,
+      "visible": 0,
+      "suspended": false,
+      "reduced": false,
+      "mixers": 16,
+      "clock": 16.0873,
+      "simulationSteps": 482,
+      "actors": [
+        {
+          "id": "hq-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -56.32977327697006,
+            "z": 66.34143987536213
+          },
+          "yaw": -1.543111094590864,
+          "currentWaypoint": "southwest:0",
+          "destinationWaypoint": "southwest:5",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 183,
+          "animationTime": 1.2834994610666657,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 12.33449999999898,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 20.22589581165123,
+            "z": 67.3451487450992
+          },
+          "yaw": -1.502048591667812,
+          "currentWaypoint": "arrival-promenade:6",
+          "destinationWaypoint": "arrival-promenade:0",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 17,
+          "animationTime": 0.3805791773572279,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 12.303166666666879,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.30836235419109,
+            "z": 41.99186932965855
+          },
+          "yaw": 0.025708620323350192,
+          "currentWaypoint": "southeast:5",
+          "destinationWaypoint": "southeast:0",
+          "speed": 0.9749999999999999,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.495831630222028,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.995833333332413,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.27090758607757,
+            "z": -9.835923377201073
+          },
+          "yaw": 0.02322163150803723,
+          "currentWaypoint": "east-forecourt:3",
+          "destinationWaypoint": "east-forecourt:0",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.7024522068826171,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.667222222222318,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 57.33675809977527,
+            "z": -68.84294520828001
+          },
+          "yaw": 1.596504947118077,
+          "currentWaypoint": "northeast:5",
+          "destinationWaypoint": "northeast:0",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.16879288030417655,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 13.341166666667625,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -19.076485210475056,
+            "z": -68.65406671355345
+          },
+          "yaw": 1.6213637716255445,
+          "currentWaypoint": "north-promenade:3",
+          "destinationWaypoint": "north-promenade:0",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.4907733615460819,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 12.940055555554842,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -93.4565567506522,
+            "z": -48.9350742775537
+          },
+          "yaw": 2.8117888212211652,
+          "currentWaypoint": "northwest:4",
+          "destinationWaypoint": "northwest:0",
+          "speed": 1.115,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 1.1916480791867112,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 14.672046139749986,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.85346789446399,
+            "z": 3.767522344142578
+          },
+          "yaw": 3.14219930241075,
+          "currentWaypoint": "west-forecourt:2",
+          "destinationWaypoint": "west-forecourt:0",
+          "speed": 0.9399999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.8418369723772031,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.739144907398359,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "hq-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -20.552865043416908,
+            "z": 66.50745359838905
+          },
+          "yaw": 0.49452636087784824,
+          "currentWaypoint": "arrival-promenade:1",
+          "destinationWaypoint": "arrival-promenade:6",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 21,
+          "animationTime": 1.0793882764147735,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.927658070611255,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 55.963196196898636,
+            "z": 66.19352185176038
+          },
+          "yaw": 1.5970676533844759,
+          "currentWaypoint": "southeast:0",
+          "destinationWaypoint": "southeast:5",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 17,
+          "animationTime": 1.120164181695527,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.667222222221552,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 93.64593692447254,
+            "z": 3.1997213440324654
+          },
+          "yaw": 3.142237990924083,
+          "currentWaypoint": "east-forecourt:1",
+          "destinationWaypoint": "east-forecourt:3",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.2395068331158019,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 13.306313640911663,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.14987109615467,
+            "z": -47.63531783650998
+          },
+          "yaw": 3.1686537152127237,
+          "currentWaypoint": "northeast:0",
+          "destinationWaypoint": "northeast:5",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.2755827383965559,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 12.940055555554759,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 17.590471944138635,
+            "z": -68.14548977523876
+          },
+          "yaw": -1.5706278795506763,
+          "currentWaypoint": "north-promenade:1",
+          "destinationWaypoint": "north-promenade:3",
+          "speed": 1.1149999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.693658762886597,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 14.71398838503529,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -56.29763936257774,
+            "z": -67.68539628366429
+          },
+          "yaw": -1.5441359784204736,
+          "currentWaypoint": "northwest:0",
+          "destinationWaypoint": "northwest:5",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.6581346681673488,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.801833333333231,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.21517053082665,
+            "z": -10.027701936057667
+          },
+          "yaw": 0.024822486776725414,
+          "currentWaypoint": "west-forecourt:0",
+          "destinationWaypoint": "west-forecourt:3",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.7774105734481038,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 11.475833333333256,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.2223151970879,
+            "z": 43.1128934708554
+          },
+          "yaw": 0.021173305960374648,
+          "currentWaypoint": "southwest:5",
+          "destinationWaypoint": "southwest:0",
+          "speed": 1.115,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.6420311920048039,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 0,
+          "travelled": 13.115833333333073,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        }
+      ]
+    }
+  },
+  "observation": {
+    "durationMs": 120006.29999999888,
+    "samples": 15374,
+    "minSeparation": 0.7223879762069522,
+    "maxObservedStep": 0.07433333333334385,
+    "issues": [],
+    "npcs": {
+      "status": "ready",
+      "population": 16,
+      "enabled": 16,
+      "visible": 1,
+      "suspended": false,
+      "reduced": false,
+      "mixers": 16,
+      "clock": 136.24319999999977,
+      "simulationSteps": 4087,
+      "actors": [
+        {
+          "id": "hq-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -70.32914025147372,
+            "z": 62.48541022339547
+          },
+          "yaw": -5.083897418593253,
+          "currentWaypoint": "southwest:3",
+          "destinationWaypoint": "southwest:0",
+          "speed": 0.9399999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 183,
+          "animationTime": 1.1521570879334462,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 120.27879091382498,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -12.475762782991229,
+            "z": 81.89993545206099
+          },
+          "yaw": -4.703260928763636,
+          "currentWaypoint": "arrival-promenade:3",
+          "destinationWaypoint": "arrival-promenade:6",
+          "speed": 0.9399999999999998,
+          "activityTimer": 0,
+          "visible": true,
+          "lod": {
+            "tier": "far",
+            "poseHz": 8
+          },
+          "poseUpdates": 198,
+          "animationTime": 1.0370777253163619,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 118.62268358394373,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 90.22753432963609,
+            "z": 53.439577126038564
+          },
+          "yaw": -3.486370596578388,
+          "currentWaypoint": "southeast:3",
+          "destinationWaypoint": "southeast:5",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.12900148562189884,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 122.80102405522685,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 93.83985945042612,
+            "z": 9.24529167047665
+          },
+          "yaw": -9.36327120607565,
+          "currentWaypoint": "east-forecourt:0",
+          "destinationWaypoint": "east-forecourt:3",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 1.064381687620937,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 3,
+          "travelled": 120.01242336568801,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-01",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 55.05556228121559,
+            "z": -68.12824508720385
+          },
+          "yaw": -1.571859584191258,
+          "currentWaypoint": "northeast:4",
+          "destinationWaypoint": "northeast:5",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.23649985124736617,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 132.87616709033807,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -25.74026191640374,
+            "z": -68.13605291244465
+          },
+          "yaw": -4.645034061382875,
+          "currentWaypoint": "north-promenade:3",
+          "destinationWaypoint": "north-promenade:0",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.7166537460539217,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 2,
+          "travelled": 134.0361014663922,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-01",
+          "model": "man",
+          "state": "IDLE",
+          "clip": "Idle_Neutral",
+          "position": {
+            "x": -94.1392430399506,
+            "z": -34.73843166579125
+          },
+          "yaw": -0.0031747356365733445,
+          "currentWaypoint": "northwest:5",
+          "destinationWaypoint": "northwest:0",
+          "speed": 0,
+          "activityTimer": 2.6547855670103147,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 20,
+          "animationTime": 0.35853809968770634,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 2,
+          "travelled": 140.9906717920894,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-01",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.7419397399355,
+            "z": -20.467517652082424
+          },
+          "yaw": -6.238519363316803,
+          "currentWaypoint": "west-forecourt:0",
+          "destinationWaypoint": "west-forecourt:3",
+          "speed": 0.94,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 22,
+          "animationTime": 0.12176665182450108,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 3,
+          "travelled": 110.79042651156843,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "hq-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 10.185153121532299,
+            "z": 82.14451177271636
+          },
+          "yaw": -1.5625671076656227,
+          "currentWaypoint": "arrival-promenade:4",
+          "destinationWaypoint": "arrival-promenade:0",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 102,
+          "animationTime": 0.4685180719894362,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 121.13518294503999,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "registration-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 62.46152230101366,
+            "z": 65.87754422600094
+          },
+          "yaw": -1.3521738635438207,
+          "currentWaypoint": "southeast:2",
+          "destinationWaypoint": "southeast:0",
+          "speed": 1.01,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 17,
+          "animationTime": 1.2289082663287658,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 128.54518290228108,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "events-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.22227025921005,
+            "z": -9.298727984092872
+          },
+          "yaw": -6.241457164667676,
+          "currentWaypoint": "east-forecourt:3",
+          "destinationWaypoint": "east-forecourt:0",
+          "speed": 1.045,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.5947372962505284,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 3,
+          "travelled": 124.98308491196828,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "arcade-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 94.81463680776417,
+            "z": -39.9399777914511
+          },
+          "yaw": 0.008656918183482581,
+          "currentWaypoint": "northeast:1",
+          "destinationWaypoint": "northeast:0",
+          "speed": 1.08,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.003951420275868145,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 138.69527766167883,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "schedule-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": 23.041937139471933,
+            "z": -68.36857107578274
+          },
+          "yaw": -7.8086786724047474,
+          "currentWaypoint": "north-promenade:0",
+          "destinationWaypoint": "north-promenade:3",
+          "speed": 1.115,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.9000789129222113,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 2,
+          "travelled": 137.04042625085603,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "campus-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -66.67266161809495,
+            "z": -66.87297523316902
+          },
+          "yaw": -4.54198704499494,
+          "currentWaypoint": "northwest:2",
+          "destinationWaypoint": "northwest:0",
+          "speed": 0.9399999999999998,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.3258067701514591,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 118.93172988291451,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "media-02",
+          "model": "woman",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.49133514091268,
+            "z": 11.413570910889558
+          },
+          "yaw": -9.356782817511446,
+          "currentWaypoint": "west-forecourt:3",
+          "destinationWaypoint": "west-forecourt:0",
+          "speed": 0.975,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 0,
+          "animationTime": 0.5621118457505645,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 3,
+          "travelled": 113.85194227250159,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        },
+        {
+          "id": "tsdc-02",
+          "model": "man",
+          "state": "WALK",
+          "clip": "Walk",
+          "position": {
+            "x": -94.82581385840673,
+            "z": 34.492471629077045
+          },
+          "yaw": -3.1339831493861308,
+          "currentWaypoint": "southwest:4",
+          "destinationWaypoint": "southwest:5",
+          "speed": 1.115,
+          "activityTimer": 0,
+          "visible": false,
+          "lod": {
+            "tier": "culled",
+            "poseHz": 0
+          },
+          "poseUpdates": 596,
+          "animationTime": 1.0083440384657618,
+          "skinCount": 1,
+          "joints": 62,
+          "enabled": true,
+          "arrivals": 1,
+          "travelled": 142.4987765232845,
+          "blockedReason": null,
+          "blockedSeconds": 0
+        }
+      ]
+    }
+  },
+  "modelRequests": [
+    "http://127.0.0.1:8000/assets/models/npcs/man-punk.glb",
+    "http://127.0.0.1:8000/assets/models/npcs/woman-punk.glb"
+  ],
+  "cleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "fallback": {
+    "status": "partial",
+    "people": 8,
+    "requests": 1,
+    "unexpectedErrors": [],
+    "cleanup": {
+      "running": false,
+      "pending": 0,
+      "canvases": 0,
+      "geometries": 0,
+      "textures": 0,
+      "audioNodes": 0
+    }
+  }
+}
