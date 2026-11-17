@@ -38,7 +38,7 @@ test('automatic braking cannot engage reverse', () => { const car = make(); run(
 test('steering is speed-dependent and reverse changes yaw in the opposite direction', () => {
   const unlimited = { nodes: [], contains: () => true }, a = make(unlimited), b = make(unlimited);
   a.state.speed = 2; b.state.speed = 9; run(a, { ...coast, steer: 1 }, .3); run(b, { ...coast, steer: 1 }, .3); assert.ok(a.state.steer > b.state.steer); assert.ok(a.state.yaw > 0);
-  const reverse = make(unlimited); reverse.state.speed = -2; run(reverse, { ...coast, steer: 1 }, .3); assert.ok(reverse.state.yaw < 0);
+  const reverse = make(unlimited); reverse.state.speed = -2; run(reverse, { ...coast, steer: 1 }, .3); assert.ok(reverse.state.yaw < CITY.spawn.yaw);
 });
 test('road-edge collision prevents leaving asphalt and permits backing away', () => {
   const car = make(); at(car, 0, 0, Math.PI / 2); run(car, { ...go, steer: 1 }, 4); assert.ok(car.collision.valid(car.state.x, car.state.z, car.state.yaw)); const hit = { ...car.state }; assert.equal(car.state.speed, 0); run(car, brake, .8); assert.ok(distance(hit, car.state) > .1);

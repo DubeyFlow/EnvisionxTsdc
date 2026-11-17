@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {RoadNetwork} from '../src/city/RoadNetwork.js';
 import {CollisionWorld} from '../src/city/CollisionWorld.js';
 import {CarController} from '../src/city/CarController.js';
+import {CROSS_STREETS} from '../src/city/neon/DenseLayout.js';
+import {RoadSurfaceQuery} from '../src/city/RoadSurfaceQuery.js';
 import {CITY} from '../src/city/config.js';
 import {VEHICLE,toKmh,steeringLimit} from '../src/city/VehicleTuning.js';
-test('junction coverage uses the connected surface union, including the reproduced stuck pose',()=>{
-  const roads=new RoadNetwork(),world=new CollisionWorld(roads),car=new CarController(world);assert.equal(world.valid(-4,51.25,0),true);Object.assign(car.state,{x:-4,z:51.25,yaw:0});for(let i=0;i<60;i++)car.update(CITY.step,{throttle:1,steer:0,brake:0});assert.ok(car.state.z<50);assert.equal(car.blocked,false);
+test('junction coverage uses the connected surface union, with the current source junction plus the legacy capsule-union regression',()=>{
+  const roads=new RoadNetwork(),world=new CollisionWorld(roads),car=new CarController(world);assert.equal(world.valid(CROSS_STREETS[0],4,0),true);Object.assign(car.state,{x:CROSS_STREETS[0],z:4,yaw:0});for(let i=0;i<60;i++)car.update(CITY.step,{throttle:1,steer:0,brake:0});assert.ok(car.state.z<4);assert.equal(car.blocked,false);
   // A tyre circle spanning a perpendicular junction fits the union, not either strip.
-  const cross=new RoadNetwork();cross.paths=[];cross.addPath([{x:-10,z:0},{x:10,z:0}],2);cross.addPath([{x:0,z:-10},{x:0,z:10}],2);assert.equal(cross.contains(1.5,1.5,.6),true);assert.equal(cross.contains(2.5,2.5,.6),false);
+  const cross=new RoadNetwork();cross.paths=[];cross.addPath([{x:-10,z:0},{x:10,z:0}],2);cross.addPath([{x:0,z:-10},{x:0,z:10}],2);const surface=new RoadSurfaceQuery(cross.paths);assert.equal(surface.contains(1.5,1.5,.6),true);assert.equal(surface.contains(2.5,2.5,.6),false);
 });
 test('circle/AABB corners use radial separation instead of an invisible expanded square',()=>{
   const c=new CollisionWorld({contains:()=>true});c.addBox(0,0,2,2);assert.equal(c.valid(1.8,3.15,0),true);assert.equal(c.valid(0,0,0),false);

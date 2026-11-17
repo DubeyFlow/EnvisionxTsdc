@@ -39,7 +39,7 @@ export class CityIntroTour {
   }
   sample(time) {
     const c=this.car;
-    if(time<1.8)return {position:{x:18,y:28,z:95},target:{x:0,y:1,z:38},fov:50};
+    if(time<1.8)return {position:{x:c.x-12,y:23,z:18},target:{x:c.x+35,y:14,z:0},fov:50};
     if(time<2.8)return this.storefront('events',(time-1.8));
     if(time<3.5)return this.storefront('hq',(time-2.8)/.7);
     if(time<6.6){const t=ease((time-3.5)/3.1),position=this.point(t),ahead=this.point(Math.min(1,t+.14));

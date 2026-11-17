@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "Actual UI replay and skip preserve vehicle state and hand back control",
+    "Full rendered introduction enters chase camera without another city load",
+    "Delayed district keeps driving suspended after Skip, allows Quick Browse, then unlocks the same session",
+    "Missing district loads once, disposes graphics and keeps Quick Browse/campus accessible without old models"
+  ],
+  "errors": [],
+  "normalCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "delayedCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "missing": {
+    "failedRequests": 1,
+    "uncaught": []
+  },
+  "missingCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  }
+}

@@ -1,23 +1,21 @@
 import {DESTINATIONS} from '../config.js';
-import {HQ_PROPS} from '../neon/district-config.js';
+import {DenseGroundQuery} from '../neon/DenseGroundQuery.js';
 import {PEDESTRIAN_ROUTES} from './PedestrianData.js';
 
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function segmentDistanceSquared(p,a,b){const dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));return(p.x-a.x-dx*t)**2+(p.z-a.z-dz*t)**2;}
 function insideExpandedBox(p,box,radius){const dx=Math.max(0,Math.abs(p.x-box.x)-box.width/2),dz=Math.max(0,Math.abs(p.z-box.z)-box.depth/2);return dx*dx+dz*dz<radius*radius;}
-function compact(points){const result=[];for(const p of points){while(result.length>=2){const a=result.at(-2),b=result.at(-1);if(Math.abs((b.x-a.x)*(p.z-b.z)-(b.z-a.z)*(p.x-b.x))>.00001)break;result.pop();}result.push(p);}return result;}
 
 import { VEHICLE_FOOTPRINT } from '../VehicleFootprint.js';
 export class PedestrianNetwork {
   constructor(roads,collision){
-    this.roads=roads;this.nodes=new Map();this.edges=[];this.roadSegments=[];this.boxes=[...collision.boxes,...HQ_PROPS.map(p=>({x:p.x,z:p.z,width:p.width,depth:p.depth}))];this.entrances=DESTINATIONS.map(d=>({a:d.bay,b:d.entrance,width:1.7}));this.radius=.32;this.roadClearance=.65;
-    for(const path of roads.paths){const points=compact(path.points);for(let i=1;i<points.length;i++)this.roadSegments.push({a:points[i-1],b:points[i],width:path.halfWidth});}
-    for(const route of PEDESTRIAN_ROUTES){route.points.forEach(([x,z],i)=>this.nodes.set(`${route.id}:${i}`,{id:`${route.id}:${i}`,x,z,y:.145,route:route.id,store:i===0?route.stores[0]:i===route.points.length-1?route.stores[1]:null,links:[]}));for(let i=1;i<route.points.length;i++){const a=this.nodes.get(`${route.id}:${i-1}`),b=this.nodes.get(`${route.id}:${i}`);a.links.push(b.id);b.links.push(a.id);this.edges.push({a,b,width:1.8,route:route.id});}}
+    this.roads=roads;this.nodes=new Map();this.edges=[];this.boxes=[...collision.boxes];this.pavement=new DenseGroundQuery('pavement');this.entrances=DESTINATIONS.map(d=>({a:d.bay,b:d.entrance,width:1.7}));this.radius=.32;
+    for(const route of PEDESTRIAN_ROUTES){route.points.forEach(([x,z],i)=>this.nodes.set(`${route.id}:${i}`,{id:`${route.id}:${i}`,x,z,y:.08,route:route.id,store:i===0?route.stores[0]:i===route.points.length-1?route.stores[1]:null,links:[]}));for(let i=1;i<route.points.length;i++){const a=this.nodes.get(`${route.id}:${i-1}`),b=this.nodes.get(`${route.id}:${i}`);a.links.push(b.id);b.links.push(a.id);this.edges.push({a,b,width:1.8,route:route.id});}}
   }
   addObstacles(boxes){this.boxes.push(...boxes);}
   staticClear(p,radius=this.radius){
     for(const box of this.boxes)if(insideExpandedBox(p,box,radius+.08))return false;
-    for(const s of this.roadSegments)if(segmentDistanceSquared(p,s.a,s.b)<(s.width+radius+this.roadClearance)**2)return false;
+    if(!this.pavement.contains(p.x,p.z,radius+.05))return false;
     for(const e of this.entrances)if(segmentDistanceSquared(p,e.a,e.b)<(e.width+radius)**2)return false;
     return true;
   }

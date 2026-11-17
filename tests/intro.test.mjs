@@ -31,7 +31,7 @@ test('full intro uses the actual app frame loop, freezes the vehicle, hands off 
   try{assert.equal(h.app.flow.state,STATES.INTRO);assert.equal(e.frames.size,1);assert.equal(h.app.scene.enhancements,0);e.click('#intro-play');
     const start=performance.now();for(let i=1;i<1000&&h.intro.state==='playing';i++){e.tick(start+i*1000/60);assert.equal(e.frames.size,1);assert.deepEqual(h.app.car.state,initial);}
     assert.equal(h.intro.state,'complete');assert.ok(h.app.flow.canDrive);assert.equal(h.app.scene.rig.firstPerson,false);assert.equal(h.app.scene.rig.scripted,null);
-    assert.ok(Math.abs(h.app.scene.camera.position.z-(CITY.spawn.z+7.2))<1e-8);assert.equal(document.querySelector('#driving-tutorial').hidden,false);assert.equal(h.app.scene.enhancements,1);
+    assert.ok(Math.abs(h.app.scene.camera.position.z-(CITY.spawn.z+Math.cos(CITY.spawn.yaw)*7.2))<1e-8);assert.equal(document.querySelector('#driving-tutorial').hidden,false);assert.equal(h.app.scene.enhancements,1);
     e.click('#tutorial-dismiss');assert.equal(document.querySelector('#driving-tutorial').hidden,true);
   }finally{h.dispose();assert.equal(e.frames.size,0);e.close();}
 });
@@ -39,7 +39,7 @@ test('skipping at every shot boundary restores controls immediately and preserve
   for(const time of[0,1.2,1.9,2.9,3.6,6.7,8.4]){const e=env(),h=appHarness(e);try{const pose={...h.app.car.state};e.click('#intro-play');for(let i=0;i<time*60;i++)h.intro.update(1/60);e.click('#intro-skip');assert.ok(h.app.flow.canDrive);assert.deepEqual(h.app.car.state,pose);assert.equal(h.app.scene.rig.scripted,null);assert.ok(document.querySelector('#city-intro').hidden);}finally{h.dispose();e.close();}}
 });
 test('reduced motion presents the identity and enters directly without a moving camera sequence',()=>{
-  const e=env({reduced:true}),h=appHarness(e,{reduced:true});try{e.click('#intro-play');assert.equal(h.intro.state,'complete');assert.equal(h.intro.elapsed,0);assert.ok(h.app.flow.canDrive);assert.equal(h.app.scene.camera.position.z,CITY.spawn.z+7.2);}finally{h.dispose();e.close();}
+  const e=env({reduced:true}),h=appHarness(e,{reduced:true});try{e.click('#intro-play');assert.equal(h.intro.state,'complete');assert.equal(h.intro.elapsed,0);assert.ok(h.app.flow.canDrive);assert.equal(h.app.scene.camera.position.z,CITY.spawn.z+Math.cos(CITY.spawn.yaw)*7.2);}finally{h.dispose();e.close();}
 });
 
 test('utility dialogs stop the city loop; selecting content, returning and replaying resume exactly one loop',async()=>{

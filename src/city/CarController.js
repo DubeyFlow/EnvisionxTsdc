@@ -23,7 +23,7 @@ export class CarController {
     s.braking = !!input.brake && s.speed > .05 || !!input.throttle && s.speed < -.05;
     if (input.throttle && !input.brake) {
       this.reverseHold = 0;
-      s.brakePressure=0;s.speed=s.speed<0?approach(s.speed,0,dt*brakeDeceleration(s.speed,profile)):s.speed+engineAcceleration(s.speed,profile)*input.throttle*dt;
+      s.brakePressure=0;s.speed=s.speed<0?approach(s.speed,0,dt*brakeDeceleration(s.speed,profile)*input.throttle):s.speed+engineAcceleration(s.speed,profile)*input.throttle*dt;
     } else if (input.brake) {
       s.brakePressure=automatic?input.brake:(s.brakePressure||0)+(input.brake-(s.brakePressure||0))*(1-Math.exp(-dt*V.brakeResponse));
       if(s.speed>0){s.speed=approach(s.speed,0,brakeDeceleration(s.speed,profile)*s.brakePressure*dt);this.reverseHold=0;}

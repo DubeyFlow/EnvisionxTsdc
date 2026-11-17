@@ -13,12 +13,12 @@ export class CityHUD {
     const actual=toKmh(Math.abs(car.speed));this.displaySpeed=actual<.18?0:(this.displaySpeed??actual)+(actual-(this.displaySpeed??actual))*(1-Math.exp(-elapsed*16));this.speed.textContent=String(Math.round(this.displaySpeed));
     this.mode.textContent = auto.active ? `AUTO DRIVE / ${auto.destination.title.toUpperCase()}` : active ? 'FREE DRIVE' : 'PARKED / READY';
     this.routeStatus.hidden = !auto.active && !(auto.status === 'arrived' && nearby);
-    this.routeStatus.textContent = auto.active ? `${auto.status === 'parking' ? 'Parking' : auto.status === 'recalculated' ? 'Route recalculated' : 'Following route'} · ${Math.ceil(auto.remaining)} m to bay` : 'Parked · Press E or tap Enter Store';
+    this.routeStatus.textContent = auto.active ? `${auto.reverse?'Reversing carefully':auto.status === 'parking' ? 'Parking' : auto.status === 'recalculated' ? 'Route recalculated' : 'Following route'} · ${Math.ceil(auto.remaining)} m to bay` : 'Parked · Press E or tap Enter Store';
     this.cancel.hidden = !auto.active;
     const c = this.ctx, w = this.canvas.width, h = this.canvas.height, s = .92;
     c.clearRect(0, 0, w, h); c.fillStyle = '#F2EBDD'; c.fillRect(0, 0, w, h);
     const point = p => [w / 2 + p.x * s, h / 2 + p.z * s];
-    c.fillStyle = '#c5d0bc'; c.fillRect(w / 2 - 50, h / 2 - 35, 100, 70);
+    c.fillStyle = '#d1d5c8';for(const t of this.roads.surface().triangles){c.beginPath();t.forEach((p,i)=>i?c.lineTo(...point(p)):c.moveTo(...point(p)));c.closePath();c.fill();}
     c.lineCap = 'round';
     for (const path of this.roads.paths) { c.strokeStyle = '#666d66'; c.lineWidth = path.halfWidth * 2 * s; c.beginPath(); path.points.forEach((p, i) => i ? c.lineTo(...point(p)) : c.moveTo(...point(p))); c.stroke(); }
     if (auto.active) { c.beginPath(); auto.path.slice(Math.max(0, auto.index - 1)).forEach((p, i) => i ? c.lineTo(...point(p)) : c.moveTo(...point(p)));c.strokeStyle='#F2EBDD';c.lineWidth=5;c.stroke();c.strokeStyle = '#E83F36'; c.lineWidth = 2.5;c.stroke(); }

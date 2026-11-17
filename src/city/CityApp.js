@@ -22,6 +22,13 @@ export class CityApp {
       this.roads = new RoadNetwork(); this.collision = new CollisionWorld(this.roads);
       this.car = new CarController(this.collision); this.auto = new AutoNavigator(this.roads, this.collision); this.hud = new CityHUD(this.roads);
       this.scene = new CityScene(document.querySelector('#city'), this.roads, this.collision, () => this.fail('Graphics context lost. Quick Browse remains available; reload to restore graphics.'), { onProgress: text => this.intro?.stage(text) });
+      this.scene.cityPromise?.then(()=>{
+        if(this.disposed||this.suspended||this.scene.disposed)return;
+        if(this.scene.cityStatus==='asset-unavailable'){this.fail('The city asset could not load. Quick Browse remains available; reload to retry.');return;}
+        document.querySelector('#loading-notice').hidden=true;
+        for(const id of['camera','reset'])document.getElementById(id).disabled=false;
+        document.querySelectorAll('[data-auto]').forEach(b=>b.disabled=false);
+      });
       this.scene.setQuality?.(this.performance.snapshot());this.scene.render(this.car.pose(1), 0, false);
       this.flow = new StoreFlow({
         reduced: reducedMotion(),
@@ -41,7 +48,7 @@ export class CityApp {
         onState: state => { document.body.dataset.appState = state; },
       });
       this.unsubscribeAudio=intro?.audio?.subscribe?.(()=>{if(this.suspended)this.audio.stop();else if(!this.disposed)this.audio.update(this.car.state,{state:this.flow.state,paused:destinations.paused});});
-      this.input = new InputManager({ enabled: () => this.flow.canDrive && !destinations.paused && destinations.page.hidden && !this.suspended, onAction: key => this.action(key) });
+      this.input = new InputManager({ enabled: () => this.scene.cityStatus==='ready' && this.flow.canDrive && !destinations.paused && destinations.page.hidden && !this.suspended, onAction: key => this.action(key) });
       destinations.attach({ enter: (id, direct) => this.enterStore(id, direct), exit: () => this.flow.exit(), auto: id => this.driveTo(id),pause:()=>{this.pause();this.pauseLoop();},resume:()=>this.startLoop() });
       document.querySelector('#camera').addEventListener('click', () => this.action('c'), { signal });
       document.querySelector('#reset').addEventListener('click', () => this.action('r'), { signal });
@@ -52,10 +59,10 @@ export class CityApp {
       window.addEventListener('pagehide', e => { if (e.persisted) this.pauseLoop(); else this.dispose(); }, { signal });
       window.addEventListener('blur', () => { this.audio.suspend(true);this.intro?.suspend(true); if (this.flow.canDrive) this.pause();this.pauseLoop(); }, { signal });
       window.addEventListener('focus', () => { this.audio.suspend(document.hidden);this.intro?.suspend(document.hidden); this.startLoop(); }, { signal });
-      for (const id of ['camera', 'reset']) document.getElementById(id).disabled = false;
-      document.querySelectorAll('[data-auto]').forEach(b => b.disabled = false);
-      document.querySelector('#load-status').textContent = 'Drive with WASD / arrows. Stop in a marked bay, then press E to enter.';
-      document.querySelector('#loading-notice').hidden = true;
+      for (const id of ['camera', 'reset']) document.getElementById(id).disabled = this.scene.cityStatus!=='ready';
+      document.querySelectorAll('[data-auto]').forEach(b => b.disabled = this.scene.cityStatus!=='ready');
+      document.querySelector('#load-status').textContent = 'Loading the district architecture. Quick Browse is available while it loads.';
+      document.querySelector('#loading-notice').hidden = this.scene.cityStatus==='ready';
       if (this.intro) this.intro.attach({
         onBegin: () => this.beginIntro(), onFrame: time => { if (this.tour) this.scene.rig.scripted = this.tour.sample(time); },
         onFinish: () => this.finishIntro(), onNavigator: () => destinations.show('navigator'),
@@ -90,7 +97,7 @@ export class CityApp {
     const accepted = this.flow.enter(id, this.car.state, { direct }); if (accepted){this.intro?.hideTutorial();this.startLoop();} return accepted;
   }
   driveTo(id) {
-    if (!this.flow.canDrive || this.suspended) return;
+    if (!this.flow.canDrive || this.suspended || this.scene.cityStatus!=='ready') return;
     const target = getStore(id); if (!target?.inWorld) return;
     this.pause(); this.destinations.closeAll();
     this.intro?.hideTutorial();
@@ -127,7 +134,7 @@ export class CityApp {
     const dt = Math.min((now - this.last) / 1000, .08); this.last = now;
     this.performance.frame(now,this.flow.canDrive&&!this.destinations.paused);
     this.intro?.update(dt);
-    if (this.flow.canDrive && !this.destinations.paused) {
+    if (this.scene.cityStatus==='ready' && this.flow.canDrive && !this.destinations.paused) {
       this.accumulator += dt;
       const controls = this.input.read();
       if (this.auto.manualOverride(controls)) { this.flow.auto(false); this.message('Free Drive. You have the wheel.'); }

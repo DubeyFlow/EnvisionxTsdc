@@ -9,12 +9,14 @@ export class CollisionDebug {
     const circle=(x,z,r,y=.2)=>{const p=[];for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24;p.push(x+Math.cos(a)*r,y,z+Math.sin(a)*r,x+Math.cos(b)*r,y,z+Math.sin(b)*r);}return p;};
     this.vehicle=new THREE.Group();this.root.add(this.vehicle);for(const o of F.offsets)lines(circle(0,-o,F.radius),'vehicle',this.vehicle);
     this.obstacles=new THREE.Group();this.root.add(this.obstacles);this.syncBoxes();
-    const road=[],walk=[];for(const s of roads.surface().segments){const len=Math.sqrt(s.length2),nx=-s.dz/len,nz=s.dx/len,steps=Math.ceil(len/.3);
+    const road=[],walk=[];for(const s of roads.surface().segments||[]){const len=Math.sqrt(s.length2),nx=-s.dz/len,nz=s.dx/len,steps=Math.ceil(len/.3);
       for(const side of[-1,1])for(let i=0;i<steps;i++){const t=(i+.5)/steps,x=s.a.x+s.dx*t+nx*s.width*side,z=s.a.z+s.dz*t+nz*s.width*side;if(roads.contains(x+nx*.025*side,z+nz*.025*side))continue;
         const line=[s.a.x+s.dx*i/steps+nx*s.width*side,.12,s.a.z+s.dz*i/steps+nz*s.width*side,s.a.x+s.dx*(i+1)/steps+nx*s.width*side,.12,s.a.z+s.dz*(i+1)/steps+nz*s.width*side];road.push(...line);if(s.kind!=='bay')walk.push(...line.map((n,j)=>j%3===1?.23:n+(j%3===0?nx:nz)*3*side));
       }
       for(const p of[s.a,s.b])for(let i=0;i<48;i++){const a=i*Math.PI/24,b=(i+1)*Math.PI/24,m=(a+b)/2;if(roads.contains(p.x+Math.cos(m)*(s.width+.025),p.z+Math.sin(m)*(s.width+.025)))continue;road.push(p.x+Math.cos(a)*s.width,.12,p.z+Math.sin(a)*s.width,p.x+Math.cos(b)*s.width,.12,p.z+Math.sin(b)*s.width);}
-    }lines(road,'road');lines(walk,'sidewalk');
+    }
+    if(roads.surface().triangles){for(const t of roads.surface().triangles)for(let i=0;i<3;i++){const a=t[i],b=t[(i+1)%3],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz);if(!len)continue;const x=(a.x+b.x)/2,z=(a.z+b.z)/2,nx=-dz/len*.025,nz=dx/len*.025;if(roads.contains(x+nx,z+nz)&&roads.contains(x-nx,z-nz))continue;road.push(a.x,.12,a.z,b.x,.12,b.z);}}
+    lines(road,'road');lines(walk,'sidewalk');
     this.npcCircles=[];for(let i=0;i<16;i++){const o=lines(circle(0,0,.32,.2),'npc');this.npcCircles.push(o);}
     for(const path of roads.paths.filter(p=>p.kind==='bay')){const p=[];for(let i=1;i<path.points.length;i++)p.push(path.points[i-1].x,.25,path.points[i-1].z,path.points[i].x,.25,path.points[i].z);lines(p,'parking');}
     const panel=this.panel=document.createElement('aside');panel.id='collision-debug';panel.style.cssText='position:fixed;top:90px;left:16px;max-width:300px;padding:12px;background:#101820;color:white;font:12px/1.6 monospace;z-index:80';panel.innerHTML='<button type="button" aria-pressed="true">Collision helpers · F8</button><p>Green: car · Red: buildings<br>Orange: solid props · Blue: road limits<br>Yellow: sidewalk guide · Purple: NPCs<br>White: parking graph</p><p>Sidewalks use the blue road limit; yellow is a guide. NPC zones yield to cars, never block them.</p><output></output>';document.body.append(panel);this.output=panel.querySelector('output');panel.querySelector('button').style.color='#242729';

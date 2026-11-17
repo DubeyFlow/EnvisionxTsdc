@@ -1,6 +1,8 @@
 # New city asset audit — inspection and isolated preview only
 
-**16 November 2026. No production city replacement or deployment.**
+**Historical inspection record — 16 November 2026, before integration approval.**
+
+**Current implementation:** the subsequently approved dense city correction replaces the complete live environment and all eight store buildings at ×8. See [NEW_CITY_INTEGRATION_REPORT.md](NEW_CITY_INTEGRATION_REPORT.md) and [CITY_REPLACEMENT_REGRESSION_TEST.md](CITY_REPLACEMENT_REGRESSION_TEST.md). The source counts and licence evidence below remain the original audit; its provisional ×10 comparison is not the production layout. Nothing has been deployed.
 
 Decision: **usable as a candidate environment, not a drop-in replacement.** The supplied city renders completely, and its main street widths look viable at a provisional ×10 scale. It needs scale calibration, spatial separation/optimization, a new road configuration, eight remapped destination approaches and adapted pedestrian routes before gameplay integration.
 

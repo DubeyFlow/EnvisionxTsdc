@@ -318,5 +318,5 @@
   },
   "removedLowStreetClutterTriangles": 697274,
   "retainedTriangles": 560635,
-  "method": "All source architectural components, including spanning walls, kept in original relative positions. Ground retained within inaccessible district. Low components with maximum height below .5 native omitted except ground."
+  "method": "All source architectural components, including spanning walls, kept in original relative positions. Ground retained in the playable district. Low components with maximum height below .5 native omitted except ground."
 }

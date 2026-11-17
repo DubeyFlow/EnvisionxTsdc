@@ -22,7 +22,7 @@ try {
   // A failed font request falls back to the readable system face.
   await document.fonts?.ready;
   await document.fonts?.load('100px EnvisionDisplay').catch(()=>{});
-  intro.stage('Graphics engine ready. Preparing the daylight district…');
+  intro.stage('Graphics engine ready. Preparing the ENVISION district…');
   if (!cancelled) app = new CityApp(destinations, intro,settings.value);
 } catch (error) {
   console.error('[ENVISION city] Graphics unavailable.', error);

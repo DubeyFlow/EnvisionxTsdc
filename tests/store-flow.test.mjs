@@ -58,7 +58,7 @@ test('all eight stores complete enter → selected section → exit → same car
   }
 });
 test('twenty repeated store visits preserve pose and only open the chosen view once per request', () => {
-  const { flow, runtime } = harness(true), saved = { ...runtime.car };
+  const { flow, runtime } = harness(true);Object.assign(runtime.car,DESTINATIONS[0].bay);const saved = { ...runtime.car };
   for (let i = 0; i < 20; i++) { assert.ok(flow.enter('hq', runtime.car)); assert.equal(flow.state, STATES.PAGE); assert.ok(flow.exit()); assert.equal(flow.state, STATES.DRIVE); }
   assert.deepEqual(runtime.car, saved); assert.equal(runtime.pages.length, 20); assert.equal(runtime.resumes, 20); assert.ok(runtime.pages.every(id => id === 'hq'));
 });

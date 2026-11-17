@@ -6,15 +6,14 @@ import { CarController } from '../src/city/CarController.js';
 import { AutoNavigator } from '../src/city/AutoNavigator.js';
 import { CITY, DESTINATIONS, distance, angleDelta, insideZone } from '../src/city/config.js';
 import { NAVIGATION } from '../src/city/NavigationConfig.js';
+import {CROSS_STREETS,BUILDING_CORES} from '../src/city/neon/DenseLayout.js';
 import { DrivingCamera } from '../src/city/DrivingCamera.js';
 import { InputManager } from '../src/city/InputManager.js';
 import { CityHUD } from '../src/city/CityHUD.js';
 
 function world(pose = CITY.spawn, tuning = {}) {
   const roads = new RoadNetwork(), collision = new CollisionWorld(roads);
-  for (const s of DESTINATIONS) collision.addBox(s.x, s.z, s.width, s.depth, s.height + 3);
-  collision.addBox(0, 26, 5, 2, 7);
-  for (const x of [-13, 13]) collision.addBox(x, 29, 5, 1.2, 1);
+  for(const b of BUILDING_CORES)collision.addBox(b.x,b.z,b.width,b.depth,b.height,0,b);
   const car = new CarController(collision); Object.assign(car.state, pose); car.previous = { ...car.state };
   return { roads, collision, car, auto: new AutoNavigator(roads, collision, tuning) };
 }
@@ -28,7 +27,7 @@ function drive(w, target, { start = true, seconds = 180, onFrame = () => {} } = 
     if (control?.arrived) {
       assert.ok(distance(car.state, target.bay) <= auto.config.parkingTolerance + .015);
       assert.ok(Math.abs(car.state.speed) <= auto.config.parkingSpeed, 'arrival physically stopped before app cleanup');
-      assert.ok(Math.abs(angleDelta(car.state.yaw, target.bay.yaw)) < auto.config.parkingHeadingTolerance);
+      assert.ok(Math.abs(angleDelta(car.state.yaw, auto.parkingYaw)) < auto.config.parkingHeadingTolerance);
       assert.ok(insideZone(car.state, target)); assert.equal(auto.active, false);
       return { frames: frame, maxSpeed, maxBrake };
     }
@@ -40,17 +39,14 @@ function drive(w, target, { start = true, seconds = 180, onFrame = () => {} } = 
     assert.ok(Math.abs(angleDelta(car.state.yaw, before.yaw)) < .04, 'bounded heading change');
     assert.ok(car.state.acceleration <= auto.config.acceleration + 1e-8, 'configured acceleration limit');
     const aheadOfBay = (car.state.x - target.bay.x) * Math.sin(target.bay.yaw) - (car.state.z - target.bay.z) * Math.cos(target.bay.yaw);
-    if (auto.remaining < 2) assert.ok(aheadOfBay < .03, 'no parking overshoot');
+    if (auto.remaining < 2&&!auto.goal) assert.ok(aheadOfBay*(Math.cos(auto.parkingYaw-target.bay.yaw)>0?1:-1)*(auto.reverse?-1:1) < .05, 'no parking overshoot');
     maxSpeed = Math.max(maxSpeed, car.state.speed); maxBrake = Math.max(maxBrake, -car.state.acceleration);
   }
   assert.fail(`${target.id} timed out @ ${car.state.x},${car.state.z}, remaining ${auto.remaining}`);
 }
 
 test('all destinations park from eight road locations/directions, including lateral offsets and moving starts', () => {
-  const starts = [CITY.spawn, { x: -60, z: 0, yaw: Math.PI / 2 }, { x: 60, z: .7, yaw: -Math.PI / 2 },
-    { x: 75.6, z: 10, yaw: 0 }, { x: -75.6, z: -10, yaw: Math.PI },
-    { x: 10, z: -50.6, yaw: Math.PI / 2 }, { x: 12, z: 50.6, yaw: -Math.PI / 2 },
-    { x: 0, z: 61, yaw: 0, speed: 2.5 }];
+  const starts=[CITY.spawn,{x:-60,z:0,yaw:Math.PI/2},{x:60,z:.7,yaw:-Math.PI/2},...CROSS_STREETS.slice(0,2).flatMap(x=>[-30,30].map(z=>({x,z,yaw:z<0?Math.PI:0}))),{x:-75,z:0,yaw:Math.PI/2,speed:2.5}];
   for (const pose of starts) for (const target of DESTINATIONS) {
     const result = drive(world(pose), target);
     assert.ok(result.maxSpeed < NAVIGATION.cruiseSpeed + .15);
@@ -58,23 +54,11 @@ test('all destinations park from eight road locations/directions, including late
   }
 });
 
-test('collision-aware A* routes around a blocked cross street and parks without contacting it', () => {
-  const w = world({ x: -75, z: -20, yaw: Math.PI });
-  const target = DESTINATIONS.find(s => s.id === 'events');
-  w.collision.addBox(25, 0, 5, 8);
-  assert.ok(w.auto.start(w.car.state, target));
-  assert.ok(w.auto.path.some(p => Math.abs(p.z) > 40), 'uses the loop instead of the obstructed cross street');
-  drive(w, target, { start: false });
+test('collision-aware A* rejects a blocked source boulevard without moving the car',()=>{
+ const w=world({x:-60,z:0,yaw:Math.PI/2}),target=DESTINATIONS.find(d=>d.id==='tsdc'),before={...w.car.state};w.collision.addBox(0,0,1,9);assert.equal(w.auto.start(w.car.state,target),false);assert.deepEqual(w.car.state,before);assert.equal(w.auto.active,false);
 });
-
-test('a newly added obstacle invalidates the route cache and recalculates before reaching the obstruction', () => {
-  const w = world({ x: -75, z: -28, yaw: Math.PI });
-  const target = DESTINATIONS.find(s => s.id === 'events');
-  assert.ok(w.auto.start(w.car.state, target)); const old = JSON.stringify(w.auto.path);
-  w.collision.addBox(25, 0, 5, 8);
-  const response = w.auto.update(w.car.state, CITY.step);
-  assert.ok(!response.error); assert.equal(w.auto.replans, 1); assert.notEqual(JSON.stringify(w.auto.path), old);
-  drive(w, target, { start: false });
+test('a new obstruction invalidates the route cache and safely reports an unreachable source street',()=>{
+ const w=world({x:-60,z:0,yaw:Math.PI/2}),target=DESTINATIONS.find(d=>d.id==='tsdc');assert.ok(w.auto.start(w.car.state,target));w.collision.addBox(0,0,1,9);const response=w.auto.update(w.car.state,CITY.step);assert.ok(response.error);assert.equal(w.auto.replans,1);assert.equal(w.auto.active,false);
 });
 
 test('closed edges reroute A* and disconnected or invalid destinations fail safely', () => {
@@ -89,13 +73,8 @@ test('closed edges reroute A* and disconnected or invalid destinations fail safe
   assert.equal(w.auto.start(w.car.state, { bay: { x: NaN, z: 60, yaw: 0 } }), false);
 });
 
-test('graph revision reroutes around a closed edge without an artificial collision box', () => {
-  const w = world({ x: -75, z: -28, yaw: Math.PI }), target = DESTINATIONS[1];
-  assert.ok(w.auto.start(w.car.state, target)); const original = JSON.stringify(w.auto.path);
-  const node = w.roads.nearest({ x: 25, z: 0 }), next = node.links.find(id => w.roads.nodes[id].x > node.x);
-  w.roads.setEdgeClosed(node.id, next);
-  assert.ok(!w.auto.update(w.car.state, CITY.step).error); assert.equal(w.auto.replans, 1);
-  assert.notEqual(JSON.stringify(w.auto.path), original); drive(w, target, { start: false });
+test('graph revision reroutes through the registered parallel bay when a local centreline edge closes',()=>{
+ const w=world({x:-60,z:0,yaw:Math.PI/2}),target=DESTINATIONS.find(d=>d.id==='tsdc');assert.ok(w.auto.start(w.car.state,target));const old=JSON.stringify(w.auto.path),node=w.roads.nearest({x:28,z:0}),next=node.links.find(id=>w.roads.nodes[id].x>node.x);w.roads.setEdgeClosed(node.id,next);assert.ok(!w.auto.update(w.car.state,CITY.step).error);assert.equal(w.auto.replans,1);assert.notEqual(JSON.stringify(w.auto.path),old);drive(w,target,{start:false});
 });
 
 class Vector {

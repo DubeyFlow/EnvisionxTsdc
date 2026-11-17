@@ -8,7 +8,7 @@ class Vector {
 }
 export class CityScene {
   constructor(container,roads,collision,onLost,{onProgress=()=>{}}={}){
-    this.renders=0;this.enhancements=0;this.camera={position:new Vector(),fov:50,updateProjectionMatrix(){},lookAt(){}};
+    this.cityStatus='ready';this.renders=0;this.enhancements=0;this.camera={position:new Vector(),fov:50,updateProjectionMatrix(){},lookAt(){}};
     this.rig=new DrivingCamera(this.camera,false,collision);this.onLost=onLost;
     for(const d of STORES)collision.addBox(d.x,d.z,d.width,d.depth,d.height+3);onProgress('Test first frame prepared');
   }

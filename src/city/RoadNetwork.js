@@ -1,5 +1,6 @@
 import { distance, DESTINATIONS } from './config.js';
-import { RoadSurfaceQuery } from './RoadSurfaceQuery.js';
+import { DenseGroundQuery } from './neon/DenseGroundQuery.js';
+import { CROSS_STREETS,DIAGONAL_STREET } from './neon/DenseLayout.js';
 
 export function segmentProjection(p, a, b) {
   const dx = b.x - a.x, dz = b.z - a.z;
@@ -7,25 +8,18 @@ export function segmentProjection(p, a, b) {
   return { x: a.x + dx * t, z: a.z + dz * t };
 }
 
-// A shared geometric contract for road rendering, collisions, mini-map and A*.
-// Milestone 1 uses a bidirectional centreline graph, not the final lane/traffic model.
+// Connected source-street centrelines for A* and the mini-map. Exact extracted
+// source-ground triangles define collision clearance, independently of graph width.
 export class RoadNetwork {
   constructor() {
     this.nodes = []; this.edges = []; this.paths = []; this.lookup = new Map(); this.closedEdges = new Set(); this.revision = 0;
     const p = (x, z) => ({ x, z });
-    const arc = (x, z, start) => Array.from({ length: 13 }, (_, i) => p(x + 12 * Math.cos(start + i * Math.PI / 24), z + 12 * Math.sin(start + i * Math.PI / 24)));
-    this.addPath([p(-63, -50), p(-38, -50), p(-28, -50), p(0, -50), p(63, -50)], 3.5);
-    this.addPath(arc(63, -38, -Math.PI / 2), 3.5);
-    this.addPath([p(75, -38), p(75, 0), p(75, 38)], 3.5);
-    this.addPath(arc(63, 38, 0), 3.5);
-    this.addPath([p(63, 50), p(0, 50), p(-28, 50), p(-38, 50), p(-63, 50)], 3.5);
-    this.addPath(arc(-63, 38, Math.PI / 2), 3.5);
-    this.addPath([p(-75, 38), p(-75, 0), p(-75, -38)], 3.5);
-    this.addPath(arc(-63, -38, Math.PI), 3.5);
-    this.addPath([p(-75, 0), p(0, 0), p(75, 0)], 3.5);
-    this.addPath([p(0, 50), p(0, 68), p(0, 74)], 4.5, 'arrival');
-    // Wide temporary pull-ins allow a smooth U-shaped approach and return.
-    for (const store of DESTINATIONS) this.addPath(store.driveway, 4.5, 'bay');
+    // Native boulevard and six cross streets; exact source triangles define containment.
+    const spine=[...new Set([-115,...CROSS_STREETS,115,...DESTINATIONS.flatMap(d=>[d.driveway[0].x,d.driveway.at(-1).x])])].sort((a,b)=>a-b);
+    this.addPath(spine.map(x=>p(x,0)),4.1);
+    for(let i=0;i<CROSS_STREETS.length;i++)this.addPath([p(CROSS_STREETS[i],-56),p(CROSS_STREETS[i],0),p(CROSS_STREETS[i],55)],i===0?4.3:2.5);
+    this.addPath(DIAGONAL_STREET,4);
+    for(const store of DESTINATIONS)this.addPath(store.driveway,1.1,'bay');
     // Split any T-junction landing in a previously existing edge (e.g. x=-48).
     this.connectJunctions();
   }
@@ -64,7 +58,7 @@ export class RoadNetwork {
   contains(x, z, radius = 0) {
     return this.surface().contains(x,z,radius);
   }
-  surface(){return this.surfaceQuery??=new RoadSurfaceQuery(this.paths);}
+  surface(){return this.surfaceQuery??=new DenseGroundQuery();}
   edgeKey(a, b) { return a < b ? `${a}:${b}` : `${b}:${a}`; }
   setEdgeClosed(a, b, closed = true) {
     const key = this.edgeKey(a, b);

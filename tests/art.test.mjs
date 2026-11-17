@@ -1,3 +1,4 @@
+// Regression coverage for retained, inactive pre-import art factories.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -5,7 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { bindFieldCar } from '../src/city/FieldCar.js';
 import { buildStreet } from '../src/city/Geometry.js';
-import { RoadNetwork } from '../src/city/RoadNetwork.js';
+import { RoadNetwork } from './fixtures/LegacyRoadNetwork.mjs';
 import { CityAudio } from '../src/city/CityAudio.js';
 import { IntroAudio } from '../src/city/intro/IntroAudio.js';
 

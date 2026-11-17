@@ -1,3 +1,4 @@
+// Regression coverage for retained, inactive pre-import art factories.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -8,8 +9,8 @@ import * as THREE from 'three';
 import {ArchitectureLibrary,ArchitectureInstances} from '../src/city/neon/ArchitectureLibrary.js';
 import {DestinationFacade} from '../src/city/neon/DestinationFacade.js';
 import {CITY_BLOCKS} from '../src/city/neon/CityArtConfig.js';
-import {DESTINATIONS} from '../src/city/config.js';
-import {RoadNetwork} from '../src/city/RoadNetwork.js';
+import {DESTINATIONS} from './fixtures/legacy-city-config.mjs';
+import {RoadNetwork} from './fixtures/LegacyRoadNetwork.mjs';
 import {inspectGltf} from '../scripts/neon/inspect-gltf.mjs';
 test('curated city GLBs preserve verified hashes, self-contained dependencies and useful LODs',async()=>{
   const build=JSON.parse(await readFile('assets/models/neon/city/build.json','utf8'));assert.equal(build.models.length,3);

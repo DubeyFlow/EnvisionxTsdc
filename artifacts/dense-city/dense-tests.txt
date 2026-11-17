@@ -1,0 +1,11 @@
+✔ supplied master is unchanged; runtime uses one calibrated district and no legacy skyline load (114.4785ms)
+✔ exact source ground separates asphalt from pavement; all eight bays and visible road-end colliders have clearance (66.7611ms)
+✔ dense-city A* and physical controller reach all stores from spawn, every store, and all twelve cross-street approaches (78787.6543ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79108.2

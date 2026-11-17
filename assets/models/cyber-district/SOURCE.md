@@ -1,4 +1,4 @@
-# Cyberpunk City skyline derivative
+# Cyberpunk City playable district derivative
 
 Cyberpunk City by golukumar / mortalityrexotable, CC BY 4.0.
 
@@ -8,6 +8,6 @@ Cyberpunk City by golukumar / mortalityrexotable, CC BY 4.0.
 - Untouched supplied master: `assets/cyberpunk/buildings/cyberpunk_city.glb`.
 - Source correspondence and licence evidence: `NEW_CITY_ASSET_AUDIT.md`, `artifacts/new-city/licence-evidence.json`.
 
-Reproduce with `node scripts/prepare-cyber-district.mjs`. All remaining architectural components stay in original relative positions, including large connected walls. Ground retained only within the inaccessible district. Low components with maximum height below .5 native units are omitted (except ground). Normals/world transforms are baked, vertices welded, geometry quantized and Meshopt-compressed. Original texture bytes/UV semantics are retained for used materials. Main runtime scales by 7 and positions the source north of the playable roads; Low quality omits selected metal detail. No endorsement implied.
+Reproduce with `node scripts/prepare-cyber-district.mjs`. All remaining architectural components stay in original relative positions, including large connected walls. The source road/pavement ground is retained. Low components with maximum height below .5 native units are omitted (except ground). Normals/world transforms are baked, vertices welded, geometry quantized and Meshopt-compressed. Original texture bytes/UV semantics are retained for used materials. Main runtime applies one uniform ×8 parent transform centred on native X=2.2048442219626736, Z=-0.175; source street positions define the playable road network; All quality presets retain every architectural material surface. No endorsement implied.
 
 Full source/output hashes, geometry counts and modifications: `build.json`. Live attribution: `city-credits.html` and the Controls/HUD links. No source licence is changed and no model was downloaded by this integration.

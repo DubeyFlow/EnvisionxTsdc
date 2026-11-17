@@ -1,11 +1,12 @@
+// Regression coverage for retained, inactive pre-import art factories.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as THREE from 'three';
 import { HQFacade } from '../src/city/neon/HQFacade.js';
 import { HQ_PROPS, HQ_CONTEXT } from '../src/city/neon/district-config.js';
-import { RoadNetwork } from '../src/city/RoadNetwork.js';
-import { getStore, insideZone, DESTINATIONS } from '../src/city/config.js';
+import { RoadNetwork } from './fixtures/LegacyRoadNetwork.mjs';
+import { getStore, insideZone, DESTINATIONS } from './fixtures/legacy-city-config.mjs';
 import { shareTextures } from '../src/city/neon/SharedTextures.js';
 import { BroadcastGraphics } from '../src/city/neon/BroadcastGraphics.js';
 import { inspectGltf } from '../scripts/neon/inspect-gltf.mjs';

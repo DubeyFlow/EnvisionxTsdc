@@ -6,6 +6,7 @@ import { CollisionWorld } from '../src/city/CollisionWorld.js';
 import { CarController } from '../src/city/CarController.js';
 import { AutoNavigator } from '../src/city/AutoNavigator.js';
 import { StoreFlow, STATES } from '../src/city/StoreFlow.js';
+import {DenseGroundQuery} from '../src/city/neon/DenseGroundQuery.js';
 import { FrameLoop } from '../src/city/FrameLoop.js';
 
 function world() { const roads = new RoadNetwork(), collision = new CollisionWorld(roads); for (const d of DESTINATIONS) collision.addBox(d.x, d.z, d.width, d.depth, d.height); collision.addBox(0, 26, 5, 2, 7); return { roads, collision }; }
@@ -32,7 +33,7 @@ test('all eight stores have distinct architecture, a single page key, safe bay, 
     assert.equal(store.pageId, store.view); assert.ok(store.sign && store.subtitle); assert.ok(store.entranceCamera.position && store.entranceCamera.target);
     assert.ok(collision.valid(store.bay.x, store.bay.z, store.bay.yaw, .2), `${store.id} safe bay`);
     assert.ok(insideZone({ ...store.bay, speed: 0 }, store)); assert.equal(insideZone({ ...store.bay, speed: .23 }, store), false);
-    assert.ok(distance(store.entrance, store.bay) >= 7); assert.ok(store.driveway.length >= 5); assert.equal(store.artStatus, 'replaceable-graybox');
+    assert.ok(distance(store.entrance, store.bay) > 2.7); assert.ok(new DenseGroundQuery('pavement').contains(store.entrance.x,store.entrance.z,.25));assert.ok(store.driveway.length >= 5); assert.equal(store.artStatus, 'source-frontage-with-authored-entrance');
   }
 });
 test('all eight reachable from arrival and all 56 ordered store-to-store routes drive without teleporting', () => {

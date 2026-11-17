@@ -1,0 +1,23 @@
+✔ all destinations park from eight road locations/directions, including lateral offsets and moving starts (4141.8785ms)
+✔ collision-aware A* rejects a blocked source boulevard without moving the car (141.689ms)
+✔ a new obstruction invalidates the route cache and safely reports an unreachable source street (100.1515ms)
+✔ closed edges reroute A* and disconnected or invalid destinations fail safely (70.5835ms)
+✔ graph revision reroutes through the registered parallel bay when a local centreline edge closes (193.3343ms)
+✔ chase/cockpit camera switching during a real Auto Drive trip leaves the route and car untouched (314.3698ms)
+✔ touch steering cancels Auto Drive and lost pointer capture releases input; overlays suppress touch driving (38.7013ms)
+✔ HUD draws the remaining route and destination, displays parking, and clears cancellation controls (36.3376ms)
+✔ already parked selection completes without moving or opening a page (213.6509ms)
+✔ manual pedals/steering cancel, camera actions do not; cancellation does not modify vehicle pose or speed (166.0057ms)
+✔ unrecoverable stalled vehicle stops retrying with a readable failure instead of loading or looping forever (31.228ms)
+✔ supplied master is unchanged; runtime uses one calibrated district and no legacy skyline load (108.3144ms)
+✔ exact source ground separates asphalt from pavement; all eight bays and visible road-end colliders have clearance (36.2333ms)
+✔ optimized surface lookup agrees with direct source-triangle containment across both surfaces (363.5884ms)
+✔ dense-city A* and physical controller reach all stores from spawn, every store, all twelve cross-street approaches and both diagonal headings (11310.4854ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12033.2895

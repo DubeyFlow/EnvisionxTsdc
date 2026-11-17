@@ -1,0 +1,873 @@
+{
+  "captures": [
+    {
+      "name": "after-wide",
+      "camera": {
+        "position": {
+          "x": 150,
+          "y": 135,
+          "z": 180
+        },
+        "target": {
+          "x": 0,
+          "y": 25,
+          "z": 0
+        },
+        "fov": 50
+      }
+    },
+    {
+      "name": "after-street",
+      "car": {
+        "x": -70,
+        "z": 0,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -77.2,
+          "y": 3.2,
+          "z": 0
+        },
+        "target": {
+          "x": -66,
+          "y": 0.9,
+          "z": 0
+        },
+        "fov": 50
+      }
+    },
+    {
+      "name": "after-overview",
+      "camera": {
+        "position": {
+          "x": 195,
+          "y": 185,
+          "z": 220
+        },
+        "target": {
+          "x": 0,
+          "y": 55,
+          "z": 0
+        },
+        "fov": 50
+      }
+    },
+    {
+      "name": "after-opposite",
+      "camera": {
+        "position": {
+          "x": -185,
+          "y": 135,
+          "z": -185
+        },
+        "target": {
+          "x": 0,
+          "y": 48,
+          "z": 0
+        },
+        "fov": 50
+      }
+    },
+    {
+      "name": "destinations/hq-entrance",
+      "car": {
+        "x": -100,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -105,
+          "y": 3.2,
+          "z": 5.5
+        },
+        "target": {
+          "x": -100,
+          "y": 3.3,
+          "z": -6.5
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/hq-building",
+      "car": {
+        "x": -100,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -109,
+          "y": 6,
+          "z": 2
+        },
+        "target": {
+          "x": -100,
+          "y": 20,
+          "z": -16.5
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/events-entrance",
+      "car": {
+        "x": -54,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -59,
+          "y": 3.2,
+          "z": 4.8
+        },
+        "target": {
+          "x": -54,
+          "y": 3.3,
+          "z": -7.2
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/events-building",
+      "car": {
+        "x": -54,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -63,
+          "y": 6,
+          "z": 2
+        },
+        "target": {
+          "x": -54,
+          "y": 20,
+          "z": -17.2
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/registration-entrance",
+      "car": {
+        "x": -18,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -23,
+          "y": 3.2,
+          "z": 5.7
+        },
+        "target": {
+          "x": -18,
+          "y": 3.3,
+          "z": -6.3
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/registration-building",
+      "car": {
+        "x": -18,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -27,
+          "y": 6,
+          "z": 2
+        },
+        "target": {
+          "x": -18,
+          "y": 20,
+          "z": -16.3
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/campus-entrance",
+      "car": {
+        "x": 28,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 23,
+          "y": 3.2,
+          "z": 6.2
+        },
+        "target": {
+          "x": 28,
+          "y": 3.3,
+          "z": -5.8
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/campus-building",
+      "car": {
+        "x": 28,
+        "z": -1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 19,
+          "y": 6,
+          "z": 2
+        },
+        "target": {
+          "x": 28,
+          "y": 20,
+          "z": -15.8
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/schedule-entrance",
+      "car": {
+        "x": -18,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -23,
+          "y": 3.2,
+          "z": 3.3000000000000007
+        },
+        "target": {
+          "x": -18,
+          "y": 3.3,
+          "z": 15.3
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/schedule-building",
+      "car": {
+        "x": -18,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": -27,
+          "y": 6,
+          "z": -2
+        },
+        "target": {
+          "x": -18,
+          "y": 20,
+          "z": 25.3
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/media-entrance",
+      "car": {
+        "x": 28,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 23,
+          "y": 3.2,
+          "z": -5.3
+        },
+        "target": {
+          "x": 28,
+          "y": 3.3,
+          "z": 6.7
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/media-building",
+      "car": {
+        "x": 28,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 19,
+          "y": 6,
+          "z": -2
+        },
+        "target": {
+          "x": 28,
+          "y": 20,
+          "z": 16.7
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/arcade-entrance",
+      "car": {
+        "x": 62,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 57,
+          "y": 3.2,
+          "z": -5.9
+        },
+        "target": {
+          "x": 62,
+          "y": 3.3,
+          "z": 6.1
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/arcade-building",
+      "car": {
+        "x": 62,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 53,
+          "y": 6,
+          "z": -2
+        },
+        "target": {
+          "x": 62,
+          "y": 20,
+          "z": 16.1
+        },
+        "fov": 70
+      }
+    },
+    {
+      "name": "destinations/tsdc-entrance",
+      "car": {
+        "x": 105,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 100,
+          "y": 3.2,
+          "z": -6.8
+        },
+        "target": {
+          "x": 105,
+          "y": 3.3,
+          "z": 5.2
+        },
+        "fov": 58
+      }
+    },
+    {
+      "name": "destinations/tsdc-building",
+      "car": {
+        "x": 105,
+        "z": 1.6,
+        "yaw": 1.5707963267948966
+      },
+      "camera": {
+        "position": {
+          "x": 96,
+          "y": 6,
+          "z": -2
+        },
+        "target": {
+          "x": 105,
+          "y": 20,
+          "z": 15.2
+        },
+        "fov": 70
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "label": "Desktop 1440×900 / DPR1",
+      "preset": "high",
+      "cpuThrottle": 1,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15000.39999999963,
+      "performance": {
+        "preset": "high",
+        "level": "high",
+        "dpr": 1,
+        "maxDpr": 1.75,
+        "minDpr": 1,
+        "shadowSize": 2048,
+        "shadowHz": 30,
+        "detailDistance": 190,
+        "signSize": 1024,
+        "anisotropy": 4,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 897,
+        "meanRafFps": 137.43115106090713,
+        "meanRenderFps": 59.81355773975434,
+        "p50RenderMs": 14.19999999999709,
+        "p95RenderMs": 21,
+        "p95RafMs": 12.900000000001455,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 9.300000000745058,
+      "maxDrawCalls": 182,
+      "maxTriangles": 643175,
+      "scene": {
+        "drawCallsIncludingShadows": 180,
+        "trianglesIncludingShadows": 631703,
+        "cpuRenderMs": 6.900000000372529,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 115714731,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 151,
+          "textures": 76
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 2048
+      },
+      "autoStatus": "driving"
+    },
+    {
+      "label": "Desktop 1440×900 / DPR1",
+      "preset": "medium",
+      "cpuThrottle": 1,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15005.10000000037,
+      "performance": {
+        "preset": "medium",
+        "level": "medium",
+        "dpr": 1,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 890,
+        "meanRafFps": 136.37423006492426,
+        "meanRenderFps": 59.26419177626103,
+        "p50RenderMs": 14,
+        "p95RenderMs": 20.900000000001455,
+        "p95RafMs": 7.19999999999709,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 7.400000000372529,
+      "maxDrawCalls": 149,
+      "maxTriangles": 613789,
+      "scene": {
+        "drawCallsIncludingShadows": 115,
+        "trianglesIncludingShadows": 590187,
+        "cpuRenderMs": 5.099999999627471,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 98937515,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 150,
+          "textures": 59
+        },
+        "dpr": 1,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "autoStatus": "driving"
+    },
+    {
+      "label": "Desktop 1440×900 / DPR1",
+      "preset": "low",
+      "cpuThrottle": 1,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15001.399999999252,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 600,
+        "renderIntervals": 885,
+        "meanRafFps": 138.3004236949396,
+        "meanRenderFps": 58.985450255603574,
+        "p50RenderMs": 13.900000000008731,
+        "p95RenderMs": 20.89999999999418,
+        "p95RafMs": 7.100000000005821,
+        "stallsOver100Ms": 1
+      },
+      "cpuP95Ms": 6,
+      "maxDrawCalls": 115,
+      "maxTriangles": 590163,
+      "scene": {
+        "drawCallsIncludingShadows": 114,
+        "trianglesIncludingShadows": 584687,
+        "cpuRenderMs": 3.200000001117587,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 98937515,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 150,
+          "textures": 58
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "autoStatus": "driving"
+    },
+    {
+      "label": "Touch 390×844 / DPR2 / CPU×4 emulation",
+      "preset": "high",
+      "cpuThrottle": 4,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15000.600000000744,
+      "performance": {
+        "preset": "high",
+        "level": "high",
+        "dpr": 1.75,
+        "maxDpr": 1.75,
+        "minDpr": 1,
+        "shadowSize": 2048,
+        "shadowHz": 30,
+        "detailDistance": 190,
+        "signSize": 1024,
+        "anisotropy": 4,
+        "rafSamples": 600,
+        "renderSamples": 371,
+        "renderIntervals": 371,
+        "meanRafFps": 46.50047299908066,
+        "meanRenderFps": 24.738775864023417,
+        "p50RenderMs": 34.60000000000218,
+        "p95RenderMs": 48.79999999999927,
+        "p95RafMs": 48.400000000001455,
+        "stallsOver100Ms": 2
+      },
+      "cpuP95Ms": 37.19999999925494,
+      "maxDrawCalls": 174,
+      "maxTriangles": 631891,
+      "scene": {
+        "drawCallsIncludingShadows": 158,
+        "trianglesIncludingShadows": 608327,
+        "cpuRenderMs": 7.299999998882413,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 114666155,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 130,
+          "textures": 62
+        },
+        "dpr": 1.75,
+        "shadows": true,
+        "shadowSize": 2048
+      },
+      "autoStatus": "driving"
+    },
+    {
+      "label": "Touch 390×844 / DPR2 / CPU×4 emulation",
+      "preset": "low",
+      "cpuThrottle": 4,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15006.60000000037,
+      "performance": {
+        "preset": "low",
+        "level": "low",
+        "dpr": 1,
+        "maxDpr": 1,
+        "minDpr": 0.75,
+        "shadowSize": 0,
+        "shadowHz": 0,
+        "detailDistance": 70,
+        "signSize": 512,
+        "anisotropy": 1,
+        "rafSamples": 600,
+        "renderSamples": 447,
+        "renderIntervals": 447,
+        "meanRafFps": 110.38939409080314,
+        "meanRenderFps": 29.77915459178576,
+        "p50RenderMs": 34.599999999998545,
+        "p95RenderMs": 35,
+        "p95RafMs": 14,
+        "stallsOver100Ms": 1
+      },
+      "cpuP95Ms": 18.40000000037253,
+      "maxDrawCalls": 108,
+      "maxTriangles": 584267,
+      "scene": {
+        "drawCallsIncludingShadows": 98,
+        "trianglesIncludingShadows": 584251,
+        "cpuRenderMs": 3.599999999627471,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 98937515,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 129,
+          "textures": 47
+        },
+        "dpr": 1,
+        "shadows": false,
+        "shadowSize": 0
+      },
+      "autoStatus": "driving"
+    },
+    {
+      "label": "Touch 390×844 / DPR2 / CPU×4 emulation",
+      "preset": "auto",
+      "cpuThrottle": 4,
+      "architecturalSurfaces": {
+        "total": 59,
+        "visible": 59
+      },
+      "elapsedMs": 15000.599999999999,
+      "performance": {
+        "preset": "auto",
+        "level": "medium",
+        "dpr": 1.25,
+        "maxDpr": 1.25,
+        "minDpr": 0.75,
+        "shadowSize": 1024,
+        "shadowHz": 20,
+        "detailDistance": 125,
+        "signSize": 512,
+        "anisotropy": 2,
+        "rafSamples": 600,
+        "renderSamples": 438,
+        "renderIntervals": 438,
+        "meanRafFps": 91.84462395691702,
+        "meanRenderFps": 29.219869511267657,
+        "p50RenderMs": 34.599999999998545,
+        "p95RenderMs": 41.700000000004366,
+        "p95RafMs": 41.5,
+        "stallsOver100Ms": 0
+      },
+      "cpuP95Ms": 29,
+      "maxDrawCalls": 133,
+      "maxTriangles": 613313,
+      "scene": {
+        "drawCallsIncludingShadows": 127,
+        "trianglesIncludingShadows": 601849,
+        "cpuRenderMs": 6.5,
+        "geometryBuffersBytes": 18664010,
+        "estimatedTextureBytes": 98937515,
+        "instances": 0,
+        "detailLods": 0,
+        "gpuResources": {
+          "geometries": 129,
+          "textures": 48
+        },
+        "dpr": 1.25,
+        "shadows": true,
+        "shadowSize": 1024
+      },
+      "autoStatus": "driving"
+    }
+  ],
+  "errors": [],
+  "modelRequests": [
+    "http://127.0.0.1:8000/assets/models/cyber-district/district.glb",
+    "http://127.0.0.1:8000/assets/models/supercar/supercar.glb",
+    "http://127.0.0.1:8000/assets/models/npcs/man-punk.glb",
+    "http://127.0.0.1:8000/assets/models/npcs/woman-punk.glb"
+  ],
+  "scene": {
+    "landmarks": [
+      {
+        "id": "hq",
+        "name": "SourceFrontage-hq",
+        "position": [
+          -100,
+          0,
+          -6.5
+        ]
+      },
+      {
+        "id": "events",
+        "name": "SourceFrontage-events",
+        "position": [
+          -54,
+          0,
+          -7.2
+        ]
+      },
+      {
+        "id": "registration",
+        "name": "SourceFrontage-registration",
+        "position": [
+          -18,
+          0,
+          -6.3
+        ]
+      },
+      {
+        "id": "campus",
+        "name": "SourceFrontage-campus",
+        "position": [
+          28,
+          0,
+          -5.8
+        ]
+      },
+      {
+        "id": "schedule",
+        "name": "SourceFrontage-schedule",
+        "position": [
+          -18,
+          0,
+          15.3
+        ]
+      },
+      {
+        "id": "media",
+        "name": "SourceFrontage-media",
+        "position": [
+          28,
+          0,
+          6.7
+        ]
+      },
+      {
+        "id": "arcade",
+        "name": "SourceFrontage-arcade",
+        "position": [
+          62,
+          0,
+          6.1
+        ]
+      },
+      {
+        "id": "tsdc",
+        "name": "SourceFrontage-tsdc",
+        "position": [
+          105,
+          0,
+          5.2
+        ]
+      }
+    ],
+    "districtTransform": {
+      "scale": [
+        8,
+        8,
+        8
+      ],
+      "position": [
+        -17.63875377570139,
+        0,
+        1.4
+      ]
+    },
+    "stats": {
+      "drawCallsIncludingShadows": 166,
+      "trianglesIncludingShadows": 631459,
+      "cpuRenderMs": 9,
+      "geometryBuffersBytes": 18664010,
+      "estimatedTextureBytes": 113617579,
+      "instances": 0,
+      "detailLods": 0,
+      "gpuResources": {
+        "geometries": 120,
+        "textures": 62
+      },
+      "dpr": 1,
+      "shadows": true,
+      "shadowSize": 2048
+    }
+  },
+  "agent": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025AC) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "desktopCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "mobileCleanup": {
+    "running": false,
+    "pending": 0,
+    "canvases": 0,
+    "geometries": 0,
+    "textures": 0,
+    "audioNodes": 0
+  },
+  "lab": {
+    "scale": 8,
+    "metrics": {
+      "renderMode": "on demand; no idle animation loop",
+      "renders": 7,
+      "lastSubmitMs": 1,
+      "drawCalls": 68,
+      "triangles": 1257909,
+      "dpr": 1,
+      "gpuResources": {
+        "geometries": 68,
+        "textures": 13
+      },
+      "geometryBytes": 88863668,
+      "estimatedTextureBytes": 69905067,
+      "scale": 8,
+      "loadedSourceRequests": 1,
+      "pendingFrames": 0
+    },
+    "cleanup": {
+      "pending": 0,
+      "geometries": 0,
+      "textures": 0
+    }
+  }
+}
