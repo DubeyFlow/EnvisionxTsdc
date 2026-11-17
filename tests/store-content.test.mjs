@@ -31,7 +31,7 @@ const local = async url => JSON.parse(readFileSync(new URL('../' + url, import.m
 const settle = async () => { for (let i = 0; i < 8; i++) await new Promise(resolve => setImmediate(resolve)); };
 
 function environment() {
-  const dom = new JSDOM(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), { url: 'http://localhost/', pretendToBeVisual: true });
+  const dom = new JSDOM(readFileSync(new URL('../world/index.html', import.meta.url), 'utf8'), { url: 'http://localhost/', pretendToBeVisual: true });
   const { window } = dom; const frames = new Map(); let frameId = 0, paused = 0, unloaded = 0;
   const keys = ['window','document','HTMLElement','location','history','CSS','AbortController','matchMedia','requestAnimationFrame','cancelAnimationFrame','ResizeObserver','localStorage','devicePixelRatio','fetch','gsap'];
   const previous = new Map(keys.map(key => [key, Object.getOwnPropertyDescriptor(globalThis, key)]));

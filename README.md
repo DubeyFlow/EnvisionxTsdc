@@ -2,7 +2,7 @@
 
 ENVISION is a browser-native playable city website for the college festival project at Thakur Shyamnarayan Degree College, Kandivali East, Mumbai.
 
-**The city is the homepage.** `index.html` mounts the full-screen district, car and controls directly. Its optional nine-second cinematic introduction leads into driving. Skip and Quick Browse are immediately available.
+**BREAK THE FRAME — Part 1:** index.html is the primary festival website; the preserved city is optional at /world/. See [Part 1 report](PART_1_IMPLEMENTATION_REPORT.md), [website architecture](WEBSITE_ARCHITECTURE.md) and [design system](BREAK_THE_FRAME_DESIGN_SYSTEM.md). Older phase records below describe the world development history.
 
 ## Run locally
 
@@ -12,9 +12,9 @@ Serve the project over HTTP using any static server. Optional Node development s
 node scripts/serve.mjs
 ```
 
-Open [the root city](http://127.0.0.1:8000/). Three.js r170 loads through the import map. No framework, bundler or Node runtime is needed in the deployed website. The former `city.html` link redirects once to the root before booting the app.
+Open [the festival website](http://127.0.0.1:8000/) or [the world](http://127.0.0.1:8000/world/). Three.js r170 loads through the import map. No framework, bundler or Node runtime is needed in the deployed website. The former `city.html` link redirects once to the root before booting the app.
 
-## Current physical destinations
+## Existing world destinations
 
 - ENVISION HQ → full-screen About ENVISION view.
 - Event Arena → Events view.

@@ -10,7 +10,7 @@ const memory=()=>{const values=new Map();return{getItem:k=>values.get(k),setItem
 const fakeAudio=()=>({muted:true,begin(){this.active=true;},update(){},stop(){this.active=false;},mute(){this.muted=true;this.stop();},async enable(){this.muted=false;return true;},dispose(){this.disposed=true;}});
 const graphics=()=>({start(){this.started=true;},seek(t){this.time=t;},stop(){this.started=false;}});
 function env({hash='',reduced=false}={}){
-  const dom=new JSDOM(readFileSync(new URL('../index.html',import.meta.url),'utf8'),{url:'http://localhost/'+hash,pretendToBeVisual:true}),w=dom.window,frames=new Map();let id=0;
+  const dom=new JSDOM(readFileSync(new URL('../world/index.html',import.meta.url),'utf8'),{url:'http://localhost/'+hash,pretendToBeVisual:true}),w=dom.window,frames=new Map();let id=0;
   const ctx=new Proxy({},{get:(o,k)=>o[k]||(()=>{})});w.HTMLCanvasElement.prototype.getContext=()=>ctx;
   w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');this.dispatchEvent(new w.Event('close'));};
   const values={window:w,document:w.document,location:w.location,history:w.history,HTMLElement:w.HTMLElement,AbortController:w.AbortController,CSS:{escape:v=>String(v)},matchMedia:()=>({matches:reduced}),requestAnimationFrame:fn=>{frames.set(++id,fn);return id;},cancelAnimationFrame:key=>frames.delete(key),ResizeObserver:class{observe(){}disconnect(){}}};

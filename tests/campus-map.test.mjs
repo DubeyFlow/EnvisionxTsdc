@@ -21,7 +21,7 @@ const data = await load('data/campus-map.json');
 const clone = () => structuredClone(data);
 const settle = async () => { for (let i = 0; i < 5; i++) await new Promise(done => setImmediate(done)); };
 function env({ reduced = true, hash = '' } = {}) {
-  const dom = new JSDOM(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), { url: 'http://localhost/' + hash });
+  const dom = new JSDOM(readFileSync(new URL('../world/index.html', import.meta.url), 'utf8'), { url: 'http://localhost/' + hash });
   const { window } = dom, frames = new Map(), observers = [], captures = new Map(), rect = { left: 0, top: 0, width: 800, height: 520 }; let frameId = 0;
   const globals = { window, document: window.document, location: window.location, history: window.history, HTMLElement: window.HTMLElement,
     AbortController: window.AbortController, CSS: { escape: value => String(value).replace(/["\\]/g, '\\$&') },

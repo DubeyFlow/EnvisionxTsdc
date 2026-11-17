@@ -1,0 +1,92 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "h1": "THE FUTUREDOESN'TWAIT.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/about/",
+      "h1": "THIS ISN'TJUST ANEVENT.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/events/",
+      "h1": "THE NEXTBIG IDEA.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/register/",
+      "h1": "MAKEYOUR MARK.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/schedule/",
+      "h1": "YOUR TIME.YOUR LINE-UP.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/gallery/",
+      "h1": "SEE IT.FEEL IT.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/experiences/",
+      "h1": "STEPBEYOND.",
+      "overflow": false,
+      "canvas": 0
+    },
+    {
+      "route": "/campus-map/",
+      "h1": "THE CAMPUS.REIMAGINED.",
+      "overflow": false,
+      "canvas": 0
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "All eight festival routes load and refresh without world assets",
+    "Mobile routes, reduced motion, menu navigation, Escape and focus restoration",
+    "World direct load, driving, camera, Auto Drive, E entry, deep-link refresh and exit"
+  ],
+  "accessibility": [
+    {
+      "route": "/",
+      "violations": []
+    },
+    {
+      "route": "/about/",
+      "violations": []
+    },
+    {
+      "route": "/events/",
+      "violations": []
+    },
+    {
+      "route": "/register/",
+      "violations": []
+    },
+    {
+      "route": "/schedule/",
+      "violations": []
+    },
+    {
+      "route": "/gallery/",
+      "violations": []
+    },
+    {
+      "route": "/experiences/",
+      "violations": []
+    },
+    {
+      "route": "/campus-map/",
+      "violations": []
+    }
+  ]
+}

@@ -80,8 +80,8 @@ test('real Auto Drive arrives at all eight stores without opening a page', () =>
     assert.ok(arrived); assert.ok(distance(car.state, store.bay) < 1); assert.equal(flow.state, STATES.INTERACT); assert.equal(runtime.pages.length, 0); assert.ok(insideZone(car.state, store));
   }
 });
-test('root entry boots city only; store pages are full-screen DOM regions, not content dialogs', () => {
-  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+test('world entry boots city only; store pages are full-screen DOM regions, not content dialogs', () => {
+  const html = fs.readFileSync(new URL('../world/index.html', import.meta.url), 'utf8');
   assert.match(html, /src="src\/city\/main.js"/); assert.doesNotMatch(html, /src\/punk\/(site|hero|intro)|hero-stage|intro-poster|href="city.html"/);
   assert.match(html, /<section id="store-page"/); assert.doesNotMatch(html, /<dialog id="content"/);
   const source = fs.readFileSync(new URL('../src/city/StoreViews.js', import.meta.url), 'utf8');

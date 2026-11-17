@@ -7,7 +7,7 @@ export class DestinationManager {
     this.abort = new AbortController(); this.onPause = onPause; this.onResume = onResume; this.onAccess = onAccess;
     this.views = new StoreViews(document.querySelector('#store-body'), {
       onRegister: eventId => { this.registrationEventId = eventId; this.open('registration'); },
-      onCampusRoute: selection => { if (!this.page.hidden && this.page.dataset.store === 'campus') history.replaceState({ store: 'campus' }, '', campusHash(selection)); },
+      onCampusRoute: selection => { if (!this.page.hidden && this.page.dataset.store === 'campus') history.replaceState({ store: 'campus' }, '', location.pathname+location.search+campusHash(selection)); },
     });
     this.page = document.querySelector('#store-page'); this.shell = document.querySelector('#city-shell');
     this.actions = {}; this.pendingRoute = null;
@@ -55,7 +55,7 @@ export class DestinationManager {
     if (store.view === 'registration') this.registrationEventId = null;
     this.page.scrollTop = 0;
     const hash = store.id === 'campus' && location.hash.split('?')[0] === '#store/campus' ? location.hash : `#store/${store.id}`;
-    if (location.hash !== hash) history.pushState({ store: store.id }, '', hash);
+    if (location.hash !== hash) history.pushState({ store: store.id }, '', location.pathname+location.search+hash);
     document.title = `${store.section} — ENVISION`;
   }
   hideStore() { this.page.hidden = true; this.views.dispose(); document.querySelector('#transition-status').hidden = false; }
@@ -65,7 +65,7 @@ export class DestinationManager {
   }
   requestExit(updateURL = true) {
     if (this.page.hidden && !this.shell.inert) return;
-    if (updateURL && location.hash !== '#city') history.pushState({}, '', '#city');
+    if (updateURL && location.hash !== '#city') history.pushState({}, '', location.pathname+location.search+'#city');
     if (!this.actions.exit) { this.hideStore(); this.finishReturn(); } else this.actions.exit();
   }
   route() {

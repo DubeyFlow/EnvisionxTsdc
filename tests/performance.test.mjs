@@ -55,7 +55,7 @@ test('verified interior scopes load only on request, deduplicate and release on 
   }finally{globalThis.fetch=fetch;owner.dispose();}
 });
 async function domTest(run){
-  const dom=new JSDOM(await readFile(new URL('../index.html',import.meta.url),'utf8'),{url:'http://localhost/'}),w=dom.window,frames=new Map(),media={matches:false,listeners:new Set(),addEventListener(type,fn){this.listeners.add(fn);},removeEventListener(type,fn){this.listeners.delete(fn);}};let frameId=0;
+  const dom=new JSDOM(await readFile(new URL('../world/index.html',import.meta.url),'utf8'),{url:'http://localhost/'}),w=dom.window,frames=new Map(),media={matches:false,listeners:new Set(),addEventListener(type,fn){this.listeners.add(fn);},removeEventListener(type,fn){this.listeners.delete(fn);}};let frameId=0;
   const values={window:w,document:w.document,localStorage:w.localStorage,matchMedia:()=>media,AbortController:w.AbortController,ResizeObserver:class{observe(){}disconnect(){}},requestAnimationFrame:fn=>{frames.set(++frameId,fn);return frameId;},cancelAnimationFrame:id=>frames.delete(id)},previous=new Map();
   for(const [key,value]of Object.entries(values)){previous.set(key,Object.getOwnPropertyDescriptor(globalThis,key));Object.defineProperty(globalThis,key,{configurable:true,value});}
   try{await run(w,media);}finally{dom.window.close();for(const [key,value]of previous){if(value)Object.defineProperty(globalThis,key,value);else delete globalThis[key];}}

@@ -1,0 +1,261 @@
+{
+  "checks": [
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/about/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/events/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/register/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/schedule/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/gallery/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/experiences/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "route": "/campus-map/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/about/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/events/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/register/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/schedule/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/gallery/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/experiences/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 768,
+        "height": 1024
+      },
+      "route": "/campus-map/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/about/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/events/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/register/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/schedule/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/gallery/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/experiences/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "route": "/campus-map/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/about/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/events/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/register/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/schedule/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/gallery/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/experiences/",
+      "overflow": false
+    },
+    {
+      "size": {
+        "width": 844,
+        "height": 390
+      },
+      "route": "/campus-map/",
+      "overflow": false
+    }
+  ],
+  "noScript": true
+}
