@@ -1,0 +1,44 @@
+[
+  {
+    "asset": "brick_crosswalk",
+    "name": "brick_crosswalk_diff_1k.jpg",
+    "map": "Diffuse",
+    "creator": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brick_crosswalk",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_crosswalk/brick_crosswalk_diff_1k.jpg",
+    "original": "district-zero-assets/originals/textures/brick_crosswalk_diff_1k.jpg",
+    "size": 817296,
+    "sha256": "0B29F7E12DBB686810848F4C7FAE2C85F32D90DAFFA223FAF3BCE06C6BEEF86C"
+  },
+  {
+    "asset": "brick_crosswalk",
+    "name": "brick_crosswalk_nor_gl_1k.jpg",
+    "map": "nor_gl",
+    "creator": [
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/brick_crosswalk",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_crosswalk/brick_crosswalk_nor_gl_1k.jpg",
+    "original": "district-zero-assets/originals/textures/brick_crosswalk_nor_gl_1k.jpg",
+    "size": 804375,
+    "sha256": "5BA48AAA43C7BF884F3D616D36F8817AB2E2C971EB2C3753CCC3E9264CA3D525"
+  },
+  {
+    "asset": "modern_evening_street",
+    "name": "modern_evening_street_1k.hdr",
+    "map": "hdri",
+    "creator": [
+      "Grzegorz Wronkowski"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/modern_evening_street",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/modern_evening_street_1k.hdr",
+    "original": "district-zero-assets/originals/hdri/modern_evening_street_1k.hdr",
+    "size": 1651202,
+    "sha256": "60A94C41CB1488C7C33C6F65994B31609AF95B3F58A857B766A46653FC346270"
+  }
+]

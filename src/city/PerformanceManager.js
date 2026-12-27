@@ -7,12 +7,12 @@ export const percentile = (values,p) => { if(!values.length)return 0;const sorte
 
 // Pure, bounded metrics and adaptation. It never owns an animation callback.
 export class PerformanceManager {
-  constructor({preset='auto',coarse=false,deviceDpr=1,onChange=()=>{}}={}) {
-    Object.assign(this,{coarse,deviceDpr,onChange});this.resetMetrics();this.setPreset(preset);
+  constructor({preset='auto',coarse=false,deviceDpr=1,initialLevel=coarse?'medium':'high',onChange=()=>{}}={}) {
+    Object.assign(this,{coarse,deviceDpr,initialLevel,onChange});this.resetMetrics();this.setPreset(preset);
   }
   setPreset(value){
     this.preset=['auto',...Object.keys(GRAPHICS)].includes(value)?value:'auto';
-    this.level=this.preset==='auto'?(this.coarse?'medium':'high'):this.preset;
+    this.level=this.preset==='auto'?this.initialLevel:this.preset;
     this.config=GRAPHICS[this.level];this.dpr=Math.min(this.deviceDpr,this.config.maxDpr);this.window=[];this.slow=0;this.fast=0;this.cooldown=0;this.last=null;
     this.resetClock();this.onChange(this.snapshot());
   }

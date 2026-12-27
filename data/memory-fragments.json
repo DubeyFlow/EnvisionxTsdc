@@ -1,0 +1,89 @@
+{
+  "featuredSource": {
+    "title": "ENVISION / 2025",
+    "label": "CSI TSDC official Instagram story highlight",
+    "url": "https://www.instagram.com/stories/highlights/18101956216693837/",
+    "attribution": "CSI TSDC",
+    "date": null
+  },
+  "items": [
+    {
+      "id": "sih-internal-round",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/DcjNv8ODdfG/",
+      "mediaType": "photo",
+      "caption": "Smart India Hackathon (SIH) — Internal Round 2026",
+      "alt": "CSI TSDC photographs from the Smart India Hackathon Internal Round 2026.",
+      "eventName": "Smart India Hackathon (SIH) — Internal Round 2026",
+      "categories": ["Smart India Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-08-27",
+      "attribution": "CSI TSDC / Instagram"
+    },
+    {
+      "id": "sih-captains",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/Dc3TOBxjdC7/",
+      "mediaType": "photo",
+      "caption": "The captains of SIH.",
+      "alt": "CSI TSDC post introducing the captains of SIH.",
+      "eventName": "Smart India Hackathon (SIH)",
+      "categories": ["Smart India Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-09-04",
+      "attribution": "CSI TSDC / Instagram"
+    },
+    {
+      "id": "sih-leading-the-vision",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/Dc3B_xWDQe1/",
+      "mediaType": "photo",
+      "caption": "Leading the vision. Building the purpose.",
+      "alt": "CSI TSDC post about the people leading its SIH effort.",
+      "eventName": "Smart India Hackathon (SIH)",
+      "categories": ["Smart India Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-09-04",
+      "attribution": "CSI TSDC / Instagram"
+    },
+    {
+      "id": "hackathon-winners",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/DbDFtg2jYzI/",
+      "mediaType": "photo",
+      "caption": "Winners at the finish line after 24 hours of building.",
+      "alt": "CSI TSDC photographs celebrating hackathon winners.",
+      "eventName": null,
+      "categories": ["Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-07-21",
+      "attribution": "CSI TSDC / Instagram"
+    },
+    {
+      "id": "hackathon-participants",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/DbDEYFDjSF_/",
+      "mediaType": "photo",
+      "caption": "The participants behind 24 hours of building.",
+      "alt": "CSI TSDC photographs of hackathon participants.",
+      "eventName": null,
+      "categories": ["Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-07-21",
+      "attribution": "CSI TSDC / Instagram"
+    },
+    {
+      "id": "hackathon-moments",
+      "imagePath": null,
+      "postUrl": "https://www.instagram.com/p/DbDCb16jQa_/",
+      "mediaType": "photo",
+      "caption": "Shared smiles and high-fives from an intense 24 hours.",
+      "alt": "CSI TSDC photographs of shared moments during a hackathon.",
+      "eventName": null,
+      "categories": ["Hackathon"],
+      "eventDate": null,
+      "publishedDate": "2026-07-21",
+      "attribution": "CSI TSDC / Instagram"
+    }
+  ]
+}

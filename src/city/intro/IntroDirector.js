@@ -6,11 +6,11 @@ import { reducedMotion } from '../MotionPreference.js';
 const SEEN='envision.city-intro.seen.v1';
 export function directContent(hash){return /^#store\//.test(hash)||['#manifesto','#campus','#programme','#frequencies','#arcade','#wall'].includes(hash);}
 export class IntroDirector {
-  constructor({ onBrowse=()=>{}, onReplay=()=>{}, audio=new IntroAudio(), graphics, storage, reduced=reducedMotion() }={}) {
+  constructor({ onBrowse=()=>{}, onReplay=()=>{}, audio=new IntroAudio(), graphics, storage, reduced=reducedMotion(), directEntry=false }={}) {
     this.root=document.querySelector('#city-intro');this.shell=document.querySelector('#city-shell');this.audio=audio;this.graphics=graphics||new IntroGraphics(this.root);this.storage=storage;this.reduced=reduced;
     this.abort=new AbortController();this.state='loading';this.elapsed=0;this.bridgeCompleted=false;this.tutorialPending=true;
     let seen=false;try{this.storage=storage===undefined?globalThis.sessionStorage:storage;seen=this.storage?.getItem(SEEN)==='1';}catch{this.storage=null;}
-    this.bypassed=seen||directContent(location.hash);if(this.bypassed){this.state='complete';this.root.hidden=true;this.tutorialPending=false;}else{this.root.hidden=false;this.shell.inert=true;}
+    this.directEntry=directEntry;this.bypassed=directEntry||seen||directContent(location.hash);if(this.bypassed){this.state='complete';this.root.hidden=true;this.tutorialPending=false;}else{this.root.hidden=false;this.shell.inert=true;}
     this.root.dataset.phase='identity';this.root.dataset.reduced=String(reduced);this.root.querySelector('[data-intro-motion]').textContent=reduced?'REDUCED MOTION / DIRECT CITY ENTRY':'AN ORIGINAL DISTRICT IN MOTION';
     const signal=this.abort.signal;
     this.root.querySelector('#intro-play').addEventListener('click',()=>this.play(),{signal});
@@ -30,13 +30,13 @@ export class IntroDirector {
   get active(){return ['loading','ready','playing'].includes(this.state);}
   setReducedMotion(value){this.reduced=value;this.root.dataset.reduced=String(value);this.root.querySelector('[data-intro-motion]').textContent=value?'REDUCED MOTION / DIRECT CITY ENTRY':'AN ORIGINAL DISTRICT IN MOTION';if(value&&this.state==='playing')this.finish();}
   stage(text){if(!this.disposed&&this.state!=='failed')this.root.querySelector('#intro-status').textContent=text;}
-  attach(bridge){if(this.disposed)return;this.bridge=bridge;this.ready=true;document.querySelector('#replay-intro').disabled=false;
+  attach(bridge){if(this.disposed)return;this.bridge=bridge;this.ready=true;document.querySelector('#replay-intro').disabled=this.directEntry;
     if(this.state==='complete'){this.finishBridge();return;}this.state='ready';this.stage('District ready. Choose your entrance.');
     this.root.querySelector('#intro-play').disabled=false;this.root.querySelector('#intro-play').textContent=this.reduced?'Start exploring ↗':'Enter the district ↗';
     if(!document.querySelector('dialog[open]'))this.root.querySelector('#intro-play').focus({preventScroll:true});
   }
   play({replay=false}={}){
-    if(!this.ready||this.disposed||this.state==='playing'||this.state==='failed')return false;
+    if(this.directEntry||!this.ready||this.disposed||this.state==='playing'||this.state==='failed')return false;
     if(this.state==='complete'&&!replay)return false;
     this.hideTutorial();this.tutorialPending=true;this.elapsed=0;this.bridgeCompleted=false;this.state='playing';this.root.hidden=false;this.shell.inert=true;
     this.root.dataset.phase='identity';this.root.dataset.playing='true';this.root.querySelector('#intro-play').hidden=true;

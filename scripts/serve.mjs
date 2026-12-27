@@ -11,7 +11,8 @@ const server = http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (pathname.endsWith('/')) pathname += 'index.html';
     const file = path.resolve(root, `.${pathname}`), relative = path.relative(root, file);
-    if (relative.startsWith('..') || path.isAbsolute(relative) || relative.split(path.sep).some(p => p.startsWith('.')) || ['backups', 'assets-source'].includes(relative.split(path.sep)[0])) { res.writeHead(403); return res.end(); }
+    const parts=relative.split(path.sep);
+    if (relative.startsWith('..') || path.isAbsolute(relative) || parts.some(p => p.startsWith('.')) || ['backups', 'assets-source'].includes(parts[0]) || parts[0]==='district-zero-assets'&&parts[1]==='originals') { res.writeHead(403); return res.end(); }
     const data = await fs.readFile(file); res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); res.end(req.method === 'HEAD' ? undefined : data);
   } catch { res.writeHead(404); res.end('Not found'); }
 });

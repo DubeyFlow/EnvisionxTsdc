@@ -1,0 +1,8 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+// One batch per material; repeated furniture, tiles, window trim and fans share a cube.
+export class FurnitureFactory{
+ constructor(root,resources){this.root=root;this.resources=resources;this.geometry=new THREE.BoxGeometry(1,1,1);resources.add(this.geometry);this.batches=new Map();this.matrix=new THREE.Matrix4();this.object=new THREE.Object3D();}
+ box(material,x,y,z,w,h,d,yaw=0){if(!this.batches.has(material))this.batches.set(material,[]);this.batches.get(material).push({x,y,z,w,h,d,yaw});}
+ finish(){for(const[material,items]of this.batches){const mesh=new THREE.InstancedMesh(this.geometry,material,items.length);items.forEach((p,i)=>{this.object.position.set(p.x,p.y,p.z);this.object.scale.set(p.w,p.h,p.d);this.object.rotation.set(0,p.yaw,0);this.object.updateMatrix();mesh.setMatrixAt(i,this.object.matrix);});mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingSphere();this.root.add(mesh);}this.batches.clear();}
+ desk(p,materials,computer=false){const b=this.box.bind(this),{wood,metal,seat,screen}=materials;b(wood,p.x,.76,p.z,1.75,.1,.85);for(const dx of[-.72,.72])for(const dz of[-.32,.32])b(metal,p.x+dx,.37,p.z+dz,.055,.74,.055);const sign=p.yaw===0?-1:1,cz=p.z-sign*.64;b(seat,p.x,.45,cz,.48,.08,.45);b(seat,p.x,.77,cz-sign*.22,.48,.55,.065);for(const dx of[-.18,.18])b(metal,p.x+dx,.23,cz,.045,.45,.35);b(materials.paper,p.x-.35,.83,p.z,.38,.012,.27,p.yaw);if(computer){b(metal,p.x+.25,1.12,p.z+sign*.22,.68,.48,.07);b(screen,p.x+.25,1.12,p.z+sign*.17,.58,.36,.012);b(metal,p.x+.25,.88,p.z,.55,.03,.17);}}
+}

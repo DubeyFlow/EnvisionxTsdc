@@ -9,15 +9,15 @@ import { bindFieldCar } from './FieldCar.js';
 import { bindSupercar, SUPERCAR_ASSET } from './SupercarRig.js';
 import { batch } from './StaticBatch.js';
 import { reducedMotion } from './MotionPreference.js';
-import { NightLighting } from './neon/NightLighting.js';
 import { applyNightMaterials } from './neon/NeonMaterials.js';
 import { BillboardManager } from './billboards/BillboardManager.js';
-import { CyberDistrict } from './neon/CyberDistrict.js';
 import { NPCManager } from './npc/NPCManager.js';
 import { PedestrianNetwork } from './npc/PedestrianNetwork.js';
 import {DenseEntrance} from './neon/DenseEntrance.js';
 import {BUILDING_CORES} from './neon/DenseLayout.js';
 import {denseStreetFittings} from './neon/DenseStreetFittings.js';
+import { DistrictLight } from './district/Atmosphere.js';
+import { DistrictZero } from './district/DistrictZero.js';
 
 function batchCar(car){
   for(const name of ['Body','Cockpit','Wheel_FL','Wheel_FR','Wheel_RL','Wheel_RR']){const part=car.root.getObjectByName(name);if(part)batch(part);}
@@ -31,25 +31,26 @@ export class CityScene {
       this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       this.renderer.setPixelRatio(1);
       this.assets.configure(this.renderer);
-      this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.05;
+      this.renderer.outputColorSpace = THREE.SRGBColorSpace; this.renderer.toneMapping = THREE.ACESFilmicToneMapping; this.renderer.toneMappingExposure = 1.13;
       this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.scene = this.assets.own(new THREE.Scene());
-      this.lighting = new NightLighting(this.scene, DESTINATIONS.find(d=>d.id==='hq')); this.sun = this.lighting.moon;
+      this.lighting = new DistrictLight(this.scene); this.sun = this.lighting.sun;
       // A tiny generated studio environment supplies soft paint/glass reflections.
       // It adds no lights, cube-camera loops, external HDR downloads or bloom.
       const pmrem=new THREE.PMREMGenerator(this.renderer),room=new RoomEnvironment();
-      let panel=0;room.traverse(o=>{if(o.material?.isMeshBasicMaterial)o.material.color.set(['#327c9c','#7c3c67','#c58c52'][panel++%3]);else if(o.material?.color)o.material.color.set('#364b66');});
-      this.environment=pmrem.fromScene(room,.025, .1,100);this.scene.environment=this.environment.texture;this.scene.environmentIntensity=.35;room.dispose();pmrem.dispose();
+      let panel=0;room.traverse(o=>{if(o.material?.isMeshBasicMaterial)o.material.color.set(['#4879a0','#7291bb','#c1deee'][panel++%3]);else if(o.material?.color)o.material.color.set('#435a75');});
+      this.environment=pmrem.fromScene(room,.025, .1,100);this.scene.environment=this.environment.texture;this.scene.environmentIntensity=.47;room.dispose();pmrem.dispose();
       this.renderer.info.autoReset=false;
       this.camera = new THREE.PerspectiveCamera(50, 1, .08, 500);
       this.rig = new DrivingCamera(this.camera, reducedMotion(), collision);
       onProgress('Lighting and camera prepared. Building the connected street…');
       const m=this.materials=new Materials(this.assets);applyNightMaterials(m);
-      this.billboards=new BillboardManager();this.cyberDistrict=new CyberDistrict(this.scene,this.assets);
+      this.billboards=new BillboardManager({configs:{}});
       this.landmarks=new Map();this.facades=new Map();
       for(const d of DESTINATIONS){const facade=new DenseEntrance(d,m,this.billboards);if(d.id==='hq')this.hq=facade;const root=facade.root;root.userData.front=d.front;root.userData.depth=5;root.userData.artStatus=d.artStatus;this.scene.add(root);this.landmarks.set(d.id,root);this.facades.set(d.id,facade);}
       for(const b of BUILDING_CORES)collision.addBox(b.x,b.z,b.width,b.depth,b.height,0,b);
       denseStreetFittings(this.scene,collision,m);
+      this.district=new DistrictZero(this.scene,roads,this.facades,this.assets);
       this.car=batchCar(buildCar(m));this.scene.add(this.car.root);this.assets.own(this.scene);
       this.reduced=reducedMotion();this.doorOpen=0;this.shadowClock=Infinity;
       this.doors=[...this.landmarks].map(([id,root])=>({id,left:root.getObjectByName('DoorLeft'),right:root.getObjectByName('DoorRight')}));
@@ -59,7 +60,7 @@ export class CityScene {
       this.renderer.domElement.setAttribute('aria-hidden', 'true'); container.append(this.renderer.domElement);
       this.renderer.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); onLost(); }, { signal: this.abort.signal });
       this.observer = new ResizeObserver(() => this.resize()); this.observer.observe(container); this.resize();
-      // One shared district streams once during the intro; Skip remains immediate.
+      // Geometry is ready independently of the streamed surface maps and pedestrians.
       this.pedestrians=new PedestrianNetwork(roads,collision);this.npcs=new NPCManager(this.scene,this.assets,{network:this.pedestrians});this.npcs.setReduced(this.reduced);this.heroStatus=this.cityStatus='loading';this.cityPromise=this.loadCity();this.hqPromise=this.cityPromise;this.npcPromise=this.cityPromise.then(()=>{if(!this.disposed)return this.npcs.load();});
       if(new URLSearchParams(location.search).get('debug')==='collision')void import('./CollisionDebug.js').then(({CollisionDebug})=>{if(!this.disposed)this.collisionDebug=new CollisionDebug(this.scene,roads,collision,this.npcs,this.assets);});
     } catch (error) { this.dispose(); throw error; }
@@ -68,11 +69,19 @@ export class CityScene {
     if (id === this.highlighted) return; this.highlighted = id;
     for(const[storeId,record]of this.billboards.records)record.material.emissiveIntensity=storeId===id?1.22:1.05;
     for (const [storeId, root] of this.landmarks) root.traverse(o => {
-      if (o.material?.isMeshBasicMaterial && o.material.map && !o.material.userData.environmentGraphic) o.material.color.set(storeId === id ? '#fff3b7' : '#ffffff');
       if(o.name==='ThresholdStripe')o.material.emissiveIntensity=storeId===id?.35:0;
     });
   }
   interaction(id,state) {this.activeStore=id;this.storeState=state;}
+  arrive(pose){
+    if(this.reduced||this.arrival||this.rig.firstPerson)return;
+    this.arrival={elapsed:0,pose:{x:pose.x,z:pose.z}};
+  }
+  cancelArrival(){
+    if(!this.arrival)return;
+    if(this.rig.scripted===this.arrival.frame){this.rig.scripted=null;this.rig.initial=true;}
+    this.arrival=null;
+  }
   setQuality(quality){
     if(this.disposed)return;this.quality=quality;
     if(this.renderer.getPixelRatio()!==quality.dpr)this.renderer.setPixelRatio(quality.dpr);
@@ -89,13 +98,29 @@ export class CityScene {
     this.shadowLODClock=Infinity;
     this.npcs?.setQuality(quality);
     this.car?.setQuality?.(quality);
-    this.cyberDistrict?.setQuality(quality);
+    if(quality.level==='high')void this.loadReflections();
+    this.scene.environment=this.hdrEnvironment&&quality.level==='high'?this.hdrEnvironment.texture:this.environment.texture;
   }
   setMotion(reduced){this.reduced=reduced;this.rig.reduced=reduced;this.billboards.setReduced(reduced);this.npcs?.setReduced(reduced);if(reduced&&this.rig.cinematic)this.rig.cinematic.duration=0;}
   suspendMedia(value){this.billboards?.suspend(value);this.npcs?.suspend(value);}
   async loadCity(){
-    try{const ready=await this.cyberDistrict.load();if(this.disposed)return;this.cityStatus=ready?'ready':'asset-unavailable';this.heroStatus=ready?'ready':'fallback';this.renderer.shadowMap.needsUpdate=true;}
-    catch(error){if(!this.disposed){this.cityStatus='asset-unavailable';this.heroStatus='fallback';console.warn('[City] Supplied district unavailable; content remains accessible.',error);}}
+    this.cityStatus=this.heroStatus='ready';this.renderer.shadowMap.needsUpdate=true;
+    this.district.load();
+  }
+  async loadReflections(){
+    this.hdrPromise??=(async()=>{
+      try {
+        const {RGBELoader}=await import('three/addons/loaders/RGBELoader.js');
+        if(this.disposed)return;
+        const source=await new RGBELoader().loadAsync('/district-zero-assets/optimized/hdri/evening-street.hdr');
+        if(this.disposed){source.dispose();return;}
+        const pmrem=new THREE.PMREMGenerator(this.renderer);
+        try{this.hdrEnvironment=pmrem.fromEquirectangular(source);}
+        finally{source.dispose();pmrem.dispose();}
+        if(this.quality?.level==='high')this.scene.environment=this.hdrEnvironment.texture;
+      } catch { /* The generated reflection environment is already active. */ }
+    })();
+    return this.hdrPromise;
   }
   loadOptionalAssets() {
     if (this.optionalPromise) return this.optionalPromise;
@@ -120,10 +145,22 @@ export class CityScene {
     if (this.disposed) return;
     this.environmentTime=((this.environmentTime||0)+Math.max(0,dt))%600;
     for(const[id,facade]of this.facades)facade.update(this.environmentTime,this.reduced,this.highlighted===id);
+    if(this.arrival){
+      this.arrival.elapsed+=dt;
+      const amount=Math.max(0,1-this.arrival.elapsed/1.5);
+      if(!amount||this.reduced||this.rig.firstPerson||Math.hypot(pose.x-this.arrival.pose.x,pose.z-this.arrival.pose.z)>.14||this.rig.cinematic||this.rig.scripted&&this.rig.scripted!==this.arrival.frame)this.cancelArrival();
+      else{
+        const frame=this.rig.drivingView(pose),ease=amount*amount*(3-2*amount);
+        frame.position.x-=Math.sin(pose.yaw)*ease*2.1;
+        frame.position.y+=ease*.95;
+        frame.position.z+=(Math.cos(pose.yaw)*2.1-1.8)*ease;
+        frame.target.x+=ease*17;frame.target.y+=ease*3.9;frame.target.z+=ease*3.15;
+        frame.fov+=ease*10;this.rig.scripted=this.arrival.frame=frame;
+      }
+    }
     this.rig.update(pose, dt, overview);
-    this.lighting.update(this.environmentTime,this.reduced,this.camera,this.landmarks);this.architecture?.update(this.camera,pose,this.quality,dt);this.billboards.update(this.camera,dt);
+    this.lighting.update(this.environmentTime,this.reduced,this.camera,this.landmarks);this.district.update(this.environmentTime,dt,this.reduced,this.quality,pose,this.highlighted);this.billboards.update(this.camera,dt);
     this.npcs?.update(dt,this.camera,pose);
-    this.cyberDistrict?.update(this.camera);
     this.shadowLODClock=(this.shadowLODClock||0)+dt;
     if(this.shadowLODClock>.1){this.shadowLODClock=0;let changed=false;
 
@@ -151,6 +188,6 @@ export class CityScene {
   dispose() {
     if (this.disposed) return; this.disposed = true; this.abort?.abort(); this.observer?.disconnect();
     this.scene?.traverse(o => { if (o.isLight) o.shadow?.dispose?.(); });
-    this.effects?.dispose();this.effects=null;this.cyberDistrict?.dispose();this.collisionDebug?.dispose();this.npcs?.dispose();this.billboards?.dispose();this.assets.dispose(); this.environment?.dispose(); this.renderer?.dispose(); this.renderer?.domElement.remove();
+    this.effects?.dispose();this.effects=null;this.collisionDebug?.dispose();this.npcs?.dispose();this.billboards?.dispose();this.assets.dispose();this.hdrEnvironment?.dispose();this.environment?.dispose();this.renderer?.dispose();this.renderer?.domElement.remove();
   }
 }

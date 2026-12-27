@@ -1,0 +1,99 @@
+/* Shared navigation and document transitions. Loaded after each page's styles. */
+@view-transition { navigation: auto; }
+:root {
+  --universe-blue:#0866f5;
+  --universe-ink:#071a3d;
+  --universe-cyan:#8cd4fc;
+  --universe-gold:#fbbc3c;
+  --universe-ease:cubic-bezier(.2,.75,.2,1);
+}
+.site-header .brand img {
+  display:block;object-fit:contain;
+  transition:transform .22s var(--universe-ease);
+}
+.site-header .brand:hover img {transform:rotate(-2deg) scale(1.035)}
+.site-header .desktop-nav a {
+  font-weight:650;letter-spacing:.015em;
+  transition:color .18s,background .18s;
+}
+.site-header .desktop-nav a[aria-current=page]:after {
+  transform:scaleX(1);height:3px;
+}
+.site-header .desktop-nav a[aria-current=page]:before {
+  content:'';position:absolute;bottom:0;left:50%;width:4px;height:4px;
+  background:var(--universe-blue);transform:rotate(45deg);
+}
+.site-header #menu-open {
+  translate:var(--magnet-x,0px) var(--magnet-y,0px);
+  transition:translate .2s var(--universe-ease),background .2s;
+}
+#site-menu {
+  counter-reset:route;
+  transition:opacity .2s,transform .24s var(--universe-ease),display .24s allow-discrete,overlay .24s allow-discrete;
+  opacity:0;transform:translateY(-8px);
+}
+#site-menu[open] {opacity:1;transform:none}
+@starting-style {#site-menu[open]{opacity:0;transform:translateY(-8px)}}
+#site-menu nav a {counter-increment:route;position:relative}
+#site-menu nav a:before {
+  content:counter(route,decimal-leading-zero);font:600 10px/1 monospace;
+  color:var(--universe-cyan);display:inline-block;vertical-align:middle;margin-right:12px;
+}
+#site-menu nav a[aria-current]:after {content:' / HERE';font:600 9px monospace;color:var(--universe-gold)}
+.universe-cursor {
+  position:fixed;left:0;top:0;width:20px;height:20px;border:1px solid #1681ff;
+  border-radius:50%;pointer-events:none;z-index:10000;opacity:0;
+  box-shadow:0 0 0 1px #fff8;transition:opacity .12s;
+  transform:translate(-50%,-50%);
+}
+.universe-cursor.is-active {opacity:1}
+.universe-cursor:after {
+  content:'';position:absolute;inset:7px;background:var(--universe-blue);border-radius:50%;
+}
+.universe-reveal {animation:universe-ink-in .36s var(--universe-ease) both}
+@keyframes universe-ink-in {from{clip-path:inset(0 0 0 7%);opacity:.72}to{clip-path:inset(0);opacity:1}}
+
+/* Native document navigation retains URLs, history, modifier clicks and scroll restoration. */
+::view-transition-old(root) {animation:universe-out .16s ease-out both}
+::view-transition-new(root) {animation:universe-in .28s var(--universe-ease) both}
+@keyframes universe-out {to{opacity:.78}}
+@keyframes universe-in {from{opacity:.72}to{opacity:1}}
+html:has(body[data-page=events])::view-transition-new(root) {
+  animation:universe-spray .34s var(--universe-ease) both;
+}
+@keyframes universe-spray {
+  from{clip-path:polygon(0 0,0 0,0 12%,0 24%,0 36%,0 48%,0 60%,0 72%,0 84%,0 100%,0 100%)}
+  72%{clip-path:polygon(0 0,76% 0,83% 12%,72% 24%,85% 36%,78% 48%,88% 60%,75% 72%,83% 84%,74% 100%,0 100%)}
+  to{clip-path:polygon(0 0,100% 0,100% 12%,100% 24%,100% 36%,100% 48%,100% 60%,100% 72%,100% 84%,100% 100%,0 100%)}
+}
+html:has(body[data-page=about])::view-transition-new(root) {animation:universe-comic .3s var(--universe-ease) both}
+@keyframes universe-comic {
+  from{clip-path:polygon(0 0,100% 0,100% 0,90% 32%,100% 33%,82% 66%,100% 67%,90% 100%,0 100%);transform:translateX(12px)}
+  to{clip-path:polygon(0 0,100% 0,100% 0,100% 32%,100% 33%,100% 66%,100% 67%,100% 100%,0 100%);transform:none}
+}
+html:has(body[data-page=schedule])::view-transition-new(root) {animation:universe-time .32s var(--universe-ease) both}
+@keyframes universe-time {from{clip-path:circle(0% at 90% 8%)}to{clip-path:circle(150% at 90% 8%)}}
+html:has(body[data-page=gallery])::view-transition-new(root) {animation:universe-exposure .32s ease-out both}
+@keyframes universe-exposure {from{filter:brightness(1.65);opacity:.65}to{filter:brightness(1);opacity:1}}
+html:has(body[data-page=register])::view-transition-new(root) {animation:universe-scan .3s var(--universe-ease) both}
+@keyframes universe-scan {from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+html:has(body[data-page=campus-map])::view-transition-new(root) {animation:universe-signal .32s var(--universe-ease) both}
+@keyframes universe-signal {
+  from{clip-path:polygon(0 0,100% 0,100% 0,75% 0,75% 0,50% 0,50% 0,25% 0,25% 0,0 0)}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,75% 100%,75% 100%,50% 100%,50% 100%,25% 100%,25% 100%,0 100%)}
+}
+@media(max-width:760px){
+  #site-menu {max-height:90dvh;overflow:auto}
+  #site-menu nav a {width:100%;padding:10px 0}
+  .site-header .brand img {max-width:130px;height:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  @view-transition {navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+  #site-menu,.site-header .brand img,.site-header #menu-open {transition:none!important}
+  .universe-cursor {display:none}
+  .universe-reveal {animation:none}
+}
+
+.site-header .desktop-nav a {position:relative}
+.site-header .desktop-nav a:hover {color:var(--universe-blue)}

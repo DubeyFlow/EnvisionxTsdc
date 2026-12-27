@@ -1,0 +1,69 @@
+/* Infinite Dimension / Phase 1. Homepage-only; intro and content pages are scoped separately. */
+.event-dimension-ui{position:relative;z-index:8;background:#08090b;padding:35px 6vw}.event-dimension-ui nav{display:flex;gap:20px;flex-wrap:wrap}.event-dimension-ui button{color:#f4f2ed;border:0;border-bottom:1px solid #555;font:12px SpaceGrotesk;padding:10px 0}.event-dimension-ui button[aria-current]{border-color:#f17073;color:#f17073}.has-spatial-scene .event-dimension-ui{position:fixed;inset:100px 4vw auto;background:transparent;padding:0;pointer-events:none}.event-dimension-ui nav,.event-dimension-ui aside{pointer-events:auto}.event-dimension-ui [data-event-overlay]{position:fixed;right:5vw;top:37%;max-width:270px;background:#07080bee;padding:22px;border-left:2px solid #a52b32}.event-dimension-ui aside h2{font-size:38px;margin:12px 0}.event-dimension-ui aside p{font-size:12px;line-height:1.6}.event-dimension-ui aside a{display:block;padding:10px 0;font:11px SpaceGrotesk;min-height:44px}.event-hover-info{opacity:.65;transition:opacity .2s}.is-hovered .event-hover-info{opacity:1}.is-hovered a:first-of-type{color:#f17073}
+@media(max-width:759px){.has-spatial-scene .event-dimension-ui{top:85px;left:6vw;right:6vw}.event-dimension-ui [data-event-overlay]{top:auto;bottom:115px;left:6vw;right:6vw;max-width:none;padding:10px 15px}.event-dimension-ui aside h2{display:none}.event-dimension-ui aside p{margin:0 0 5px;font-size:11px}.event-dimension-ui aside .event-hover-info{display:none}.event-dimension-ui aside a{display:inline-flex;margin-right:15px;font-size:9px}.event-dimension-ui aside>p:first-child{display:none}}
+body[data-page=home]{background:#040506;color:#f4f2ed;font-family:SpaceGrotesk,Arial,sans-serif;overflow-x:clip}
+body[data-page=home]>.site-header{position:fixed;inset:0 0 auto;background:#07080be8;border-bottom:1px solid #ffffff18;color:#f4f2ed;z-index:20;min-height:80px}
+body[data-page=home] .site-header .brand.wall-logo{position:relative;inset:auto;display:block;width:134px;flex-shrink:0;padding:0;margin:0;background:transparent;transform:none;box-shadow:none;perspective:none}
+body[data-page=home] .site-header .brand.wall-logo img{width:100%;margin:0}
+body[data-page=home] .desktop-nav a{color:#e4e3df}
+body[data-page=home] .desktop-nav a[aria-current]{color:#f4f2ed;box-shadow:0 2px #d94246}
+body[data-page=home] .desktop-nav a:after{background:#d94246}
+body[data-page=home] .desktop-nav a[href='/register/']{background:#f4f2ed;color:#0b0c0e}
+body[data-page=home] :is(a,button):focus-visible{outline-color:#f17073}
+body[data-page=home] #site-menu{background:#111215;color:#f4f2ed}
+body[data-page=home] #site-menu a[aria-current]{color:#f17073}
+body[data-page=home] #menu-open{font-family:SpaceGrotesk,sans-serif;font-size:12px;border-color:#ffffff65}
+.dimension-experience{position:relative;isolation:isolate;background:#040506}
+.dimension-canvas{position:fixed;inset:0;z-index:-1;background:#040506;pointer-events:none}
+.dimension-canvas canvas{display:block;width:100%;height:100%}
+.dimension-scroll-track{display:none}
+.has-spatial-scene .dimension-scroll-track{display:block;height:600svh;pointer-events:none}
+.dimension-semantic{position:relative}
+.dimension-semantic section{min-height:100svh;padding:170px 7vw 100px;border-bottom:1px solid #ffffff20;display:flex;flex-direction:column;justify-content:center;background:#08090b;overflow:hidden}
+.dimension-semantic .wall-title{position:relative;inset:auto;font:clamp(64px,14vw,230px)/1 EnvisionDisplay;margin:0 0 25px;letter-spacing:-.035em;color:#f4f2ed;view-transition-name:page-title}
+.dimension-semantic h2{font-size:clamp(78px,14vw,225px);line-height:1.02;margin:0 0 30px}
+.dimension-semantic h2 span{display:block}
+.dimension-semantic h2 span:nth-child(2){color:#f17073;margin-left:12vw}
+.dimension-semantic p{max-width:470px;font-size:16px;line-height:1.7;color:#b8b9bd}
+.dimension-semantic .dimension-index{font:11px/1.5 SpaceGrotesk,sans-serif;letter-spacing:.12em;color:#f17073;margin-bottom:25px}
+.dimension-semantic .dimension-subtitle{font-size:clamp(20px,3vw,42px);letter-spacing:.15em;color:#f4f2ed;margin:0 0 40px}
+.dimension-semantic a{display:inline-flex;align-items:center;min-height:48px;font:12px SpaceGrotesk;color:#f4f2ed;margin-right:25px}
+.dimension-semantic .static-frame{position:absolute;inset:13% 5%;border:1px solid #ffffff15;pointer-events:none;z-index:0}
+.dimension-semantic .static-frame:after{content:'';position:absolute;top:25%;left:-2px;width:3px;height:85px;background:#a92b32}
+.has-spatial-scene .dimension-semantic{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dimension-interface{position:relative;display:flex;align-items:center;justify-content:space-between;padding:15px 5vw 25px;gap:24px;border-top:1px solid #ffffff25;background:#08090b;font:10px/1.5 SpaceGrotesk,sans-serif;letter-spacing:.04em;z-index:5}
+.has-spatial-scene .dimension-interface{position:fixed;inset:auto 4vw 24px;padding:17px 0 0;background:transparent}
+.dimension-interface .dimension-position{display:flex;align-items:center;gap:18px}
+.dimension-position:before{content:'';width:5px;height:5px;background:#d94246;flex-shrink:0}
+.dimension-interface .dimension-controls{display:flex;align-items:center;gap:14px}
+.dimension-interface button,.dimension-interface a{font:11px/1.5 SpaceGrotesk,sans-serif;color:#f4f2ed;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;padding:8px 4px;border:0;background:transparent;letter-spacing:.03em}
+.dimension-interface button:hover,.dimension-interface a:hover{color:#f17073}
+.dimension-interface [role=progressbar]{position:absolute;left:0;right:0;top:0;height:1px;background:#ffffff35;pointer-events:none}
+.dimension-interface [role=progressbar]:after{content:'';display:block;width:100%;height:2px;background:#cb353e;transform:scaleX(var(--progress,0));transform-origin:left}
+.dimension-interface .dimension-percent{font-variant-numeric:tabular-nums;color:#b8b9bd;min-width:28px}
+.dimension-experience:not(.has-spatial-scene) .dimension-interface [role=progressbar],.dimension-experience:not(.has-spatial-scene) .dimension-position,.dimension-experience:not([data-render]) [data-spatial-motion]{display:none}
+.dimension-experience:not([data-render]) [data-spatial-browse]{display:none}
+body[data-page=home] .site-footer{position:relative;z-index:6;background:#08090b;color:#e2e1dd;border-top:1px solid #ffffff20;padding-top:35px}
+body[data-page=home] .footer-logo{width:210px;background:transparent;padding:0;margin:30px 0;transform:none}
+body[data-page=home] .footer-top p{font:24px/1.2 EnvisionDisplay}
+body[data-page=home] .footer-bottom{color:#a9aaae}
+body[data-page=home] .skip{background:#f4f2ed;color:#08090b}
+@media(max-width:759px){
+ body[data-page=home]>.site-header{min-height:72px;padding:12px 6vw}
+ body[data-page=home] .site-header .brand.wall-logo{width:118px}
+ .dimension-semantic section{padding:125px 6vw 100px;min-height:92svh}
+ .dimension-semantic .wall-title{font-size:18vw}
+ .dimension-semantic .dimension-subtitle{font-size:17px;letter-spacing:.08em}
+ .dimension-semantic h2{font-size:23vw}
+ .dimension-semantic p{font-size:14px}
+ .dimension-interface{padding:20px 6vw;gap:12px;flex-wrap:wrap}
+ .has-spatial-scene .dimension-interface{left:6vw;right:6vw;bottom:max(14px,env(safe-area-inset-bottom));padding-top:12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+ .dimension-interface .dimension-position{grid-column:1/-1;gap:10px;font-size:9px}
+ .dimension-interface .dimension-controls{gap:14px;grid-column:1/-1;justify-content:space-between}
+ .dimension-interface [data-spatial-jump]{display:none}
+ .dimension-interface button,.dimension-interface a{font-size:10px;min-height:44px}
+ .dimension-interface .dimension-percent{margin-left:auto;font-size:9px}
+ .has-spatial-scene .dimension-scroll-track{height:550svh}
+}
+@media(max-height:520px) and (min-width:760px){body[data-page=home]>.site-header{min-height:60px;padding:8px 4vw}.has-spatial-scene .dimension-interface{bottom:10px;padding-top:5px}.dimension-interface button,.dimension-interface a{min-height:32px}}
+@media(prefers-reduced-motion:reduce){.dimension-semantic section{scroll-margin-top:80px}}

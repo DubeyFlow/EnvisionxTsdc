@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>District Zero Asset Preview</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071629;color:#dceeff;font:15px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:22px}h1{font-size:clamp(29px,5vw,56px);margin:0 0 15px}
+.tools{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:14px}.tools label{display:grid;gap:4px}.tools .check{display:flex;align-items:center;min-height:44px}button,select{min-height:44px;color:inherit;background:#132e4c;border:1px solid #6f9abd;padding:7px 10px}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #70d2ff;outline-offset:3px}
+#stage{height:min(58svh,580px);min-height:230px;border:1px solid #4b7499}canvas{display:block;width:100%;height:100%;touch-action:none}p,dl{margin:14px 0}dl{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:6px 16px}dd{margin:0;overflow-wrap:anywhere}dt{color:#9bd8f8}a{color:#adecff}
+</style>
+</head>
+<body><main><h1>District Zero asset preview</h1><div class="tools">
+<label>Model <select id="model"></select></label>
+<label>Lighting <select id="lighting"><option value="studio">Neutral studio</option><option value="blue">ENVISION blue</option></select></label>
+<label>Animation <select id="clip" disabled><option value="">Rest pose</option></select></label>
+<label class="check"><input id="wireframe" type="checkbox"> Wireframe</label><button id="reset" type="button">Fit model</button>
+</div><div id="stage" aria-label="3D model preview. Drag to orbit or scroll to zoom."></div><p id="status" role="status"></p><dl id="details"></dl>
+<a href="../credits.html">Asset credits</a></main><script type="module" src="./preview.js"></script></body></html>

@@ -1,0 +1,174 @@
+[
+  {
+    "asset": "asphalt_track",
+    "name": "asphalt_track_diff_1k.jpg",
+    "map": "Diffuse",
+    "creator": [
+      "Dimitrios Savva"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/asphalt_track",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_diff_1k.jpg",
+    "original": "district-zero-assets/originals/textures/asphalt_track_diff_1k.jpg",
+    "size": 858925,
+    "sha256": "05C4E79CD99160075969D37BFC6EF72BE262153A410BB45510B2C23F7303894C"
+  },
+  {
+    "asset": "asphalt_track",
+    "name": "asphalt_track_nor_gl_1k.jpg",
+    "map": "nor_gl",
+    "creator": [
+      "Dimitrios Savva"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/asphalt_track",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+    "original": "district-zero-assets/originals/textures/asphalt_track_nor_gl_1k.jpg",
+    "size": 832851,
+    "sha256": "18CAF02427A7CD9CD577CEAE5AA9DAA7BB3FFBA60598E2DF8AAF75D1925A8A94"
+  },
+  {
+    "asset": "asphalt_track",
+    "name": "asphalt_track_rough_1k.jpg",
+    "map": "Rough",
+    "creator": [
+      "Dimitrios Savva"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/asphalt_track",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_rough_1k.jpg",
+    "original": "district-zero-assets/originals/textures/asphalt_track_rough_1k.jpg",
+    "size": 459197,
+    "sha256": "0646D0CFBE6BF9EA4A8A9E43AEC826E7EC32A10B8AFF61BF5A4EC02B1BC3C363"
+  },
+  {
+    "asset": "asphalt_track",
+    "name": "asphalt_track_ao_1k.jpg",
+    "map": "AO",
+    "creator": [
+      "Dimitrios Savva"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/asphalt_track",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_ao_1k.jpg",
+    "original": "district-zero-assets/originals/textures/asphalt_track_ao_1k.jpg",
+    "size": 572610,
+    "sha256": "7BCED2814C5FF22C096446A15ABE2FC714CF8321FB381F778BE14F525E644AE7"
+  },
+  {
+    "asset": "concrete_wall_006",
+    "name": "concrete_wall_006_diff_1k.jpg",
+    "map": "Diffuse",
+    "creator": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_wall_006",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_diff_1k.jpg",
+    "original": "district-zero-assets/originals/textures/concrete_wall_006_diff_1k.jpg",
+    "size": 769415,
+    "sha256": "FEA247DD085CD05D8DEB335234C834764D622029DA351F8BCC8913935316BACD"
+  },
+  {
+    "asset": "concrete_wall_006",
+    "name": "concrete_wall_006_nor_gl_1k.jpg",
+    "map": "nor_gl",
+    "creator": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_wall_006",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_nor_gl_1k.jpg",
+    "original": "district-zero-assets/originals/textures/concrete_wall_006_nor_gl_1k.jpg",
+    "size": 1195078,
+    "sha256": "4FF16BB96FC2DF3EF71D22007151AFF1D8BF7CB10A493D3F8E973213A99DD428"
+  },
+  {
+    "asset": "concrete_wall_006",
+    "name": "concrete_wall_006_rough_1k.jpg",
+    "map": "Rough",
+    "creator": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_wall_006",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_rough_1k.jpg",
+    "original": "district-zero-assets/originals/textures/concrete_wall_006_rough_1k.jpg",
+    "size": 255004,
+    "sha256": "CEEE98C940B8F1E49169AF880497AA60EAAE5DE0AC5B3603AA753B76F687C455"
+  },
+  {
+    "asset": "concrete_wall_006",
+    "name": "concrete_wall_006_ao_1k.jpg",
+    "map": "AO",
+    "creator": [
+      "Dario Barresi",
+      "Charlotte Baglioni"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/concrete_wall_006",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_ao_1k.jpg",
+    "original": "district-zero-assets/originals/textures/concrete_wall_006_ao_1k.jpg",
+    "size": 1003879,
+    "sha256": "269844153ED757236F03629C9568F5AB816C7D6C502BCB7CCF8FE610D1A70E9E"
+  },
+  {
+    "asset": "metal_plate",
+    "name": "metal_plate_diff_1k.jpg",
+    "map": "Diffuse",
+    "creator": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/metal_plate",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+    "original": "district-zero-assets/originals/textures/metal_plate_diff_1k.jpg",
+    "size": 692234,
+    "sha256": "C6B6739EAC2C75CCC898E753D7833DF24EAFBDB9AA92FB6EABFB92ABD1A680A5"
+  },
+  {
+    "asset": "metal_plate",
+    "name": "metal_plate_nor_gl_1k.jpg",
+    "map": "nor_gl",
+    "creator": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/metal_plate",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+    "original": "district-zero-assets/originals/textures/metal_plate_nor_gl_1k.jpg",
+    "size": 770307,
+    "sha256": "994F851A84D52B51E97906021A1B7070EE6EAC9A789FEF041132268DE47D8E6B"
+  },
+  {
+    "asset": "metal_plate",
+    "name": "metal_plate_arm_1k.jpg",
+    "map": "arm",
+    "creator": [
+      "Rob Tuytel"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/metal_plate",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg",
+    "original": "district-zero-assets/originals/textures/metal_plate_arm_1k.jpg",
+    "size": 1004043,
+    "sha256": "FC4708B6700A2CC387654B693091DD0AC0CD1797AE803D75C894E62554FBEF07"
+  },
+  {
+    "asset": "urban_street_01",
+    "name": "urban_street_01_1k.hdr",
+    "map": "hdri",
+    "creator": [
+      "Andreas Mischok"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/urban_street_01",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_01_1k.hdr",
+    "original": "district-zero-assets/originals/hdri/urban_street_01_1k.hdr",
+    "size": 1840705,
+    "sha256": "4608DE4584AD25B20C87944659841AC5D93162D26BBAA5146E379AD36D6227E0"
+  }
+]

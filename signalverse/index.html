@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/":"/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm":"/vendor/gsap/index.js"}}</script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ENVISION · Signalverse Art Proof</title>
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    @font-face{font-family:EnvisionDisplay;src:url('/assets/fonts/anton/Anton-Regular.ttf') format('truetype');font-display:swap}
+    *{box-sizing:border-box}
+    body{margin:0;background:#101822;color:#fbfcfd;font:700 13px/1.4 system-ui,sans-serif}
+    main{position:relative;min-height:100svh;overflow:hidden}
+    #proof{position:absolute;inset:0}
+    canvas{display:block;width:100%;height:100%}
+    header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 4vw;background:linear-gradient(#101822a8,transparent)}
+    h1{margin:0;font:400 clamp(1.1rem,2.1vw,1.7rem)/1 EnvisionDisplay,sans-serif;letter-spacing:.05em}
+    a{color:#fbfcfd;background:#101822cf;border:1px solid #c7d8e3;padding:10px 13px;text-decoration:none;min-height:44px}
+    a:focus-visible{outline:3px solid #fbbc3c;outline-offset:3px}
+    #status{position:absolute;top:44%;left:8%;right:8%;text-align:center;color:#fbbc3c}
+    @media(max-width:600px){header{font-size:11px;align-items:start}a{padding-inline:8px}}
+  </style>
+</head>
+<body>
+  <main>
+    <div id="proof"></div>
+    <header><h1>ENVISION / SIGNALVERSE</h1><a id="compare" href="?look=original">Original shot ↗</a></header>
+    <p id="status" role="status">Preparing the tracking-shot proof…</p>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,1210 @@
+{
+  "version": 1,
+  "project": "ENVISION District Zero",
+  "originalArchitecture": {
+    "author": "ENVISION",
+    "format": "Procedural Three.js",
+    "source": "src/city/district/",
+    "includes": [
+      "district structures",
+      "The Frame",
+      "Signal Guardian",
+      "Reality Break",
+      "skyline",
+      "traffic",
+      "placards"
+    ]
+  },
+  "runtimeAssetRoot": "district-zero-assets/optimized/",
+  "assets": [
+    {
+      "name": "Column MetalSupport Curve",
+      "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Columns/Column_MetalSupport_Curve.gltf",
+      "file": "optimized/architecture/curved-stanchion.glb",
+      "creator": "Quaternius",
+      "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+      "license": "CC0-1.0",
+      "originalBytes": 14427178,
+      "bytes": 328160,
+      "triangles": 1432,
+      "primitives": 2,
+      "materials": 2,
+      "skins": 0,
+      "textures": [
+        {
+          "name": "T_PaddedWall_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_PaddedWall_BaseColor",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_PaddedWall_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_BaseColor_Red",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "animations": [],
+      "uvSets": [
+        "TEXCOORD_0"
+      ],
+      "bounds": {
+        "min": [
+          -4.470946306211715,
+          -0.022099079712826746,
+          -4.470938682556152
+        ],
+        "max": [
+          0.0000080882546740213,
+          0.02210970424075796,
+          0.000015711910236859694
+        ]
+      },
+      "category": "architecture",
+      "optimized": "optimized/architecture/curved-stanchion.glb",
+      "format": "GLB",
+      "downloadStatus": "validated source archive",
+      "optimizationStatus": "self-contained Meshopt GLB with resized PBR maps",
+      "usage": "Instanced installed detail and developer preview",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Prop AccessPoint",
+      "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_AccessPoint.gltf",
+      "file": "optimized/props/access-terminal.glb",
+      "creator": "Quaternius",
+      "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+      "license": "CC0-1.0",
+      "originalBytes": 5093781,
+      "bytes": 222080,
+      "triangles": 738,
+      "primitives": 4,
+      "materials": 4,
+      "skins": 0,
+      "textures": [
+        {
+          "name": "T_Decals",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_BaseColor_Red",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "animations": [],
+      "uvSets": [
+        "TEXCOORD_0"
+      ],
+      "bounds": {
+        "min": [
+          -0.22060622672655286,
+          1.1117412975479695,
+          -0.6572960615158081
+        ],
+        "max": [
+          0.2206063459358424,
+          1.579696423704472,
+          0.6389661431312561
+        ]
+      },
+      "category": "props",
+      "optimized": "optimized/props/access-terminal.glb",
+      "format": "GLB",
+      "downloadStatus": "validated source archive",
+      "optimizationStatus": "self-contained Meshopt GLB with resized PBR maps",
+      "usage": "Instanced installed detail and developer preview",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Prop Vent Wide",
+      "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_Vent_Wide.gltf",
+      "file": "optimized/props/heat-exchanger.glb",
+      "creator": "Quaternius",
+      "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+      "license": "CC0-1.0",
+      "originalBytes": 10811553,
+      "bytes": 297136,
+      "triangles": 208,
+      "primitives": 3,
+      "materials": 3,
+      "skins": 0,
+      "textures": [
+        {
+          "name": "T_Trim_01_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_BaseColor_Red",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_BaseColor_Red",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "animations": [],
+      "uvSets": [
+        "TEXCOORD_0"
+      ],
+      "bounds": {
+        "min": [
+          -0.969149649143219,
+          -0.000013898080349218633,
+          -0.1320956118033217
+        ],
+        "max": [
+          0.969140887260437,
+          0.05954035916012799,
+          0.15885449481788544
+        ]
+      },
+      "category": "props",
+      "optimized": "optimized/props/heat-exchanger.glb",
+      "format": "GLB",
+      "downloadStatus": "validated source archive",
+      "optimizationStatus": "self-contained Meshopt GLB with resized PBR maps",
+      "usage": "Instanced installed detail and developer preview",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Prop Computer",
+      "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_Computer.gltf",
+      "file": "optimized/props/control-console.glb",
+      "creator": "Quaternius",
+      "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+      "license": "CC0-1.0",
+      "originalBytes": 5082660,
+      "bytes": 218860,
+      "triangles": 519,
+      "primitives": 3,
+      "materials": 3,
+      "skins": 0,
+      "textures": [
+        {
+          "name": "T_Decals",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_Normal",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_BaseColor_Red",
+          "size": [
+            768,
+            768
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_ORM",
+          "size": [
+            512,
+            512
+          ],
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "animations": [],
+      "uvSets": [
+        "TEXCOORD_0"
+      ],
+      "bounds": {
+        "min": [
+          -0.371685110854312,
+          -0.0011917203664779663,
+          -0.21627417506747465
+        ],
+        "max": [
+          0.37168523006360155,
+          1.5915641784667969,
+          0.3462724119620822
+        ]
+      },
+      "category": "props",
+      "optimized": "optimized/props/control-console.glb",
+      "format": "GLB",
+      "downloadStatus": "validated source archive",
+      "optimizationStatus": "self-contained Meshopt GLB with resized PBR maps",
+      "usage": "Instanced installed detail and developer preview",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Prop SatelliteDish",
+      "original": "originals/props/scifi-essentials/glTF/Prop_SatelliteDish.gltf",
+      "file": "optimized/props/survey-dish.glb",
+      "creator": "Quaternius",
+      "source": "https://quaternius.itch.io/sci-fi-essentials-kit",
+      "license": "CC0-1.0",
+      "originalBytes": 15081784,
+      "bytes": 241992,
+      "triangles": 3302,
+      "primitives": 3,
+      "materials": 3,
+      "skins": 0,
+      "textures": [
+        {
+          "name": "T_Trim_01_Normal",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_BaseColor_Red",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_01_ORM",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_Normal",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_BaseColor_Red",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_02_ORM",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_03_Normal",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_03_Cables",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        },
+        {
+          "name": "T_Trim_03_ORM",
+          "size": [
+            384,
+            384
+          ],
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "animations": [],
+      "uvSets": [
+        "TEXCOORD_0"
+      ],
+      "bounds": {
+        "min": [
+          -0.9200650000554265,
+          -0.03366115316748619,
+          -1.294023768353308
+        ],
+        "max": [
+          0.9200650000554265,
+          5.761200904846191,
+          1.484828965115393
+        ]
+      },
+      "category": "props",
+      "optimized": "optimized/props/survey-dish.glb",
+      "format": "GLB",
+      "downloadStatus": "validated source archive",
+      "optimizationStatus": "self-contained Meshopt GLB with resized PBR maps",
+      "usage": "Instanced installed detail and developer preview",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Cyberpunk car",
+      "category": "vehicles",
+      "creator": "4d_Bob",
+      "source": "https://sketchfab.com/3d-models/cyberpunk-car-b4301ff99d214d16a7a43708a5866bf0",
+      "license": "CC BY 4.0",
+      "file": "assets/models/supercar/supercar.glb",
+      "bytes": 2074980,
+      "format": "GLB",
+      "downloadStatus": "existing verified local asset",
+      "optimizationStatus": "existing production asset",
+      "usage": "Preserved runtime vehicle or pedestrian rig"
+    },
+    {
+      "name": "Modular men",
+      "category": "characters",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimatemodularcharacters.html",
+      "license": "CC0-1.0",
+      "file": "assets/models/npcs/man-punk.glb",
+      "bytes": 396220,
+      "format": "GLB",
+      "downloadStatus": "existing verified local asset",
+      "optimizationStatus": "existing production asset",
+      "usage": "Preserved runtime vehicle or pedestrian rig"
+    },
+    {
+      "name": "Modular women",
+      "category": "characters",
+      "creator": "Quaternius",
+      "source": "https://quaternius.com/packs/ultimatemodularwomen.html",
+      "license": "CC0-1.0",
+      "file": "assets/models/npcs/woman-punk.glb",
+      "bytes": 405228,
+      "format": "GLB",
+      "downloadStatus": "existing verified local asset",
+      "optimizationStatus": "existing production asset",
+      "usage": "Preserved runtime vehicle or pedestrian rig"
+    },
+    {
+      "asset": "asphalt_track",
+      "name": "asphalt_track_diff_1k.jpg",
+      "map": "Diffuse",
+      "creator": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_track",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_diff_1k.jpg",
+      "original": "district-zero-assets/originals/textures/asphalt_track_diff_1k.jpg",
+      "size": 858925,
+      "sha256": "05C4E79CD99160075969D37BFC6EF72BE262153A410BB45510B2C23F7303894C",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/road-color.jpg",
+      "optimizedBytes": 209351,
+      "textureResolution": [
+        1024,
+        1024
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "asphalt_track",
+      "name": "asphalt_track_nor_gl_1k.jpg",
+      "map": "nor_gl",
+      "creator": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_track",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_nor_gl_1k.jpg",
+      "original": "district-zero-assets/originals/textures/asphalt_track_nor_gl_1k.jpg",
+      "size": 832851,
+      "sha256": "18CAF02427A7CD9CD577CEAE5AA9DAA7BB3FFBA60598E2DF8AAF75D1925A8A94",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/road-normal.jpg",
+      "optimizedBytes": 24954,
+      "textureResolution": [
+        512,
+        512
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "asphalt_track",
+      "name": "asphalt_track_rough_1k.jpg",
+      "map": "Rough",
+      "creator": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_track",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_rough_1k.jpg",
+      "original": "district-zero-assets/originals/textures/asphalt_track_rough_1k.jpg",
+      "size": 459197,
+      "sha256": "0646D0CFBE6BF9EA4A8A9E43AEC826E7EC32A10B8AFF61BF5A4EC02B1BC3C363",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/road-roughness.jpg",
+      "optimizedBytes": 8619,
+      "textureResolution": [
+        512,
+        512
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "asphalt_track",
+      "name": "asphalt_track_ao_1k.jpg",
+      "map": "AO",
+      "creator": [
+        "Dimitrios Savva"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/asphalt_track",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_track/asphalt_track_ao_1k.jpg",
+      "original": "district-zero-assets/originals/textures/asphalt_track_ao_1k.jpg",
+      "size": 572610,
+      "sha256": "7BCED2814C5FF22C096446A15ABE2FC714CF8321FB381F778BE14F525E644AE7",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": null,
+      "optimizedBytes": null,
+      "textureResolution": null,
+      "optimizationStatus": "source only",
+      "usage": "Reference"
+    },
+    {
+      "asset": "concrete_wall_006",
+      "name": "concrete_wall_006_diff_1k.jpg",
+      "map": "Diffuse",
+      "creator": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_006",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_diff_1k.jpg",
+      "original": "district-zero-assets/originals/textures/concrete_wall_006_diff_1k.jpg",
+      "size": 769415,
+      "sha256": "FEA247DD085CD05D8DEB335234C834764D622029DA351F8BCC8913935316BACD",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/concrete-color.jpg",
+      "optimizedBytes": 79972,
+      "textureResolution": [
+        768,
+        768
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "concrete_wall_006",
+      "name": "concrete_wall_006_nor_gl_1k.jpg",
+      "map": "nor_gl",
+      "creator": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_006",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_nor_gl_1k.jpg",
+      "original": "district-zero-assets/originals/textures/concrete_wall_006_nor_gl_1k.jpg",
+      "size": 1195078,
+      "sha256": "4FF16BB96FC2DF3EF71D22007151AFF1D8BF7CB10A493D3F8E973213A99DD428",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/concrete-normal.jpg",
+      "optimizedBytes": 58397,
+      "textureResolution": [
+        512,
+        512
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "concrete_wall_006",
+      "name": "concrete_wall_006_rough_1k.jpg",
+      "map": "Rough",
+      "creator": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_006",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_rough_1k.jpg",
+      "original": "district-zero-assets/originals/textures/concrete_wall_006_rough_1k.jpg",
+      "size": 255004,
+      "sha256": "CEEE98C940B8F1E49169AF880497AA60EAAE5DE0AC5B3603AA753B76F687C455",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": null,
+      "optimizedBytes": null,
+      "textureResolution": null,
+      "optimizationStatus": "source only",
+      "usage": "Reference"
+    },
+    {
+      "asset": "concrete_wall_006",
+      "name": "concrete_wall_006_ao_1k.jpg",
+      "map": "AO",
+      "creator": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/concrete_wall_006",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_006/concrete_wall_006_ao_1k.jpg",
+      "original": "district-zero-assets/originals/textures/concrete_wall_006_ao_1k.jpg",
+      "size": 1003879,
+      "sha256": "269844153ED757236F03629C9568F5AB816C7D6C502BCB7CCF8FE610D1A70E9E",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": null,
+      "optimizedBytes": null,
+      "textureResolution": null,
+      "optimizationStatus": "source only",
+      "usage": "Reference"
+    },
+    {
+      "asset": "metal_plate",
+      "name": "metal_plate_diff_1k.jpg",
+      "map": "Diffuse",
+      "creator": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/metal_plate",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+      "original": "district-zero-assets/originals/textures/metal_plate_diff_1k.jpg",
+      "size": 692234,
+      "sha256": "C6B6739EAC2C75CCC898E753D7833DF24EAFBDB9AA92FB6EABFB92ABD1A680A5",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/metal-color.jpg",
+      "optimizedBytes": 87059,
+      "textureResolution": [
+        768,
+        768
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "metal_plate",
+      "name": "metal_plate_nor_gl_1k.jpg",
+      "map": "nor_gl",
+      "creator": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/metal_plate",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+      "original": "district-zero-assets/originals/textures/metal_plate_nor_gl_1k.jpg",
+      "size": 770307,
+      "sha256": "994F851A84D52B51E97906021A1B7070EE6EAC9A789FEF041132268DE47D8E6B",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": null,
+      "optimizedBytes": null,
+      "textureResolution": null,
+      "optimizationStatus": "source only",
+      "usage": "Reference"
+    },
+    {
+      "asset": "metal_plate",
+      "name": "metal_plate_arm_1k.jpg",
+      "map": "arm",
+      "creator": [
+        "Rob Tuytel"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/metal_plate",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg",
+      "original": "district-zero-assets/originals/textures/metal_plate_arm_1k.jpg",
+      "size": 1004043,
+      "sha256": "FC4708B6700A2CC387654B693091DD0AC0CD1797AE803D75C894E62554FBEF07",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/metal-arm.jpg",
+      "optimizedBytes": 67595,
+      "textureResolution": [
+        512,
+        512
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "urban_street_01",
+      "name": "urban_street_01_1k.hdr",
+      "map": "hdri",
+      "creator": [
+        "Andreas Mischok"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/urban_street_01",
+      "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_street_01_1k.hdr",
+      "original": "district-zero-assets/originals/hdri/urban_street_01_1k.hdr",
+      "size": 1840705,
+      "sha256": "4608DE4584AD25B20C87944659841AC5D93162D26BBAA5146E379AD36D6227E0",
+      "category": "hdri",
+      "format": "HDR",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": null,
+      "optimizedBytes": null,
+      "textureResolution": null,
+      "optimizationStatus": "source only",
+      "usage": "Reference"
+    },
+    {
+      "asset": "brick_crosswalk",
+      "name": "brick_crosswalk_diff_1k.jpg",
+      "map": "Diffuse",
+      "creator": [
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/brick_crosswalk",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_crosswalk/brick_crosswalk_diff_1k.jpg",
+      "original": "district-zero-assets/originals/textures/brick_crosswalk_diff_1k.jpg",
+      "size": 817296,
+      "sha256": "0B29F7E12DBB686810848F4C7FAE2C85F32D90DAFFA223FAF3BCE06C6BEEF86C",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/paving-color.jpg",
+      "optimizedBytes": 101116,
+      "textureResolution": [
+        768,
+        768
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "brick_crosswalk",
+      "name": "brick_crosswalk_nor_gl_1k.jpg",
+      "map": "nor_gl",
+      "creator": [
+        "Charlotte Baglioni"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/brick_crosswalk",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brick_crosswalk/brick_crosswalk_nor_gl_1k.jpg",
+      "original": "district-zero-assets/originals/textures/brick_crosswalk_nor_gl_1k.jpg",
+      "size": 804375,
+      "sha256": "5BA48AAA43C7BF884F3D616D36F8817AB2E2C971EB2C3753CCC3E9264CA3D525",
+      "category": "textures",
+      "format": "JPG",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/textures/paving-normal.jpg",
+      "optimizedBytes": 32935,
+      "textureResolution": [
+        512,
+        512
+      ],
+      "optimizationStatus": "resized and recompressed",
+      "usage": "District Zero PBR material"
+    },
+    {
+      "asset": "modern_evening_street",
+      "name": "modern_evening_street_1k.hdr",
+      "map": "hdri",
+      "creator": [
+        "Grzegorz Wronkowski"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/modern_evening_street",
+      "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/modern_evening_street_1k.hdr",
+      "original": "district-zero-assets/originals/hdri/modern_evening_street_1k.hdr",
+      "size": 1651202,
+      "sha256": "60A94C41CB1488C7C33C6F65994B31609AF95B3F58A857B766A46653FC346270",
+      "category": "hdri",
+      "format": "HDR",
+      "downloadStatus": "downloaded",
+      "attribution": "Optional credit under CC0",
+      "optimized": "optimized/hdri/evening-street.hdr",
+      "optimizedBytes": 1651202,
+      "textureResolution": [
+        1024,
+        512
+      ],
+      "optimizationStatus": "1K source retained",
+      "usage": "High preset reflections"
+    },
+    {
+      "name": "modular-sci-fi-megakit",
+      "category": "architecture",
+      "creator": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+      "status": "downloaded",
+      "original": "district-zero-assets/originals/architecture/modular-scifi-standard.zip",
+      "size": 48559316,
+      "entries": 1195,
+      "sha256": "6FAE60CF5189E44DFF0BD91097F094A765ACC6D57D64A85A0CC0DD56E03035E3",
+      "format": "ZIP",
+      "downloadStatus": "downloaded",
+      "optimizationStatus": "See individual models and validation report",
+      "usage": "Selected fitted modules",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "sci-fi-essentials-kit",
+      "category": "props",
+      "creator": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.itch.io/sci-fi-essentials-kit",
+      "status": "downloaded",
+      "original": "district-zero-assets/originals/props/scifi-essentials-standard.zip",
+      "size": 166910545,
+      "entries": 297,
+      "sha256": "A08346D538AA39FBEA9FA492E03620D1860FC6214EEDD62A4F5DB373AC6FCA01",
+      "format": "ZIP",
+      "downloadStatus": "downloaded",
+      "optimizationStatus": "See individual models and validation report",
+      "usage": "Evaluation archive unless an individual optimized asset is listed",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "universal-animation-library",
+      "category": "animations",
+      "creator": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "status": "downloaded",
+      "original": "district-zero-assets/originals/animations/universal-animation-standard.zip",
+      "size": 15904933,
+      "entries": 12,
+      "sha256": "CC73FC4E495B82958207316596317A3F40B9FA38065BDE1027937452DA537724",
+      "format": "ZIP",
+      "downloadStatus": "downloaded",
+      "optimizationStatus": "See individual models and validation report",
+      "usage": "Evaluation archive unless an individual optimized asset is listed",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Cyberpunk Game Kit",
+      "category": "characters",
+      "creator": "Quaternius",
+      "license": "CC0-1.0",
+      "source": "https://quaternius.com/packs/cyberpunkgamekit.html",
+      "status": "subset attempted; see individual file status",
+      "files": [
+        {
+          "file": "License.txt",
+          "status": "blocked",
+          "reason": "The provider did not return the expected CC0 license"
+        },
+        {
+          "file": "Character.gltf",
+          "status": "blocked",
+          "reason": "Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0."
+        },
+        {
+          "file": "Antenna_1.gltf",
+          "status": "blocked",
+          "reason": "Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0."
+        }
+      ],
+      "format": "ZIP",
+      "downloadStatus": "subset attempted; see individual file status",
+      "optimizationStatus": "See individual models and validation report",
+      "usage": "Evaluation archive unless an individual optimized asset is listed",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Metal 032",
+      "category": "textures",
+      "creator": "ambientCG",
+      "source": "https://ambientcg.com/view?id=Metal032",
+      "license": "CC0-1.0",
+      "status": "downloaded",
+      "original": "district-zero-assets/originals/textures/Metal032_1K-JPG.zip",
+      "entries": [
+        "Metal032_1K-JPG.usdc",
+        "Metal032_1K-JPG_Color.jpg",
+        "Metal032_1K-JPG_Displacement.jpg",
+        "Metal032_1K-JPG_Metalness.jpg",
+        "Metal032_1K-JPG_NormalDX.jpg",
+        "Metal032_1K-JPG_NormalGL.jpg",
+        "Metal032_1K-JPG_Roughness.jpg",
+        "Metal032_1K-JPG.blend",
+        "Metal032_1K-JPG.mtlx",
+        "Metal032_1K-JPG.tres",
+        "Metal032.png"
+      ],
+      "size": 3650556,
+      "sha256": "9E4F363905A647958C273154FA125D2A6440892D0E583F9B3AF24BB08B5AFC3C",
+      "format": "ZIP",
+      "downloadStatus": "downloaded",
+      "optimizationStatus": "See individual models and validation report",
+      "usage": "Evaluation archive unless an individual optimized asset is listed",
+      "attribution": "Optional credit under CC0"
+    },
+    {
+      "name": "Futuristic City",
+      "category": "architecture",
+      "creator": "golukumar",
+      "source": "https://sketchfab.com/3d-models/futuristic-city-6fdf07c39ac945b2a3835932e72c5234",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 58313,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "District Zero architectural cores"
+    },
+    {
+      "name": "CyberCity_2099_V2",
+      "category": "architecture",
+      "creator": "Animateria",
+      "source": "https://sketchfab.com/3d-models/cybercity-2099-v2-3b61335c2a004a9ea31c8dab59471222",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 149533,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Original skyline"
+    },
+    {
+      "name": "Sci Fi City Builder Modular Set",
+      "category": "architecture",
+      "creator": "shahbaz.3dartist",
+      "source": "https://sketchfab.com/3d-models/sci-fi-city-builder-modular-set-f69c7f91e32548c2bf46cd957a286865",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 73354,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Original angled facades"
+    },
+    {
+      "name": "City Ring - Sci-Fi",
+      "category": "architecture",
+      "creator": "Inditrion Dradnon",
+      "source": "https://sketchfab.com/3d-models/city-ring-sci-fi-91e77c9d2f8242309101714809e6c353",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 23040,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "The Frame monument"
+    },
+    {
+      "name": "Sci Fi Hallway FREE",
+      "category": "architecture",
+      "creator": "Seesha",
+      "source": "https://sketchfab.com/3d-models/sci-fi-hallway-free-44fd25310d2240908027390a078368e1",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 687079,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Elevated bridges and lift"
+    },
+    {
+      "name": "(FREE) Cyberpunk Hovercar",
+      "category": "vehicles",
+      "creator": "Lionsharp Studios",
+      "source": "https://sketchfab.com/3d-models/free-cyberpunk-hovercar-3205b1075bb44ffc826bce0c2a04d74c",
+      "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Attribution and ShareAlike on adaptations",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 86943,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Authored background flight hulls"
+    },
+    {
+      "name": "Futuristic Sci-Fi Car",
+      "category": "vehicles",
+      "creator": "dylanheyes",
+      "source": "https://sketchfab.com/3d-models/futuristic-sci-fi-car-525bb5ad44d34ad1b74aca686ea836a4",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 47488,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Existing credited supercar and authored background flight hulls"
+    },
+    {
+      "name": "Hover-Car - Low-Poly, Sci-Fi, Game-Ready",
+      "category": "vehicles",
+      "creator": "Mert Tetik",
+      "source": "https://sketchfab.com/3d-models/hover-car-low-poly-sci-fi-game-ready-95fc47d2715247f89c8e359dc1838b14",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 12591,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Authored background flight hulls"
+    },
+    {
+      "name": "CAT-350: Civil Air Transport",
+      "category": "vehicles",
+      "creator": "MRowa",
+      "source": "https://sketchfab.com/3d-models/cat-350-civil-air-transport-ad3b03c1782940f0a9e5a2e192652dc9",
+      "license": "http://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Attribution and ShareAlike on adaptations",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 12830,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Original elevated railcar"
+    },
+    {
+      "name": "PBR Street Props Pack (Game Ready)",
+      "category": "props",
+      "creator": "MadeByYeshe",
+      "source": "https://sketchfab.com/3d-models/pbr-street-props-pack-game-ready-8013d8e6af4645d1a7c3d5b24054bfc8",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 20667,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Modular Sci-Fi MegaKit fittings"
+    },
+    {
+      "name": "Low Poly Functional Props – Sci-Fi Mission Pack",
+      "category": "props",
+      "creator": "Anaïs3Dcraft",
+      "source": "https://sketchfab.com/3d-models/low-poly-functional-props-sci-fi-mission-pack-a08155f445b64e4b8fd9ebbd60408bfd",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 10952,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Custom machinery and street furniture"
+    },
+    {
+      "name": "Sci-Fi Humanoid Robot",
+      "category": "guardian",
+      "creator": "yur1_val",
+      "source": "https://sketchfab.com/3d-models/sci-fi-humanoid-robot-12ad786ecde246e5854a61fd4f67ed49",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 435616,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Original Signal Guardian"
+    },
+    {
+      "name": "Sci-Fi Robot Character Pack (9 Unique Designs)",
+      "category": "characters",
+      "creator": "DevPoly3D",
+      "source": "https://sketchfab.com/3d-models/sci-fi-robot-character-pack-9-unique-designs-aa5f8d7a53b847fa80f32f96a71160c7",
+      "license": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Attribution required under the source license",
+      "original": null,
+      "optimized": null,
+      "format": null,
+      "bytes": null,
+      "trianglesReportedBySource": 71777,
+      "textureResolution": null,
+      "animations": null,
+      "downloadStatus": "sign-in required",
+      "optimizationStatus": "not processed",
+      "usage": "Existing licensed Quaternius pedestrians"
+    }
+  ]
+}

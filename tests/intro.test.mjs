@@ -20,7 +20,7 @@ function env({hash='',reduced=false}={}){
 function appHarness(e,options={}){
   let app,manager;const intro=new IntroDirector({audio:fakeAudio(),graphics:graphics(),storage:options.storage||memory(),reduced:options.reduced||false,onBrowse:()=>manager.show('browse'),onReplay:()=>app.replayIntro()});
   manager=new DestinationManager({onAccess:()=>intro.skip(),onPause:()=>{intro.hideTutorial();app?.pause();}});manager.views.load=load;manager.views.motion=()=>{};
-  app=new CityApp(manager,intro);return{app,intro,manager,dispose(){app.dispose();manager.dispose();intro.dispose();}};
+  app=new CityApp(manager,intro,null,()=>null);return{app,intro,manager,dispose(){app.dispose();manager.dispose();intro.dispose();}};
 }
 test('loading has immediate skip and Quick Browse; skip before readiness completes once when the city attaches',()=>{
   const e=env(),intro=new IntroDirector({audio:fakeAudio(),graphics:graphics(),storage:memory()});let finished=0;
@@ -73,7 +73,7 @@ test('content opened while the engine loads is adopted without another page moun
   const e=env();let manager;const intro=new IntroDirector({audio:fakeAudio(),graphics:graphics(),storage:memory(),onBrowse:()=>manager.show('browse')});
   manager=new DestinationManager({onAccess:()=>intro.skip()});manager.views.load=load;manager.views.motion=()=>{};let app;
   try{e.click('#intro-browse');manager.open('hq');await manager.contentReady;const version=manager.views.version,content=document.querySelector('#store-body').innerHTML;
-    app=new CityApp(manager,intro);assert.equal(app.flow.state,STATES.PAGE);assert.equal(manager.views.version,version);assert.equal(document.querySelector('#store-body').innerHTML,content);manager.requestExit();app.flow.update(.85);
+    app=new CityApp(manager,intro,null,()=>null);assert.equal(app.flow.state,STATES.PAGE);assert.equal(manager.views.version,version);assert.equal(document.querySelector('#store-body').innerHTML,content);manager.requestExit();app.flow.update(.85);
     assert.ok(app.replayIntro());document.querySelector('#intro-browse').focus();document.querySelector('#intro-browse').dispatchEvent(new e.w.KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));assert.equal(document.activeElement.id,'intro-skip');
   }finally{app?.dispose();manager.dispose();intro.dispose();e.close();}
 });

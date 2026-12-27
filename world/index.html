@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"/vendor/three/build/three.module.js","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/":"/vendor/three/examples/jsm/","https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm":"/vendor/gsap/index.js"}}</script>
+
   <base href="/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F2EBDD">
+  <meta name="theme-color" content="#071629">
   <meta name="description" content="ENVISION is a playable city website. Drive between destinations, stop to enter a section, then return to the same city session.">
-  <title>ENVISION — Take your own route</title>
+  <title>ENVISION — District Zero</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/anton/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="src/city/city.css">
@@ -15,26 +17,36 @@
   <link rel="stylesheet" href="src/city/intro/intro.css">
   <link rel="stylesheet" href="src/punk/games.css">
   <link rel="stylesheet" href="src/city/mobile-performance.css">
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="stylesheet" href="/src/festival/world-return.css">
-</head>
+  <link rel="stylesheet" href="/src/festival/world-return.css">
+  <style>/* Participate in cross-document navigation without a World opening animation. */
+@view-transition{navigation:auto}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+</style>
+<link rel="stylesheet" href="/src/city/world-experience.css"><link rel="stylesheet" href="/src/city/district/district-zero.css"></head>
 <body data-app-state="INTRO">
   <a class="skip" id="skip-driving" href="/world/#browse">Skip driving · Quick Browse</a>
   <div id="city-shell">
     <main id="city" tabindex="0" aria-label="ENVISION city. Drive with WASD or arrows. Stop in a store bay, then press E or Enter."></main>
-    <header class="topbar"><a class="brand" href="/world/#city">EN<span>V</span>ISION<small>TAKE YOUR OWN ROUTE</small></a><div class="top-actions"><a class="website-return" href="/">← Return to Website</a><button id="browse-open">Quick Browse ↗</button><button id="sound-toggle" class="sound-toggle" data-intro-sound aria-label="Enable intro sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-wave" d="M16 8q5 4 0 8"/><path class="sound-slash" d="m16 8 5 8m0-8-5 8"/></svg><span>Sound off</span></button><button id="help-open" aria-label="Driving controls">?</button></div></header>
+    <header class="topbar"><a class="brand" href="/world/#city"><img src="/logo.png" alt="ENVISION" width="8423" height="3220"><small>DISTRICT ZERO</small></a><div class="top-actions"><a class="website-return" href="/?intro=0">← Return to Website</a><button id="browse-open">Quick Browse ↗</button><button id="sound-toggle" class="sound-toggle" data-intro-sound aria-label="Enable city sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-wave" d="M16 8q5 4 0 8"/><path class="sound-slash" d="m16 8 5 8m0-8-5 8"/></svg><span>Sound off</span></button><button id="help-open" aria-label="Driving controls">?</button></div></header>
     <aside class="navigator" aria-label="Auto Drive destinations"><p class="eyebrow">CHOOSE A ROUTE</p><div id="destination-list"></div><button id="cancel-auto" hidden>Cancel Auto Drive</button></aside>
     <section id="loading-notice" class="loading-notice" aria-label="City engine status"><p id="load-status" role="status">Preparing the district. Information is available without driving.</p><button id="fallback-browse">Quick Browse ↗</button></section>
-    <section class="map-panel" aria-label="District mini-map"><canvas id="mini-map" width="240" height="180" aria-label="Connected source streets, destinations and vehicle position"></canvas><div><span>THE SIGNAL DISTRICT</span><button id="map-toggle" aria-label="Expand district map">↗</button></div></section>
+    <section class="map-panel" aria-label="District mini-map"><canvas id="mini-map" width="240" height="180" aria-label="District Zero streets, destinations and vehicle position"></canvas><div><span>ZERO AVENUE</span><button id="map-toggle" aria-label="Expand district map">↗</button></div></section>
     <div class="drive-status"><span id="mode">PREPARING CITY</span><p id="route-status" hidden></p><strong><span id="speed">0</span><small> KM/H</small></strong><div><button id="camera" disabled>Camera · chase</button><button id="reset" disabled>Reset car</button></div></div>
     <p id="approach-label" class="approach-label" hidden></p>
     <section id="enter-prompt" class="enter-prompt" hidden aria-label="Store interaction"><strong id="enter-label" role="status" aria-live="polite" aria-atomic="true"></strong><button class="primary" id="enter">[E] ENTER STORE ↗</button><span>[W] CONTINUE DRIVING</span></section>
-    <p class="prototype">FICTIONAL DISTRICT / NOT TSDC PLANS · <a href="city-credits.html" target="_blank" rel="noopener">City asset credits ↗</a><br><a id="vehicle-credit" hidden href="vehicle-credits.html" target="_blank" rel="noopener">Car: 4d_Bob · CC BY 4.0 ↗</a></p>
+    <p class="prototype">FICTIONAL DISTRICT · <a href="/district-zero-assets/credits.html">District credits ↗</a><br><a id="vehicle-credit" hidden href="vehicle-credits.html" target="_blank" rel="noopener">Car: 4d_Bob · CC BY 4.0 ↗</a></p>
     <p class="driving-hint">WASD / ARROWS · C CAMERA · M DESTINATIONS · E ENTER · R RESET</p>
     <p class="message" id="message" role="status" aria-live="polite"></p>
     <div class="touch-controls" aria-label="Touch driving controls"><div><button data-input="left" aria-label="Steer left">←</button><button data-input="right" aria-label="Steer right">→</button></div><div><button data-input="brake" aria-label="Brake or reverse">BRAKE</button><button data-input="throttle" aria-label="Accelerate">GO ↑</button></div></div>
+    <div class="district-actions" aria-label="View controls"><button id="district-photo" type="button">Photo mode</button><button id="district-fullscreen" type="button" hidden>Fullscreen</button></div>
+    <button id="district-lift" type="button" hidden>Observation deck ↑</button>
+    <section id="district-view-tools" aria-labelledby="district-view-title" hidden>
+      <header><h2 id="district-view-title">Photo mode</h2><button type="button" data-view-done>Back to car</button></header>
+      <div><button type="button" data-orbit="-1" aria-label="Pan left">←</button><button type="button" data-orbit="1" aria-label="Pan right">→</button>
+      <label>Lens <input type="range" min="31" max="76" step="1" value="54" aria-label="Field of view"></label><button type="button" data-capture>Save PNG</button></div>
+    </section>
+    <div id="district-transition" aria-hidden="true"><b></b></div>
   </div>
-  <section id="city-intro" class="city-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" data-phase="identity">
+  <section id="city-intro" hidden class="city-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" data-phase="identity">
     <div class="intro-paper" aria-hidden="true"></div>
     <header class="intro-masthead"><span>ENVISION / TSDC</span><span data-intro-motion>AN ORIGINAL DISTRICT IN MOTION</span></header>
     <div class="intro-identity"><p class="intro-kicker">IDEAS HAVE AN ADDRESS.</p><h1 id="intro-title" aria-label="ENVISION"><span aria-hidden="true"><i data-intro-letter>E</i><i data-intro-letter>N</i><i data-intro-letter>V</i><i data-intro-letter>I</i><i data-intro-letter>S</i><i data-intro-letter>I</i><i data-intro-letter>O</i><i data-intro-letter>N</i></span></h1><p class="intro-edition">A CITY OF POSSIBILITIES<br>TAKE YOUR OWN ROUTE.</p><div class="intro-stamp" data-intro-stamp aria-hidden="true">OPEN<br>TO IDEAS ↗</div></div>
@@ -52,8 +64,8 @@
   </section>
   <dialog id="browse" aria-labelledby="browse-title"><button class="close" data-close aria-label="Close Quick Browse">×</button><p class="eyebrow">ACCESS WITHOUT DRIVING</p><h2 id="browse-title">Open a section.</h2><div id="browse-list"></div><p class="small-note">All eight sections have a physical destination in the district. This accessibility shortcut opens the same section without moving your car.</p></dialog>
   <dialog id="navigator" aria-labelledby="navigator-title"><button class="close" data-close aria-label="Close destination navigator">×</button><p class="eyebrow">CHOOSE A ROUTE</p><h2 id="navigator-title">Where to?</h2><p>Auto Drive stops at the bay. You choose whether to enter.</p><div id="navigator-list"></div></dialog>
-  <dialog id="help" aria-labelledby="help-title"><button class="close" data-close aria-label="Close controls">×</button><p class="eyebrow">YOUR FIELD GUIDE</p><h2 id="help-title">Go at your own pace.</h2><dl class="controls-list"><div><dt>W / ↑</dt><dd>Accelerate</dd></div><div><dt>S / ↓</dt><dd>Brake, then reverse</dd></div><div><dt>A D / ← →</dt><dd>Steer</dd></div><div><dt>C</dt><dd>Chase / first-person camera</dd></div><div><dt>E / Enter</dt><dd>Enter only when stopped inside a store zone</dd></div><div><dt>R</dt><dd>Reset to the nearest safe road position</dd></div><div><dt>M</dt><dd>Open destination navigator</dd></div><div><dt>Escape</dt><dd>Exit a section / cancel Auto Drive</dd></div></dl><p>Passing a store never opens it. Stop inside a marked bay, press E or tap Enter Store, then use Exit Store to return to the same car and camera.</p><p><a href="city-credits.html" target="_blank" rel="noopener">Cyberpunk City credits ↗</a></p><p><a href="vehicle-credits.html" target="_blank" rel="noopener">Vehicle credits: Cyberpunk car by 4d_Bob, CC BY 4.0 ↗</a></p><button id="replay-intro" disabled>Replay city introduction ↗</button></dialog>
-  <dialog id="settings" aria-labelledby="settings-title"><button class="close" data-close aria-label="Close graphics and accessibility">×</button><p class="eyebrow">YOUR DEVICE / YOUR PACE</p><h2 id="settings-title">Graphics & accessibility</h2><div class="experience-settings"><label for="graphics-quality">Graphics quality<select id="graphics-quality"><option value="auto">Automatic — adapt resolution</option><option value="low">Low — lighter rendering, no shadows</option><option value="medium">Medium — balanced detail</option><option value="high">High — sharper detail and shadows</option></select></label><p>Automatic adjusts clarity to keep driving responsive. Low reduces shadows and distant detail. Changing quality keeps your car and city session.</p><label for="motion-setting">Motion<select id="motion-setting"><option value="system">Follow device preference</option><option value="reduce">Reduce motion</option></select></label><p>Reduced motion skips the moving introduction and removes decorative movement. Your device’s reduced-motion preference is always respected.</p><button data-close>Return to the city ↗</button></div></dialog>
+  <dialog id="help" aria-labelledby="help-title"><button class="close" data-close aria-label="Close controls">×</button><p class="eyebrow">YOUR FIELD GUIDE</p><h2 id="help-title">Go at your own pace.</h2><dl class="controls-list"><div><dt>W / ↑</dt><dd>Accelerate</dd></div><div><dt>S / ↓</dt><dd>Brake, then reverse</dd></div><div><dt>A D / ← →</dt><dd>Steer</dd></div><div><dt>C</dt><dd>Chase / first-person camera</dd></div><div><dt>E / Enter</dt><dd>Enter only when stopped inside a store zone</dd></div><div><dt>R</dt><dd>Reset to the nearest safe road position</dd></div><div><dt>M</dt><dd>Open destination navigator</dd></div><div><dt>Escape</dt><dd>Exit a section / cancel Auto Drive</dd></div></dl><p>Passing a store never opens it. Stop inside a marked bay, press E or tap Enter Store, then use Exit Store to return to the same car and camera.</p><p><a href="city-credits.html" target="_blank" rel="noopener">Cyberpunk City credits ↗</a></p><p><a href="vehicle-credits.html" target="_blank" rel="noopener">Vehicle credits: Cyberpunk car by 4d_Bob, CC BY 4.0 ↗</a></p><button id="replay-intro" hidden disabled>Replay city introduction ↗</button></dialog>
+  <dialog id="settings" aria-labelledby="settings-title"><button class="close" data-close aria-label="Close graphics and accessibility">×</button><p class="eyebrow">YOUR DEVICE / YOUR PACE</p><h2 id="settings-title">Graphics & accessibility</h2><div class="experience-settings"><label for="graphics-quality">Graphics quality<select id="graphics-quality"><option value="auto">Automatic — adapt resolution</option><option value="low">Performance — lighter rendering, no shadows</option><option value="medium">Balanced — moderate detail</option><option value="high">High — sharper detail and shadows</option></select></label><p>Automatic adjusts clarity to keep driving responsive. Low reduces shadows and distant detail. Changing quality keeps your car and city session.</p><label for="motion-setting">Motion<select id="motion-setting"><option value="system">Follow device preference</option><option value="reduce">Reduce motion</option></select></label><p>Reduced motion skips the moving introduction and removes decorative movement. Your device’s reduced-motion preference is always respected.</p><button data-close>Return to the city ↗</button></div></dialog>
   <noscript><style>#city-intro{display:none}</style><section class="no-script"><h2>ENVISION / TSDC</h2><p>The playable district requires JavaScript. ENVISION is the college festival project of Thakur Shyamnarayan Degree College, Kandivali East, Mumbai. Programme dates and registration are awaiting official information.</p></section></noscript>
   <script type="module" src="src/city/main.js"></script>
 </body>

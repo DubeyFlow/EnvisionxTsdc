@@ -12,9 +12,10 @@ import {DESTINATIONS as LEGACY_DESTINATIONS} from './fixtures/legacy-city-config
 import {DenseGroundQuery} from '../src/city/neon/DenseGroundQuery.js';
 function world(){const roads=new RoadNetwork(),collision=new CollisionWorld(roads);for(const b of[...BUILDING_CORES,...STREET_ENDS])collision.addBox(b.x,b.z,b.width,b.depth,b.height,0,b);return{roads,collision};}
 
-test('supplied master is unchanged; runtime uses one calibrated district and no legacy skyline load',async()=>{
+test('supplied master is unchanged; District Zero retains the calibrated surface without loading previous architecture',async()=>{
  const bytes=await readFile('assets/cyberpunk/buildings/cyberpunk_city.glb');assert.equal(createHash('sha256').update(bytes).digest('hex'),'c7ee6ea189844680e3962c4ffb0984d7d78df15969707f3bd3dfc1e79216ea4c');assert.equal(DENSE_CITY.scale,8);
- const scene=await readFile('src/city/CityScene.js','utf8');assert.doesNotMatch(scene,/new ArchitectureInstances|buildStreet\(|CITY_BLOCKS|new HQStreetscape|new CityEnvironment/);assert.match(scene,/new CyberDistrict/);
+ const scene=await readFile('src/city/CityScene.js','utf8');assert.doesNotMatch(scene,/new ArchitectureInstances|CITY_BLOCKS|new HQStreetscape|new CityEnvironment|new CyberDistrict/);assert.match(scene,/new DistrictZero\(this\.scene,roads,this\.facades,this\.assets\)/);
+ const architecture=await readFile('src/city/district/Architecture.js','utf8');assert.match(architecture,/roads\.surface\(\)\.triangles/);assert.match(architecture,/new DenseGroundQuery\('pavement'\)\.triangles/);
 });
 test('exact source ground separates asphalt from pavement; all eight bays and visible road-end colliders have clearance',()=>{
  const{roads,collision}=world(),pavement=new DenseGroundQuery('pavement');assert.ok(roads.contains(-60,0,1));assert.equal(roads.contains(-60,5.5,1),false);assert.ok(pavement.contains(-60,-5.5,.35));

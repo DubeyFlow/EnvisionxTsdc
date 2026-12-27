@@ -1,0 +1,66 @@
+html.escape-pending body,body.escape-is-playing{overflow:hidden;overscroll-behavior:none}
+#escape-boot{display:none}html.escape-pending #escape-boot{display:grid;position:fixed;inset:0;z-index:150;background:#f5f7fc;place-content:center;padding:10vw}#escape-boot img{width:min(540px,75vw)}#escape-boot p{font:12px monospace;text-align:center;letter-spacing:.2em;margin-top:25px}
+dialog.escape-intro{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#f5f7fc;color:#071d45;z-index:200;isolation:isolate}
+.escape-intro::backdrop{background:#f5f7fc}.escape-stage{position:absolute;inset:0}.escape-stage canvas{display:block;width:100%;height:100%}.escape-loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;background:#f5f7fc;padding:8vw}.escape-loading img{width:min(560px,75vw)}.escape-loading>p{font:clamp(32px,5vw,70px)/1 EnvisionDisplay;margin:12px 0}.escape-loading>span{font:11px/1.6 monospace}.escape-loading progress{width:160px;height:3px;accent-color:#0866f5}
+.escape-controls{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:24px 3vw;color:#f5f7fc;background:linear-gradient(#071d4580,transparent);z-index:4}.escape-controls>span{font:10px monospace;letter-spacing:.07em}.escape-controls>div{display:flex;gap:10px}.escape-controls button{font:10px monospace;min-height:44px;padding:10px 15px;background:#071d45e8;color:white;border:1px solid #ffffff70}.escape-controls button:focus-visible{outline:3px solid #ffc43d;outline-offset:3px}.escape-caption{position:absolute;left:3vw;bottom:25px;color:white;z-index:3;text-shadow:0 1px 5px #071d45}.escape-caption span{font:10px monospace;letter-spacing:.07em;background:#071d45e8;padding:7px 10px}.escape-caption>p{font:clamp(26px,3vw,48px)/1 EnvisionDisplay;letter-spacing:.02em;margin:20px 0 0}
+.escape-portal{position:absolute;inset:0;z-index:2;pointer-events:none}.escape-paper{position:absolute;inset:0;background:#f5f7fc}.escape-portal img{position:absolute;max-width:none;max-height:none;object-fit:fill;transform-origin:center}
+.escape-intro[data-mode=static] .escape-controls{color:#071d45;background:none}.escape-intro[data-mode=static] .escape-stage{visibility:hidden}.escape-footer{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:25px;padding-top:20px;border-top:1px solid #ffffff50;font:11px monospace}.escape-footer button{font:11px monospace;min-height:44px}.escape-footer a{min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.escape-controls{padding:16px 5vw;align-items:start;gap:15px}.escape-controls>span{font-size:8px;max-width:90px;line-height:1.6}.escape-controls>div{gap:6px}.escape-controls button{font-size:9px;padding:10px}.escape-caption{left:5vw;bottom:30px}.escape-caption span{font-size:8px}.escape-caption>p{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.escape-portal{transition:none!important}}
+
+.make-mark.escape-intro{background:#061123;color:#fbfcfd}
+.make-mark .escape-stage canvas{cursor:default}
+.make-mark[data-state=USER_CONTROL] .escape-stage canvas{touch-action:none;cursor:crosshair}
+.make-mark[data-state=USER_CONTROL] .escape-stage canvas:not(.on-wall){cursor:default}
+.make-mark .escape-loading{color:#03275c}
+.make-mark .escape-controls{padding-top:max(16px,env(safe-area-inset-top))}
+.make-mark .escape-controls button{font:600 11px SpaceGrotesk,system-ui,sans-serif;text-transform:uppercase}
+.mark-caption{position:absolute;z-index:3;left:5vw;bottom:9vh;pointer-events:none;font:clamp(28px,6vw,96px)/1 EnvisionDisplay,Impact,sans-serif;color:#fbfcfd;text-shadow:0 2px 18px #03275c}
+.mark-caption:empty{display:none}
+.mark-instruction{position:absolute;z-index:3;left:4vw;top:clamp(75px,12vh,132px);pointer-events:none;color:#fbfcfd;text-shadow:0 3px 13px #061123}
+.mark-instruction p{font:600 11px SpaceGrotesk,sans-serif;letter-spacing:.13em;color:#fbbc3c;margin:0 0 6px}
+.mark-instruction h2{font:clamp(27px,4.2vw,64px)/1 EnvisionDisplay,Impact,sans-serif;letter-spacing:0;margin:0 0 12px}
+.mark-instruction span{font:600 13px SpaceGrotesk,sans-serif}
+.mark-touch{display:none}
+.mark-toolbar{position:absolute;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:96%;padding:12px;background:#081a34f5;border:1px solid #8cd4fc6b;border-top:3px solid #046af8;box-shadow:0 8px 40px #03091270}
+.mark-colors{display:flex;gap:4px;align-items:center}
+.mark-toolbar button,.mark-toolbar label{font:600 12px SpaceGrotesk,sans-serif;color:#fbfcfd}
+.mark-toolbar button{min-height:44px;padding:7px 12px;border:1px solid #8cd4fc69;background:#102c4c}
+.mark-toolbar button[data-ink]{width:40px;min-height:44px;padding:0;background:var(--ink);border:3px solid #081a34}
+.mark-toolbar button[data-ink][aria-pressed=true]{outline:2px solid #fbfcfd;outline-offset:-2px}
+.mark-toolbar button[data-finish-paint]{background:#fbbc3c;color:#03275c;border-color:#fbbc3c;text-transform:uppercase;clip-path:polygon(0 0,92% 0,100% 24%,100% 100%,8% 100%,0 76%)}
+.mark-toolbar button[data-finish-paint]:focus-visible{outline:3px solid #03275c;outline-offset:-5px}
+.mark-toolbar label{display:grid;gap:3px}
+.mark-toolbar input[type=range]{width:80px;accent-color:#8cd4fc;min-height:25px;margin:0}
+.mark-status{position:absolute;left:50%;transform:translateX(-50%);bottom:99px;z-index:3;color:#fbfcfd;background:#081a34e8;padding:6px 12px;text-align:center;font:600 12px SpaceGrotesk,sans-serif;pointer-events:none}
+.mark-status:empty{display:none}
+.mark-fracture{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.mark-fracture i{position:absolute;inset:-2px;background:#fbbc3c;clip-path:polygon(0 0,48% 0,63% 100%,0 100%);transform:translateX(-110%)}
+.mark-fracture i:nth-child(2){background:#046af8;clip-path:polygon(46% 0,86% 0,71% 100%,61% 100%);transform:translateY(-110%)}
+.mark-fracture i:nth-child(3){background:#03275c;clip-path:polygon(84% 0,100% 0,100% 100%,69% 100%);transform:translateX(110%)}
+.make-mark[data-state=DARKNESS] .escape-stage:after{content:"";position:absolute;inset:0;background:#030913;pointer-events:none;animation:mark-darkness .65s linear both}
+.make-mark[data-state=WEBSITE_TRANSITION]{background:transparent}
+.make-mark[data-state=WEBSITE_TRANSITION]::backdrop{background:transparent}
+.make-mark[data-state=WEBSITE_TRANSITION] canvas{animation:mark-scene-out .85s linear both}
+.make-mark[data-state=WEBSITE_TRANSITION] .mark-fracture i{animation:mark-fracture-left .85s cubic-bezier(.66,0,.24,1) both}
+.make-mark[data-state=WEBSITE_TRANSITION] .mark-fracture i:nth-child(2){animation-name:mark-fracture-center}
+.make-mark[data-state=WEBSITE_TRANSITION] .mark-fracture i:nth-child(3){animation-name:mark-fracture-right}
+@keyframes mark-darkness{from{opacity:1}to{opacity:0}}
+@keyframes mark-scene-out{0%,43%{opacity:1}53%,100%{opacity:0}}
+@keyframes mark-fracture-left{0%{transform:translateX(-110%)}43%,53%{transform:none}100%{transform:translateY(-105%)}}
+@keyframes mark-fracture-center{0%{transform:translateY(-110%)}43%,53%{transform:none}100%{transform:translateY(105%)}}
+@keyframes mark-fracture-right{0%{transform:translateX(110%)}43%,53%{transform:none}100%{transform:translateY(-105%)}}
+.make-mark[data-mode=static] .mark-fracture,.make-mark[data-mode=static] .mark-caption{display:none}
+@media(pointer:coarse){.mark-touch{display:inline}.mark-mouse{display:none}.mark-toolbar button[data-ink]{width:44px}}
+@media(max-width:640px){
+ .mark-instruction{left:5vw;top:75px}
+ .mark-toolbar{bottom:max(9px,env(safe-area-inset-bottom));width:calc(100% - 18px);gap:7px;padding:8px}
+ .mark-colors{flex:0 0 100%;justify-content:center;gap:6px}
+ .mark-toolbar button{padding:6px 9px;font-size:10px}
+ .mark-toolbar label{font-size:10px}.mark-toolbar input[type=range]{width:58px}
+ .mark-status{bottom:125px}
+}
+@media(max-height:480px) and (min-width:641px){
+ .mark-instruction{top:62px}.mark-instruction h2{font-size:23px;margin-bottom:4px}
+ .mark-toolbar{bottom:7px;padding:6px;gap:8px}.mark-status{bottom:68px}
+}

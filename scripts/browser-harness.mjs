@@ -18,7 +18,7 @@ export async function openCity(context,{path='/world/'}={}){
   await page.goto('http://127.0.0.1:8000'+(path.startsWith('/?')?'/world/'+path.slice(1):path),{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__cityQA?.app||document.body.dataset.graphics==='unavailable',null,{timeout:30000});
   if(!await page.evaluate(()=>!!window.__cityQA.app))throw Error('City failed to start: '+errors.join('\n'));
-  await page.locator('#intro-skip').click();await page.waitForFunction(()=>window.__cityQA.app.flow.canDrive);
+  if(await page.locator('#intro-skip').isVisible())await page.locator('#intro-skip').click();await page.waitForFunction(()=>window.__cityQA.app.flow.canDrive);
   if(await page.locator('#tutorial-dismiss').isVisible())await page.locator('#tutorial-dismiss').click();
   await page.waitForFunction(()=>['field-car-optimized.glb','supercar.glb'].includes(window.__cityQA.app.scene.vehicleAsset),null,{timeout:30000});
   await page.waitForFunction(()=>window.__cityQA.app.scene.cityStatus==='ready',null,{timeout:60000});

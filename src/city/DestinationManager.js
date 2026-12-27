@@ -3,7 +3,8 @@ import { StoreViews } from './StoreViews.js';
 import { readCampusLink, campusHash } from '../campus/map/CampusLinks.js';
 
 export class DestinationManager {
-  constructor({ onPause = () => {}, onResume = () => {}, onAccess = () => {} } = {}) {
+  constructor({ onPause = () => {}, onResume = () => {}, onAccess = () => {}, onNavigate = null } = {}) {
+    this.onNavigate=onNavigate;
     this.abort = new AbortController(); this.onPause = onPause; this.onResume = onResume; this.onAccess = onAccess;
     this.views = new StoreViews(document.querySelector('#store-body'), {
       onRegister: eventId => { this.registrationEventId = eventId; this.open('registration'); },
@@ -40,7 +41,7 @@ export class DestinationManager {
   show(id) { if (!this.page.hidden || this.shell.inert) return; this.onPause();this.actions.pause?.(); document.getElementById(id).showModal(); }
   open(id) {
     if (!getStore(id)) return false; this.onAccess(); this.closeAll();
-    if (!this.actions.enter) { this.displayStore(getStore(id)); return true; }
+    if (!this.actions.enter) { if(this.onNavigate)this.onNavigate(id);else this.displayStore(getStore(id));return true; }
     const accepted = this.actions.enter(id, true);
     if (!accepted && this.shell.inert) { this.pendingRoute = id; this.actions.exit?.(); }
     return accepted;

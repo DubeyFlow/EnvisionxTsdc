@@ -2,10 +2,16 @@
 import { DestinationManager } from './DestinationManager.js';
 import { IntroDirector, directContent } from './intro/IntroDirector.js';
 import { ExperienceSettings } from './ExperienceSettings.js';
+import {storeRoute} from './StoreRegistry.js';
 let app = null, cancelled = false;
 const settings=new ExperienceSettings({onChange:value=>{intro.setReducedMotion(value.reduced);app?.configure(value);},onOpen:()=>{destinations.closeAll();destinations.show('settings');}});
-const intro = new IntroDirector({ onBrowse: () => destinations.show('browse'), onReplay: () => app?.replayIntro(),reduced:settings.value.reduced });
-const destinations = new DestinationManager({ onPause: () => { intro.hideTutorial(); app?.pause(); }, onAccess: () => intro.skip() });
+// Keep shared audio/lifecycle hooks; normal World entry never starts the legacy tour.
+const intro = new IntroDirector({ directEntry:true,onBrowse: () => destinations.show('browse'), onReplay: () => app?.replayIntro(),reduced:settings.value.reduced });
+document.querySelector('.website-return')?.addEventListener('click',()=>{
+  // Returning from a direct World visit counts as completing the opening session.
+  try{sessionStorage.setItem('envision.great-escape.v1','1');}catch{/* Return URL also bypasses replay when storage is unavailable. */}
+});
+const destinations = new DestinationManager({ onPause: () => { intro.hideTutorial(); app?.pause(); }, onAccess: () => intro.skip(),onNavigate:id=>location.assign(storeRoute(id)+'?fromWorld=1') });
 if (directContent(location.hash)) destinations.route();
 const loadingTimer = setTimeout(() => {
   if (!app && !cancelled) { document.querySelector('#load-status').textContent = 'The graphics engine is taking longer to load. Quick Browse remains available.'; intro.stage('The graphics engine is taking longer. Skip or use Quick Browse while it loads.'); }
@@ -15,7 +21,7 @@ window.addEventListener('pagehide', e => {
   cancelled = true; clearTimeout(loadingTimer);settings.dispose(); intro.dispose(); destinations.dispose(); app?.dispose();
 });
 // Resume a cached document's existing session; never reload it to leave a store.
-window.addEventListener('pageshow', e => { if (e.persisted) { intro.suspend(false);app?.audio.suspend(document.hidden); app?.startLoop(); } });
+window.addEventListener('pageshow', e => { if (e.persisted) { intro.suspend(false);app?.experience?.resumeNavigation();app?.audio.suspend(document.hidden); app?.startLoop(); } });
 try {
   const { CityApp } = await import('./CityApp.js');
   // Canvas signs use the same locally licensed display face as the content.

@@ -1,0 +1,10 @@
+{
+ "version":1,
+ "status":"awaiting-official-plans",
+ "coordinateSystem":"normalized-image-relative",
+ "note":"Real TSDC event locations only. No fictional city coordinates or demonstration rooms belong here.",
+ "floors":[],
+ "locations":[],
+ "eventLocations":[],
+ "futureModels":{"exterior":null,"floors":[],"rooms":[]}
+}

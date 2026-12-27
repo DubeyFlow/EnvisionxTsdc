@@ -1,0 +1,1050 @@
+{
+  "version": 2,
+  "edition": null,
+  "timezone": "Asia/Kolkata",
+  "note": "Official organiser-supplied programme. Day listing order is not chronological. No calendar dates supplied.",
+  "days": [
+    {
+      "id": "day-1",
+      "label": "Day 1",
+      "date": null
+    },
+    {
+      "id": "day-2",
+      "label": "Day 2",
+      "date": null
+    }
+  ],
+  "filterGroups": [
+    {
+      "id": "gaming",
+      "label": "Gaming"
+    },
+    {
+      "id": "technical",
+      "label": "Technical"
+    },
+    {
+      "id": "creative",
+      "label": "Creative"
+    },
+    {
+      "id": "business",
+      "label": "Business and Debate"
+    },
+    {
+      "id": "fun",
+      "label": "Fun and Adventure"
+    },
+    {
+      "id": "entertainment",
+      "label": "Entertainment"
+    }
+  ],
+  "categories": [
+    {
+      "id": "fun-physical",
+      "label": "Fun and Physical Games"
+    },
+    {
+      "id": "treasure-hunt",
+      "label": "Treasure Hunt"
+    },
+    {
+      "id": "gaming",
+      "label": "Gaming"
+    },
+    {
+      "id": "business-debate",
+      "label": "Business and Debate"
+    },
+    {
+      "id": "creative-coding-ai",
+      "label": "Creative Coding and AI"
+    },
+    {
+      "id": "technical",
+      "label": "Technical"
+    },
+    {
+      "id": "ui-ux",
+      "label": "UI/UX Design"
+    },
+    {
+      "id": "adventure-puzzle",
+      "label": "Adventure and Puzzle"
+    },
+    {
+      "id": "esports",
+      "label": "Esports"
+    },
+    {
+      "id": "art-design",
+      "label": "Art and Design"
+    },
+    {
+      "id": "entertainment-talent",
+      "label": "Entertainment and Talent"
+    }
+  ],
+  "events": [
+    {
+      "id": "life-size-ludo",
+      "slug": "life-size-ludo",
+      "title": "Life Size Ludo",
+      "categoryId": "fun-physical",
+      "filterGroups": [
+        "fun"
+      ],
+      "description": "Detailed format and rules are not finalized.",
+      "fullDescription": "Detailed format and rules are not finalized.",
+      "art": "ludo",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1",
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "life-size-ludo-day-1",
+          "dayId": "day-1",
+          "listingOrder": 0,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        },
+        {
+          "id": "life-size-ludo-day-2",
+          "dayId": "day-2",
+          "listingOrder": 6,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "qr-hunt",
+      "slug": "qr-hunt",
+      "title": "QR Hunt",
+      "categoryId": "treasure-hunt",
+      "filterGroups": [
+        "fun"
+      ],
+      "description": "A QR-based hunt conducted across two days. Detailed mechanics and qualification rules are not finalized.",
+      "fullDescription": "A QR-based hunt conducted across two days. Detailed mechanics and qualification rules are not finalized.",
+      "art": "signals",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1",
+        "day-2"
+      ],
+      "phases": [
+        {
+          "id": "phase-1",
+          "label": "Phase I",
+          "dayId": "day-1"
+        },
+        {
+          "id": "phase-2",
+          "label": "Phase II",
+          "dayId": "day-2"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "qr-hunt-day-1",
+          "dayId": "day-1",
+          "listingOrder": 1,
+          "phaseId": "phase-1",
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        },
+        {
+          "id": "qr-hunt-day-2",
+          "dayId": "day-2",
+          "listingOrder": 0,
+          "phaseId": "phase-2",
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "among-us",
+      "slug": "among-us",
+      "title": "Among Us",
+      "categoryId": "gaming",
+      "filterGroups": [
+        "gaming"
+      ],
+      "description": "The actual Among Us video game. Game settings and participation format will be announced.",
+      "fullDescription": "The actual Among Us video game. Game settings and participation format will be announced.",
+      "art": "orbit",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "among-us-day-1",
+          "dayId": "day-1",
+          "listingOrder": 2,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "startup-autopsy",
+      "slug": "startup-autopsy",
+      "title": "Startup Autopsy",
+      "categoryId": "business-debate",
+      "filterGroups": [
+        "business"
+      ],
+      "description": "Analyse real failed startups and debate the reasons behind their failure.",
+      "fullDescription": "Analyse real failed startups and debate the reasons behind their failure.",
+      "art": "dossier",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "startup-autopsy-day-1",
+          "dayId": "day-1",
+          "listingOrder": 3,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "vibe-not-brain-rot",
+      "slug": "vibe-not-brain-rot",
+      "title": "Vibe Not Brain Rot",
+      "categoryId": "creative-coding-ai",
+      "filterGroups": [
+        "technical"
+      ],
+      "description": "Use vibe coding to create a brain rot-inspired game or website. AI-assisted development meets internet culture, creativity and experimental digital experiences.",
+      "fullDescription": "Use vibe coding to create a brain rot-inspired game or website. AI-assisted development meets internet culture, creativity and experimental digital experiences.",
+      "art": "remix",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "vibe-not-brain-rot-day-1",
+          "dayId": "day-1",
+          "listingOrder": 4,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "bug-bash",
+      "slug": "bug-bash",
+      "title": "Bug Bash",
+      "categoryId": "technical",
+      "filterGroups": [
+        "technical"
+      ],
+      "description": "Detailed event format is not finalized.",
+      "fullDescription": "Detailed event format is not finalized.",
+      "art": "debug",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "bug-bash-day-1",
+          "dayId": "day-1",
+          "listingOrder": 5,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "back-to-pavilion",
+      "slug": "back-to-pavilion",
+      "title": "Back to Pavilion",
+      "categoryId": "ui-ux",
+      "filterGroups": [
+        "creative"
+      ],
+      "description": "Create UI/UX designs without using AI. The concept celebrates original human creativity and traditional design skills.",
+      "fullDescription": "Create UI/UX designs without using AI. The concept celebrates original human creativity and traditional design skills.",
+      "art": "blueprint",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "back-to-pavilion-day-1",
+          "dayId": "day-1",
+          "listingOrder": 6,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [
+        "AI usage is prohibited."
+      ],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "escape-room-genjutsu",
+      "slug": "escape-room-genjutsu",
+      "title": "Escape Room — Genjutsu",
+      "categoryId": "adventure-puzzle",
+      "filterGroups": [
+        "fun"
+      ],
+      "description": "An anime-inspired physical escape room based on illusions and the Genjutsu concept.",
+      "fullDescription": "An anime-inspired physical escape room based on illusions and the Genjutsu concept.",
+      "art": "illusion",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1",
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "escape-room-genjutsu-day-1",
+          "dayId": "day-1",
+          "listingOrder": 7,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        },
+        {
+          "id": "escape-room-genjutsu-day-2",
+          "dayId": "day-2",
+          "listingOrder": 5,
+          "phaseId": null,
+          "status": "tentative",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "valorant",
+      "slug": "valorant",
+      "title": "Valorant",
+      "categoryId": "esports",
+      "filterGroups": [
+        "gaming"
+      ],
+      "description": "A competitive 5v5 esports event. Tournament format, maps and detailed rules will be announced.",
+      "fullDescription": "A competitive 5v5 esports event. Tournament format, maps and detailed rules will be announced.",
+      "art": "tactical",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-1"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "valorant-day-1",
+          "dayId": "day-1",
+          "listingOrder": 8,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": "5v5",
+      "teamSize": 5,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "inkspiration",
+      "slug": "inkspiration",
+      "title": "Inkspiration",
+      "categoryId": "art-design",
+      "filterGroups": [
+        "creative"
+      ],
+      "description": "A logo sketching-related creative event. The detailed challenge format is not finalized.",
+      "fullDescription": "A logo sketching-related creative event. The detailed challenge format is not finalized.",
+      "art": "ink",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "inkspiration-day-2",
+          "dayId": "day-2",
+          "listingOrder": 1,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "bgmi",
+      "slug": "bgmi",
+      "title": "BGMI",
+      "categoryId": "esports",
+      "filterGroups": [
+        "gaming"
+      ],
+      "description": "A competitive squad event. Match settings, maps and scoring rules will be announced.",
+      "fullDescription": "A competitive squad event. Match settings, maps and scoring rules will be announced.",
+      "art": "squad",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "bgmi-day-2",
+          "dayId": "day-2",
+          "listingOrder": 2,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": "Squad",
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "fifa",
+      "slug": "fifa",
+      "title": "FIFA",
+      "categoryId": "esports",
+      "filterGroups": [
+        "gaming"
+      ],
+      "description": "A separate competitive football gaming event. Edition, platform and tournament rules will be announced.",
+      "fullDescription": "A separate competitive football gaming event. Edition, platform and tournament rules will be announced.",
+      "art": "pitch",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "fifa-day-2",
+          "dayId": "day-2",
+          "listingOrder": 3,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "street-fighter",
+      "slug": "street-fighter",
+      "title": "Street Fighter",
+      "categoryId": "esports",
+      "filterGroups": [
+        "gaming"
+      ],
+      "description": "A separate competitive fighting game event. Edition, platform and tournament rules will be announced.",
+      "fullDescription": "A separate competitive fighting game event. Edition, platform and tournament rules will be announced.",
+      "art": "versus",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "street-fighter-day-2",
+          "dayId": "day-2",
+          "listingOrder": 4,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": false,
+        "preSubmission": null
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": false,
+      "judges": [],
+      "facultyJudges": null,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    },
+    {
+      "id": "csi-got-latent",
+      "slug": "csi-got-latent",
+      "title": "CSI Got Latent",
+      "categoryId": "entertainment-talent",
+      "filterGroups": [
+        "entertainment"
+      ],
+      "description": "Register through the ENVISION website before the event and complete the required pre-event submission form. Form details and judging format will be announced.",
+      "fullDescription": "Register through the ENVISION website before the event and complete the required pre-event submission form. Form details and judging format will be announced.",
+      "art": "stage",
+      "artwork": {
+        "type": "original-vector",
+        "src": null,
+        "credit": "ENVISION / original typographic composition"
+      },
+      "days": [
+        "day-2"
+      ],
+      "phases": [],
+      "sessions": [
+        {
+          "id": "csi-got-latent-day-2",
+          "dayId": "day-2",
+          "listingOrder": 7,
+          "phaseId": null,
+          "status": "confirmed",
+          "start": null,
+          "end": null,
+          "venue": null,
+          "floorId": null,
+          "roomId": null
+        }
+      ],
+      "startTime": null,
+      "endTime": null,
+      "venue": null,
+      "floor": null,
+      "roomNumber": null,
+      "participationFormat": null,
+      "teamSize": null,
+      "fee": null,
+      "registration": {
+        "status": "pending",
+        "url": null,
+        "verified": false,
+        "advanceRequired": true,
+        "preSubmission": {
+          "required": true,
+          "url": null,
+          "fields": null,
+          "requirements": null
+        }
+      },
+      "rules": [],
+      "eligibility": null,
+      "prizes": null,
+      "coordinators": [],
+      "status": "confirmed",
+      "titleStatus": "confirmed",
+      "detailsStatus": "partial",
+      "featured": true,
+      "judges": [
+        "Keshav",
+        "Chetan",
+        "Kartavya",
+        "Prince"
+      ],
+      "facultyJudges": false,
+      "source": {
+        "kind": "organiser-supplied",
+        "reference": "Official event integration brief; dates and detailed rules pending"
+      }
+    }
+  ]
+}

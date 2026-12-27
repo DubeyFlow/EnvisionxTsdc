@@ -13,7 +13,10 @@ export class CityAudio {
     for(let i=0;i<samples.length;i++){seed=(seed*1664525+1013904223)>>>0;samples[i]=(seed/4294967296)*2-1;}
     this.air=c.createBufferSource();this.air.buffer=buffer;this.air.loop=true;
     const low=c.createBiquadFilter();low.type='lowpass';low.frequency.value=550;
-    this.airGain=c.createGain();this.airGain.gain.value=.15;this.air.connect(low);low.connect(this.airGain);this.airGain.connect(this.bus);this.air.start();this.nodes.push(this.air,low,this.airGain);return true;
+    this.airGain=c.createGain();this.airGain.gain.value=.15;this.air.connect(low);low.connect(this.airGain);this.airGain.connect(this.bus);this.air.start();this.nodes.push(this.air,low,this.airGain);
+    this.grid=c.createOscillator();this.grid.type='sine';this.grid.frequency.value=62;
+    this.gridGain=c.createGain();this.gridGain.gain.value=0;this.grid.connect(this.gridGain);this.gridGain.connect(this.bus);this.grid.start();
+    this.nodes.push(this.grid,this.gridGain);return true;
   }
   update(car,{state,paused=false,nearby=null}={}){
     if(this.disposed)return;
@@ -24,6 +27,9 @@ export class CityAudio {
     this.osc.frequency.setTargetAtTime(46+Math.min(10,Math.abs(car.speed))*6+Math.max(0,car.acceleration||0)*2,now,.10);
     this.engine.gain.setTargetAtTime(driving?.14+Math.min(10,Math.abs(car.speed))*.014:0,now,.12);
     this.airGain.gain.setTargetAtTime(.12+(driving?Math.min(10,Math.abs(car.speed))*.008:0),now,.2);
+    const machinery=Math.max(0,1-Math.hypot(car.x+42,car.z-13)/36),pass=Math.pow(Math.max(0,Math.sin(now*.29)),7);
+    this.grid.frequency.setTargetAtTime(56+pass*34,now,.34);
+    this.gridGain.gain.setTargetAtTime(page?0:.021+.046*machinery+.019*pass,now,.37);
     if(state!==this.lastState&&['STORE_TRANSITION','RETURN_TO_CITY'].includes(state))this.cue(state==='RETURN_TO_CITY'?130:180);
     if(nearby&&nearby!==this.lastNearby)this.cue(240,.08);
     this.lastState=state;this.lastNearby=nearby;

@@ -1,0 +1,6 @@
+// FICTIONAL TEST TIMES AND ROOMS. Official event titles are resolved by ID.
+const entry=(eventId,dayId,room,start,end,behaviour,extra={})=>({id:`demo-${dayId}-${eventId}`,eventId,dayId,roomId:'demo-'+room,start,end,behaviour,status:'confirmed',prototype:true,...extra});
+export const demoScheduleConfig={kind:'prototype',start:540,end:840,initialDay:'day-2',initialTime:585,entries:[
+ entry('life-size-ludo','day-1',601,540,600,'activity'),entry('qr-hunt','day-1',606,550,610,'walking',{phaseId:'phase-1'}),entry('among-us','day-1',602,600,660,'gaming'),entry('startup-autopsy','day-1',603,600,660,'presentation'),entry('vibe-not-brain-rot','day-1',604,570,640,'creative'),entry('bug-bash','day-1',605,660,720,'gaming'),entry('back-to-pavilion','day-1',601,650,710,'creative'),entry('escape-room-genjutsu','day-1',606,660,720,'puzzle'),entry('valorant','day-1',602,730,800,'gaming'),
+ entry('qr-hunt','day-2',606,540,580,'walking',{phaseId:'phase-2'}),entry('inkspiration','day-2',601,570,630,'creative'),entry('bgmi','day-2',602,600,660,'gaming'),entry('fifa','day-2',603,600,660,'gaming'),entry('street-fighter','day-2',604,650,710,'gaming'),entry('escape-room-genjutsu','day-2',605,720,780,'puzzle',{status:'tentative'}),entry('life-size-ludo','day-2',601,700,760,'activity'),entry('csi-got-latent','day-2',606,660,730,'performance'),
+]};

@@ -1,3 +1,7 @@
 node_modules/
 .test-cache/
 backups/*.bundle
+district-zero-assets/originals/
+district-zero-assets/previews/decoded-maps/
+
+dist/

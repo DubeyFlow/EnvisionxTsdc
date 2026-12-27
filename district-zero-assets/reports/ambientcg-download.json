@@ -1,0 +1,24 @@
+{
+  "name": "Metal 032",
+  "category": "textures",
+  "creator": "ambientCG",
+  "source": "https://ambientcg.com/view?id=Metal032",
+  "license": "CC0-1.0",
+  "status": "downloaded",
+  "original": "district-zero-assets/originals/textures/Metal032_1K-JPG.zip",
+  "entries": [
+    "Metal032_1K-JPG.usdc",
+    "Metal032_1K-JPG_Color.jpg",
+    "Metal032_1K-JPG_Displacement.jpg",
+    "Metal032_1K-JPG_Metalness.jpg",
+    "Metal032_1K-JPG_NormalDX.jpg",
+    "Metal032_1K-JPG_NormalGL.jpg",
+    "Metal032_1K-JPG_Roughness.jpg",
+    "Metal032_1K-JPG.blend",
+    "Metal032_1K-JPG.mtlx",
+    "Metal032_1K-JPG.tres",
+    "Metal032.png"
+  ],
+  "size": 3650556,
+  "sha256": "9E4F363905A647958C273154FA125D2A6440892D0E583F9B3AF24BB08B5AFC3C"
+}

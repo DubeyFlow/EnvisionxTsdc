@@ -1,0 +1,38 @@
+[
+  {
+    "name": "modular-sci-fi-megakit",
+    "category": "architecture",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+    "status": "downloaded",
+    "original": "district-zero-assets/originals/architecture/modular-scifi-standard.zip",
+    "size": 48559316,
+    "entries": 1195,
+    "sha256": "6FAE60CF5189E44DFF0BD91097F094A765ACC6D57D64A85A0CC0DD56E03035E3"
+  },
+  {
+    "name": "sci-fi-essentials-kit",
+    "category": "props",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "source": "https://quaternius.itch.io/sci-fi-essentials-kit",
+    "status": "downloaded",
+    "original": "district-zero-assets/originals/props/scifi-essentials-standard.zip",
+    "size": 166910545,
+    "entries": 297,
+    "sha256": "A08346D538AA39FBEA9FA492E03620D1860FC6214EEDD62A4F5DB373AC6FCA01"
+  },
+  {
+    "name": "universal-animation-library",
+    "category": "animations",
+    "creator": "Quaternius",
+    "license": "CC0-1.0",
+    "source": "https://quaternius.itch.io/universal-animation-library",
+    "status": "downloaded",
+    "original": "district-zero-assets/originals/animations/universal-animation-standard.zip",
+    "size": 15904933,
+    "entries": 12,
+    "sha256": "CC73FC4E495B82958207316596317A3F40B9FA38065BDE1027937452DA537724"
+  }
+]

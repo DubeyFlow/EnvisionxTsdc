@@ -1,0 +1,331 @@
+.access-opening{
+  --access-electric:#046af8;
+  --access-deep:#03275c;
+  --access-ice:#fbfcfd;
+  --access-cyan:#8cd4fc;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);
+  align-items:center;
+  gap:4vw;
+  min-height:clamp(470px,58vw,740px);
+  padding:55px 6vw 50px;
+  color:var(--access-ice);
+  background-color:var(--access-deep);
+  background-image:linear-gradient(#8cd4fc0b 1px,transparent 1px),linear-gradient(90deg,#8cd4fc0b 1px,transparent 1px);
+  background-size:32px 32px;
+  grid-template-rows:auto auto auto;
+}
+.registration-heading.access-opening>.kicker{grid-column:1;grid-row:1;align-self:end}
+.registration-heading.access-opening>h1{grid-column:1;grid-row:2;align-self:center}
+.registration-heading.access-opening>p:last-of-type{grid-column:1;grid-row:3;align-self:start}
+.registration-heading.access-opening .registration-stamp{grid-column:2;grid-row:3}
+.access-opening .kicker:after{content:' / ACCESS CONTROL 01';color:var(--access-cyan)}
+.access-opening .registration-stamp{grid-column:2;grid-row:3}
+.access-opening:before{
+  background-image:linear-gradient(115deg,#03275c 0%,#03275cdd 54%,#046af855 100%),radial-gradient(circle at 80% 47%,transparent 0 105px,#8cd4fc55 106px 107px,transparent 108px),radial-gradient(circle at 80% 47%,transparent 0 165px,#8cd4fc2e 166px 167px,transparent 168px),radial-gradient(circle at 80% 47%,transparent 0 225px,#8cd4fc1c 226px 227px,transparent 228px),linear-gradient(#8cd4fc12 1px,transparent 1px),linear-gradient(90deg,#8cd4fc12 1px,transparent 1px);
+  background-size:auto,auto,auto,auto,32px 32px,32px 32px;
+}
+.access-opening{
+  isolation:isolate;
+}
+.access-opening:before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:linear-gradient(115deg,#03275c 0%,#03275cdd 54%,#046af855 100%),linear-gradient(#8cd4fc12 1px,transparent 1px),linear-gradient(90deg,#8cd4fc12 1px,transparent 1px);
+  background-size:auto,32px 32px,32px 32px;
+  pointer-events:none;
+}
+.access-opening:after{
+  content:'ACCESS CONTROL / 01';
+  position:absolute;
+  right:6vw;
+  bottom:22px;
+  color:var(--access-cyan);
+  font:9px/1.5 monospace;
+  letter-spacing:.16em;
+}
+.access-opening .kicker{color:var(--access-cyan);font:10px/1.5 monospace;letter-spacing:.16em}
+.access-opening h1{
+  max-width:900px;
+  margin:16px 0 22px;
+  font-size:clamp(66px,10.8vw,155px);
+  line-height:.86;
+  letter-spacing:-.035em;
+}
+.access-opening h1 em{color:var(--access-cyan)}
+.access-opening>p:last-of-type{max-width:38ch;color:#dceeff;font-size:clamp(15px,1.6vw,19px)}
+.access-opening .registration-stamp{
+  display:block;
+  top:auto;
+  right:6vw;
+  bottom:62px;
+  z-index:2;
+  padding:12px 15px;
+  border:1px solid var(--access-cyan);
+  background:var(--access-deep);
+  color:var(--access-ice);
+  font:10px/1.45 monospace;
+  letter-spacing:.09em;
+  transform:rotate(-4deg);
+  box-shadow:6px 6px 0 var(--access-electric);
+}
+.access-opening .registration-stamp:before{
+  content:'GATE 01 / STATUS';
+  display:block;
+  margin-bottom:6px;
+  color:var(--access-cyan);
+  font-size:8px;
+}
+.registration-heading.access-opening h1{position:relative;z-index:1;font-size:clamp(66px,10.8vw,155px)}
+.registration-heading.access-opening h1 em{color:var(--access-cyan)}
+.registration-heading.access-opening h1:after{
+  content:'01';
+  position:absolute;
+  z-index:-1;
+  top:50%;
+  right:-36vw;
+  display:grid;
+  place-items:center;
+  width:min(29vw,380px);
+  aspect-ratio:1;
+  border:1px solid #8cd4fc65;
+  border-radius:50%;
+  color:#8cd4fc35;
+  font:clamp(120px,20vw,265px)/1 EnvisionDisplay;
+  letter-spacing:-.05em;
+  box-shadow:0 0 0 14px #8cd4fc06,0 0 0 15px #8cd4fc24,0 0 0 48px #8cd4fc05,0 0 0 49px #8cd4fc16;
+  background:conic-gradient(from 0deg,transparent 0 75%,#8cd4fc50 77%,transparent 79%);
+  transform:translateY(-50%);
+  animation:access-orbit 32s linear infinite;
+  pointer-events:none;
+}
+.registration-workspace{padding:clamp(44px,7vw,96px) 6vw 110px;background:#edf5ff}
+.access-workshop{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(30px,5vw,78px)}
+.access-console{
+  position:relative;
+  z-index:0;
+  min-width:0;
+  padding:clamp(24px,4vw,55px);
+  border:1px solid #03275c60;
+  background-color:var(--chalk);
+  background-image:linear-gradient(#046af80a 1px,transparent 1px),linear-gradient(90deg,#046af80a 1px,transparent 1px);
+  background-size:24px 24px;
+  box-shadow:12px 14px 0 #03275c18;
+  isolation:isolate;
+  transition:border-color .25s,box-shadow .25s;
+}
+.access-console:before{
+  content:'';
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:0;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,var(--electric),var(--ice),transparent 82%);
+  transform-origin:left;
+  animation:access-sweep 5.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.access-console:after{
+  content:'';
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:26px;
+  height:26px;
+  border-top:1px solid #046af880;
+  border-right:1px solid #046af880;
+  pointer-events:none;
+}
+.access-console h2{font-size:clamp(52px,6vw,82px);line-height:.9;margin:18px 0}
+.access-console h2 em{color:var(--electric)}
+.access-console>p:not(.form-status){max-width:50ch;color:#344a6a;font-size:14px;line-height:1.7}
+.access-console .desk-status{
+  min-height:38px;
+  border-bottom:1px solid #03275c30;
+  padding-bottom:13px;
+  color:var(--deep);
+  letter-spacing:.11em;
+}
+.access-console .status-dot{position:relative;width:10px;height:10px;background:var(--electric);box-shadow:0 0 0 4px #046af81c}
+.access-console[data-registration-state=locked] .status-dot{background:#536d8c;box-shadow:0 0 0 4px #536d8c1b}
+.access-console[data-registration-state=ready] .status-dot{animation:access-pulse 1.8s ease-in-out infinite}
+.access-console fieldset{position:relative;margin:30px 0;padding:0}
+.access-console legend{
+  display:block;
+  width:100%;
+  margin-bottom:18px;
+  border-top:1px solid #03275c45;
+  padding-top:16px;
+  color:var(--deep);
+  font:11px/1.5 monospace;
+  letter-spacing:.12em;
+}
+.access-console legend>span{display:inline-block;margin-right:14px;color:var(--electric)}
+.access-console label{color:#183558;font-size:12px;font-weight:700;letter-spacing:.02em}
+.access-console .form-grid{gap:22px 18px}
+.access-console .form-field{min-width:0}
+.access-console .form-field label{display:block;margin-bottom:8px}
+.access-console input:not([type=checkbox]),.access-console select,.access-console .team-fields input{
+  min-height:54px;
+  width:100%;
+  margin-top:0;
+  padding:13px 14px;
+  border:1px solid #03275c55;
+  border-bottom:2px solid #046af8;
+  border-radius:0;
+  background:#f3f8ff;
+  color:#071d45;
+  font:16px/1.4 Arial,Helvetica,sans-serif;
+  transition:background .18s,border-color .18s,box-shadow .18s,transform .18s;
+}
+.access-console input:not([type=checkbox]):hover,.access-console select:hover{background:white}
+.access-console input:not([type=checkbox]):focus,.access-console select:focus{
+  border-color:var(--electric);
+  background:white;
+  box-shadow:inset 4px 0 var(--electric),0 0 0 4px #046af820;
+  outline:2px solid var(--deep);
+  outline-offset:2px;
+  transform:translateY(-1px);
+}
+.access-console input[aria-invalid=true],.access-console select[aria-invalid=true]{
+  border:2px solid #a32323!important;
+  border-bottom-width:3px!important;
+  background:#fff8f8;
+  box-shadow:0 0 0 3px #a3232318;
+}
+.access-console .field-error{min-height:0;margin-top:7px;color:#8e2029;font:11px/1.55 monospace}
+.access-console [aria-invalid=true]+.field-error{min-height:1.5em}
+.access-console .consent-field{display:flex;gap:13px;align-items:flex-start;margin:22px 0 4px;font-size:12px;line-height:1.65}
+.access-console .consent-field input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--electric);flex:none}
+.access-console .consent-field a{color:#034cad;text-decoration-thickness:1px;text-underline-offset:3px}
+.access-console .team-fields{border-top:1px solid #03275c45;padding-top:18px}
+.access-console .team-fields h3{color:var(--deep);font:12px/1.5 monospace}
+.access-console .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.access-console .form-actions .action{
+  min-width:0;
+  min-height:56px;
+  justify-content:center;
+  border:1px solid var(--deep);
+  clip-path:none;
+  font:10px/1.4 monospace;
+  letter-spacing:.06em;
+  transition:background .18s,color .18s,transform .18s,box-shadow .18s;
+}
+.access-console .form-actions .action:hover:not(:disabled){transform:translateY(-3px);box-shadow:4px 5px 0 #03275c40}
+.access-console .form-actions .action.outline{background:transparent;color:var(--deep)}
+.access-console .form-actions .action.outline:hover{background:#eaf4ff}
+.access-console .form-actions [data-submit]{background:var(--deep);color:white}
+.access-console .form-actions [data-submit]:hover:not(:disabled){background:var(--electric)}
+.access-console .form-actions [data-submit]:disabled{position:relative;border-style:dashed;background:#d9e6f5;color:#344a6a;opacity:1;cursor:not-allowed}
+.access-console .form-actions [data-submit]:disabled:after{content:' / LOCKED';color:#344a6a;font:8px monospace}
+.access-console .form-status{
+  position:relative;
+  min-height:44px;
+  margin:24px 0 0;
+  border-left:3px solid var(--electric);
+  background:#eaf4ff;
+  padding:11px 14px;
+  color:#183558;
+  font:10px/1.7 monospace;
+  overflow-wrap:anywhere;
+}
+.access-console[data-registration-state=invalid] .form-status,.access-console[data-registration-state=error] .form-status{border-left-color:#a32323;background:#fff1f2;color:#701b22}
+.access-console[data-registration-state=sending]{border-color:var(--electric);box-shadow:12px 14px 0 #046af825}
+.access-console[aria-busy=true] .form-status:before{
+  content:'';
+  display:inline-block;
+  width:10px;
+  height:10px;
+  margin-right:10px;
+  border:2px solid #8bb5e5;
+  border-top-color:var(--electric);
+  border-radius:50%;
+  vertical-align:-2px;
+  animation:access-spin .8s linear infinite;
+}
+.access-console[data-registration-state=confirmed] .form-status{border-left-color:#00779c;background:#e4faff;color:#073e56}
+.access-console[data-registration-state=confirmed] .receipt-reference{border-color:var(--electric);background:#eaf4ff}
+.access-pass{overflow:hidden;border:1px solid #03275c;padding:clamp(20px,3vw,38px);background-color:var(--electric);background-image:linear-gradient(#fbfcfd20 1px,transparent 1px),linear-gradient(90deg,#fbfcfd20 1px,transparent 1px);background-size:22px 22px}
+.access-pass:before{
+  content:'';
+  position:absolute;
+  z-index:3;
+  inset:12px;
+  border:1px solid #fbfcfd60;
+  pointer-events:none;
+}
+.access-pass:after{
+  content:'SCAN / DRAFT';
+  position:absolute;
+  z-index:4;
+  top:17px;
+  right:17px;
+  padding:6px 8px;
+  border:1px solid #8cd4fc;
+  background:#03275c;
+  color:#fbfcfd;
+  font:8px monospace;
+  letter-spacing:.08em;
+  pointer-events:none;
+}
+.access-pass .festival-pass{transform:rotate(-2deg);border:1px solid #03275c;clip-path:none;transition:transform .35s,box-shadow .35s}
+.access-pass .festival-pass:after{
+  content:'';
+  position:absolute;
+  z-index:2;
+  left:0;
+  right:0;
+  height:1px;
+  background:#046af8aa;
+  box-shadow:0 0 12px #046af8a0;
+  animation:access-pass-scan 6.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.access-pass .pass-top{background:#03275c;color:#fbfcfd}
+.access-pass .pass-top>span:last-child{border-color:#8cd4fc;color:#03275c;background:#8cd4fc}
+.access-pass .pass-edition{color:#03275c}
+.access-pass .pass-bottom{background:#020817}
+.access-pass .pass-caption{max-width:42ch;color:#fbfcfd}
+.access-pass .pass-return{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:#fbfcfd;font:9px monospace;text-underline-offset:4px}
+.access-workshop:has(.access-console[data-registration-state=confirmed]) .festival-pass{transform:rotate(0);box-shadow:0 0 0 4px #8cd4fc,9px 10px 0 #03275c}
+.access-workshop:has(.access-console[data-registration-state=confirmed]) .access-pass:after{content:'ACCESS / CONFIRMED';border-color:#8cd4fc;color:#03275c;background:#8cd4fc}
+.access-console :disabled{cursor:not-allowed}
+@keyframes access-sweep{0%,100%{transform:scaleX(.32);opacity:.55}50%{transform:scaleX(1);opacity:1}}
+@keyframes access-pass-scan{0%,100%{top:15%;opacity:.25}50%{top:84%;opacity:.9}}
+@keyframes access-spin{to{transform:rotate(360deg)}}
+@keyframes access-pulse{50%{box-shadow:0 0 0 7px #046af80a}}
+@keyframes access-orbit{to{transform:translateY(-50%) rotate(360deg)}}
+@media(max-width:900px){
+  .access-opening{grid-template-columns:minmax(0,1fr) minmax(190px,.65fr);min-height:530px;padding:45px 6vw}
+  .access-opening h1{font-size:clamp(62px,11vw,104px)}
+  .registration-heading.access-opening h1{font-size:clamp(62px,11vw,104px)}
+  .access-opening .registration-stamp{right:6vw;bottom:25px}
+  .access-workshop{grid-template-columns:minmax(0,1fr);gap:46px}
+  .access-console{max-width:none}
+  .access-pass{max-width:600px}
+}
+@media(max-width:650px){
+  .access-opening{display:block;min-height:560px;padding:48px 6vw 120px}
+  .access-opening h1{font-size:clamp(62px,13vw,92px);margin:25px 0}
+  .registration-heading.access-opening h1{font-size:clamp(62px,13vw,92px);margin:25px 0}
+  .registration-heading.access-opening h1:after{display:none}
+  .access-opening>p:last-of-type{max-width:31ch}
+  .access-opening:after{right:6vw;bottom:15px;font-size:8px}
+  .access-opening .registration-stamp{right:6vw;bottom:52px;font-size:8px}
+  .registration-workspace{padding:35px 5vw 65px}
+  .access-workshop{gap:42px}
+  .access-console{padding:24px 20px;box-shadow:7px 8px 0 #03275c18}
+  .access-console h2{font-size:clamp(52px,13vw,72px)}
+  .access-console .form-grid{grid-template-columns:1fr;gap:18px}
+  .access-console .form-field:nth-child(3){grid-column:auto}
+  .access-console .form-actions{grid-template-columns:1fr}
+  .access-pass{padding:28px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .access-console:before,.access-console[data-registration-state=ready] .status-dot,.access-console[aria-busy=true] .form-status:before,.access-pass .festival-pass:after,.registration-heading.access-opening h1:after{animation:none}
+  .access-console,.access-console input,.access-console select,.access-console .form-actions .action,.access-pass .festival-pass{transition:none}
+}

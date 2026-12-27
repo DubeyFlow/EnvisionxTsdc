@@ -1,7 +1,46 @@
+import {mountUniverse} from './universe.js';
+import {mountWorldReturn} from './WorldReturn.js';
 import {mountChrome} from './components.js';
-mountChrome();
-if(location.pathname==='/'&&(/^#store\//.test(location.hash)||['#city','#manifesto','#campus','#programme','#frequencies','#arcade','#wall'].includes(location.hash)&&location.hash!=='#manifesto'))location.replace('/world/'+location.search+location.hash);
-const menu=document.querySelector('#site-menu'),opener=document.querySelector('#menu-open');opener.addEventListener('click',()=>{menu.showModal();opener.setAttribute('aria-expanded','true');document.body.classList.add('menu-is-open');});document.querySelector('#menu-close').addEventListener('click',()=>menu.close());menu.addEventListener('close',()=>{document.body.classList.remove('menu-is-open');opener.setAttribute('aria-expanded','false');opener.focus();});
-const abort=new AbortController();window.addEventListener('pagehide',event=>{if(!event.persisted)abort.abort();});
-async function content(){const id=document.body.dataset.page,root=document.querySelector('#festival-content');if(!root)return;try{const json=async file=>{const r=await fetch('/data/'+file,{signal:abort.signal});if(!r.ok)throw Error();return r.json();};if(id==='register'){const[{mountRegistration},p,c]=await Promise.all([import('../city/content/RegistrationPage.js'),json('programme.json'),json('registration.json')]);mountRegistration(root,p,c,{signal:abort.signal,eventId:new URLSearchParams(location.search).get('event')||''});}else if(id==='events'||id==='schedule'){const[{mountProgramme},p]=await Promise.all([import('../city/content/ProgrammePage.js'),json('programme.json')]);mountProgramme(root,p,{signal:abort.signal,schedule:id==='schedule',onRegister:event=>location.assign('/register/?event='+encodeURIComponent(event))});}else if(id==='gallery'){const[{mountGallery},m]=await Promise.all([import('../city/content/MediaGallery.js'),json('media.json')]);mountGallery(root,m,{signal:abort.signal});}}catch(e){if(!abort.signal.aborted)root.innerHTML='<h2>Information is temporarily unavailable.</h2><p>Please reload to retry. No details have been submitted.</p>';}}void content();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){void import('https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm').then(({gsap})=>{if(abort.signal.aborted)return;let flash;try{if(document.body.dataset.page==='home'&&!sessionStorage.getItem('envision.frame.intro')){sessionStorage.setItem('envision.frame.intro','1');flash=document.createElement('div');flash.className='opening-flash';flash.setAttribute('aria-hidden','true');flash.innerHTML='<div class="paint"></div><img src="/logo.png" alt="">';document.body.append(flash);gsap.timeline({onComplete:()=>flash.remove()}).from(flash.querySelector('.paint'),{scaleX:0,duration:.3,ease:'power3.out'}).from(flash.querySelector('img'),{y:25,opacity:0,duration:.3},.2).to(flash,{clipPath:'inset(0 0 100% 0)',duration:.45,ease:'power3.inOut'},.65);}}catch{}const ctx=gsap.context(()=>{gsap.from('.hero-copy h1 span,.hero-copy h1 em,.about-hero h1',{y:45,opacity:0,duration:.8,stagger:.1,ease:'power3.out',clearProps:'all'});gsap.from('.logo-poster,.about-sticker',{rotation:0,y:35,opacity:0,duration:1,ease:'power3.out',clearProps:'opacity,translate'});gsap.from('.site-header,.hero-actions',{opacity:0,y:10,duration:.6,delay:.45,clearProps:'all'});});const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){gsap.from(e.target,{y:35,opacity:0,duration:.7,ease:'power3.out',clearProps:'all'});observer.unobserve(e.target);}}),{threshold:.15});document.querySelectorAll('[data-reveal]').forEach(e=>observer.observe(e));const onMenu=()=>{if(menu.open)gsap.from(menu.querySelectorAll('nav a'),{y:22,opacity:0,stagger:.045,duration:.35,clearProps:'all'});};opener.addEventListener('click',onMenu,{signal:abort.signal});const parallax=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)gsap.fromTo(e.target,{y:15},{y:-10,duration:1.3,ease:'power2.out'});},{threshold:.35});document.querySelectorAll('.dimension-image').forEach(e=>parallax.observe(e));abort.signal.addEventListener('abort',()=>{flash?.remove();ctx.revert();observer.disconnect();parallax.disconnect();gsap.killTweensOf('*');},{once:true});}).catch(()=>{});}
+import {loadEvents,readJSON} from './EventData.js';
+const home=document.body.dataset.page==='home';
+mountChrome({home});mountWorldReturn();
+if(location.pathname==='/'&&(/^#store\//.test(location.hash)||['#city','#campus','#programme','#frequencies','#arcade','#wall'].includes(location.hash)))location.replace('/world/'+location.search+location.hash);
+const abort=new AbortController(),{signal}=abort;
+const universe=mountUniverse({signal});
+if(!home)void import('./network/BreachMode.js').then(({mountBreachMode})=>{if(!signal.aborted)mountBreachMode(signal);});
+window.addEventListener('pagehide',ev=>{if(!ev.persisted)abort.abort();});
+const menu=document.querySelector('#site-menu'),opener=document.querySelector('#menu-open');
+let menuReturnFocus=opener;
+opener.addEventListener('click',()=>{menuReturnFocus=document.activeElement instanceof HTMLElement&&document.activeElement!==document.body?document.activeElement:opener;menu.showModal();opener.setAttribute('aria-expanded','true');document.body.classList.add('menu-is-open');},{signal});
+document.querySelector('#menu-close').addEventListener('click',()=>menu.close(),{signal});
+menu.addEventListener('close',()=>{document.body.classList.remove('menu-is-open');opener.setAttribute('aria-expanded','false');menuReturnFocus.focus({preventScroll:true});},{signal});
+async function content(){
+  const id=document.body.dataset.page,root=document.querySelector('#festival-content');
+  try{
+    if(id==='about'){const {mountAboutManifesto}=await import('./AboutManifesto.js');await mountAboutManifesto({signal});}else if(id==='campus-map'){const {mountCampusRoute}=await import('../campus/level06/review.js');await mountCampusRoute(root,{signal});}else if(id==='arcade'){const {mountArcade}=await import('../city/content/ArcadePage.js');mountArcade(root,{signal});}else if(id==='events'||id==='schedule'){
+      const [{mountEvents},data]=await Promise.all([import('./Events.js'),loadEvents(signal)]);
+      mountEvents(root,data,{signal,schedule:id==='schedule'});
+    }else if(id==='register'){
+      const [{mountRegistration},data]=await Promise.all([import('./Registration.js'),loadEvents(signal)]);
+      await mountRegistration(root,data,{signal});
+    }else if(id==='gallery'){
+      const [{mountMemoryFragments},manifest]=await Promise.all([import('./MemoryFragments.js'),readJSON('memory-fragments.json',signal)]);
+      mountMemoryFragments(root,manifest,{signal});
+    }
+  }catch(error){if(!signal.aborted)root?.replaceChildren(Object.assign(document.createElement('p'),{textContent:'Information could not load. Please reload to try again. No information has been sent.'}));}
+}
+if(home){
+  const mounted=import('./home/Home.js').then(({mountHome})=>signal.aborted?null:mountHome({signal}));
+  let prepared;
+  const prepareHome=()=>prepared??=mounted.then(start=>{if(!signal.aborted)start?.();}).catch(error=>console.warn('Homepage interactions unavailable.',error));
+  void import('./intro/IntroGate.js').then(({runEscape})=>runEscape({signal,prepareHome}))
+    .catch(()=>{document.documentElement.classList.remove('escape-pending');})
+    .then(prepareHome);
+}else{
+  void content().then(async()=>{
+    universe.refresh();
+    if(signal.aborted)return;
+    const {startNetwork}=await import('./network/Network.js');
+    if(!signal.aborted)await startNetwork({signal});
+  });
+}

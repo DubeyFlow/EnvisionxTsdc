@@ -1,0 +1,25 @@
+{
+  "name": "Cyberpunk Game Kit",
+  "category": "characters",
+  "creator": "Quaternius",
+  "license": "CC0-1.0",
+  "source": "https://quaternius.com/packs/cyberpunkgamekit.html",
+  "status": "subset attempted; see individual file status",
+  "files": [
+    {
+      "file": "License.txt",
+      "status": "blocked",
+      "reason": "The provider did not return the expected CC0 license"
+    },
+    {
+      "file": "Character.gltf",
+      "status": "blocked",
+      "reason": "Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0."
+    },
+    {
+      "file": "Antenna_1.gltf",
+      "status": "blocked",
+      "reason": "Conversion from JSON failed with error: Unexpected character encountered while parsing value: <. Path '', line 0, position 0."
+    }
+  ]
+}

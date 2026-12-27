@@ -1,0 +1,83 @@
+[
+  {
+    "file": "road-color.jpg",
+    "original": "asphalt_track_diff_1k.jpg",
+    "width": 1024,
+    "height": 1024,
+    "sourceBytes": 858925,
+    "bytes": 209351,
+    "sha256": "98B34285C93DA3BFE090E0BE0441E89B979799E1DAFA18B3BCB9BDE645743037"
+  },
+  {
+    "file": "road-normal.jpg",
+    "original": "asphalt_track_nor_gl_1k.jpg",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 832851,
+    "bytes": 24954,
+    "sha256": "6B68F07A8F0D3D3CE6FE561E734E15C9F3D82BCB790815DDE4FE9DAB8DD54C56"
+  },
+  {
+    "file": "road-roughness.jpg",
+    "original": "asphalt_track_rough_1k.jpg",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 459197,
+    "bytes": 8619,
+    "sha256": "D2BFBAC678FB7D3C3AEBDD015481D9F09C79763BC9FCAE65EF3BF149A4F08C99"
+  },
+  {
+    "file": "concrete-color.jpg",
+    "original": "concrete_wall_006_diff_1k.jpg",
+    "width": 768,
+    "height": 768,
+    "sourceBytes": 769415,
+    "bytes": 79972,
+    "sha256": "8E24A34D0C52C4ED6291E29AEBDF5161DC3557336EA8BADEFF4A1E30DE1F45DB"
+  },
+  {
+    "file": "concrete-normal.jpg",
+    "original": "concrete_wall_006_nor_gl_1k.jpg",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 1195078,
+    "bytes": 58397,
+    "sha256": "CA8E8881CEBBDA2F1084F2A8E3EFC25E7213107A52479C9BB4B5C9EADE97EF95"
+  },
+  {
+    "file": "metal-color.jpg",
+    "original": "metal_plate_diff_1k.jpg",
+    "width": 768,
+    "height": 768,
+    "sourceBytes": 692234,
+    "bytes": 87059,
+    "sha256": "8F6E51CF17478FFBB496A2869E32EA3FBF70EEA36F02AECEBFABB0DD92BDE77D"
+  },
+  {
+    "file": "metal-arm.jpg",
+    "original": "metal_plate_arm_1k.jpg",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 1004043,
+    "bytes": 67595,
+    "sha256": "EE70E0A84B44C57255492502A3D3FD928E2A3305E4BBD658C0ED2F1C02E15D33"
+  },
+  {
+    "file": "paving-color.jpg",
+    "original": "brick_crosswalk_diff_1k.jpg",
+    "width": 768,
+    "height": 768,
+    "sourceBytes": 817296,
+    "bytes": 101116,
+    "sha256": "49A1C85FB928B69B18C87EDE93A5C5BAED61859E7B121B67EED9F47C9F39E4D7"
+  },
+  {
+    "file": "paving-normal.jpg",
+    "original": "brick_crosswalk_nor_gl_1k.jpg",
+    "width": 512,
+    "height": 512,
+    "sourceBytes": 804375,
+    "bytes": 32935,
+    "sha256": "0EF06621BCA0A368349005F6271266C28496F1A9A63B9E454DBA2C688C5BB1E1"
+  }
+]

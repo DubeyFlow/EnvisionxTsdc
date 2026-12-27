@@ -1,0 +1,394 @@
+[
+  {
+    "name": "Column MetalSupport Curve",
+    "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Columns/Column_MetalSupport_Curve.gltf",
+    "file": "optimized/architecture/curved-stanchion.glb",
+    "creator": "Quaternius",
+    "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+    "license": "CC0-1.0",
+    "originalBytes": 14427178,
+    "bytes": 328160,
+    "triangles": 1432,
+    "primitives": 2,
+    "materials": 2,
+    "skins": 0,
+    "textures": [
+      {
+        "name": "T_PaddedWall_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_PaddedWall_BaseColor",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_PaddedWall_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_BaseColor_Red",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      }
+    ],
+    "animations": [],
+    "uvSets": [
+      "TEXCOORD_0"
+    ],
+    "bounds": {
+      "min": [
+        -4.470946306211715,
+        -0.022099079712826746,
+        -4.470938682556152
+      ],
+      "max": [
+        0.0000080882546740213,
+        0.02210970424075796,
+        0.000015711910236859694
+      ]
+    }
+  },
+  {
+    "name": "Prop AccessPoint",
+    "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_AccessPoint.gltf",
+    "file": "optimized/props/access-terminal.glb",
+    "creator": "Quaternius",
+    "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+    "license": "CC0-1.0",
+    "originalBytes": 5093781,
+    "bytes": 222080,
+    "triangles": 738,
+    "primitives": 4,
+    "materials": 4,
+    "skins": 0,
+    "textures": [
+      {
+        "name": "T_Decals",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_BaseColor_Red",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      }
+    ],
+    "animations": [],
+    "uvSets": [
+      "TEXCOORD_0"
+    ],
+    "bounds": {
+      "min": [
+        -0.22060622672655286,
+        1.1117412975479695,
+        -0.6572960615158081
+      ],
+      "max": [
+        0.2206063459358424,
+        1.579696423704472,
+        0.6389661431312561
+      ]
+    }
+  },
+  {
+    "name": "Prop Vent Wide",
+    "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_Vent_Wide.gltf",
+    "file": "optimized/props/heat-exchanger.glb",
+    "creator": "Quaternius",
+    "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+    "license": "CC0-1.0",
+    "originalBytes": 10811553,
+    "bytes": 297136,
+    "triangles": 208,
+    "primitives": 3,
+    "materials": 3,
+    "skins": 0,
+    "textures": [
+      {
+        "name": "T_Trim_01_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_BaseColor_Red",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_BaseColor_Red",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      }
+    ],
+    "animations": [],
+    "uvSets": [
+      "TEXCOORD_0"
+    ],
+    "bounds": {
+      "min": [
+        -0.969149649143219,
+        -0.000013898080349218633,
+        -0.1320956118033217
+      ],
+      "max": [
+        0.969140887260437,
+        0.05954035916012799,
+        0.15885449481788544
+      ]
+    }
+  },
+  {
+    "name": "Prop Computer",
+    "original": "originals/architecture/modular-scifi/Modular SciFi MegaKit[Standard]/glTF/Props/Prop_Computer.gltf",
+    "file": "optimized/props/control-console.glb",
+    "creator": "Quaternius",
+    "source": "https://quaternius.itch.io/modular-sci-fi-megakit",
+    "license": "CC0-1.0",
+    "originalBytes": 5082660,
+    "bytes": 218860,
+    "triangles": 519,
+    "primitives": 3,
+    "materials": 3,
+    "skins": 0,
+    "textures": [
+      {
+        "name": "T_Decals",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_Normal",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_BaseColor_Red",
+        "size": [
+          768,
+          768
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_ORM",
+        "size": [
+          512,
+          512
+        ],
+        "mimeType": "image/jpeg"
+      }
+    ],
+    "animations": [],
+    "uvSets": [
+      "TEXCOORD_0"
+    ],
+    "bounds": {
+      "min": [
+        -0.371685110854312,
+        -0.0011917203664779663,
+        -0.21627417506747465
+      ],
+      "max": [
+        0.37168523006360155,
+        1.5915641784667969,
+        0.3462724119620822
+      ]
+    }
+  },
+  {
+    "name": "Prop SatelliteDish",
+    "original": "originals/props/scifi-essentials/glTF/Prop_SatelliteDish.gltf",
+    "file": "optimized/props/survey-dish.glb",
+    "creator": "Quaternius",
+    "source": "https://quaternius.itch.io/sci-fi-essentials-kit",
+    "license": "CC0-1.0",
+    "originalBytes": 15081784,
+    "bytes": 241992,
+    "triangles": 3302,
+    "primitives": 3,
+    "materials": 3,
+    "skins": 0,
+    "textures": [
+      {
+        "name": "T_Trim_01_Normal",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_BaseColor_Red",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_01_ORM",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_Normal",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_BaseColor_Red",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_02_ORM",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_03_Normal",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_03_Cables",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      },
+      {
+        "name": "T_Trim_03_ORM",
+        "size": [
+          384,
+          384
+        ],
+        "mimeType": "image/jpeg"
+      }
+    ],
+    "animations": [],
+    "uvSets": [
+      "TEXCOORD_0"
+    ],
+    "bounds": {
+      "min": [
+        -0.9200650000554265,
+        -0.03366115316748619,
+        -1.294023768353308
+      ],
+      "max": [
+        0.9200650000554265,
+        5.761200904846191,
+        1.484828965115393
+      ]
+    }
+  }
+]

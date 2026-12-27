@@ -29,6 +29,7 @@ export class BillboardManager {
     })().catch(error=>{if(this.images.get(key)===entry)this.images.delete(key);throw error;});return entry.promise;
   }
   async requestPoster(r){
+    if(r.config.type==='dynamic')return;
     const source=r.config.type==='video'?r.config.poster:r.config.src;if(!source)return;const requestKey=source+'|'+this.size;if(r.requestKey===requestKey)return;r.requestKey=requestKey;const version=r.version;r.status='image-loading';this.posterRequests++;
     try{const texture=await this.image(source);if(this.disposed||version!==r.version||r.requestKey!==requestKey)return;r.posterTexture=texture;if(!r.videoTexture||r.video?.paused)this.apply(r,texture);r.status=r.video&&!r.video.paused?'video':r.config.type==='video'?'poster':'image';}
     catch(error){if(!this.disposed&&version===r.version&&r.requestKey===requestKey){r.error=error.message;r.status='image-error';if(!r.videoTexture)this.apply(r,r.preview);}}

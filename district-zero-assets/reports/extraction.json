@@ -1,0 +1,23 @@
+[
+  {
+    "archive": "modular-scifi-standard.zip",
+    "extracted": 405,
+    "bytes": 41052740,
+    "allEntries": 1195,
+    "category": "architecture"
+  },
+  {
+    "archive": "scifi-essentials-standard.zip",
+    "extracted": 144,
+    "bytes": 162775946,
+    "allEntries": 297,
+    "category": "props"
+  },
+  {
+    "archive": "universal-animation-standard.zip",
+    "extracted": 6,
+    "bytes": 16124941,
+    "allEntries": 12,
+    "category": "animations"
+  }
+]
